@@ -17,8 +17,9 @@ FileSystem: ContentInstallerFileSystem
 	ContentPackages:
 		content|Sounds/Game.SDF: sounds
 		content|Sounds/Start.SDF: sounds_MENU
+		# Start.DDF is mounted without a name before Game.DDF, so that Game.DDF wins for duplicate file names.
+		content|Sprites/Start.DDF
 		content|Sprites/Game.DDF: sprites
-		content|Sprites/Start.DDF: sprites
 		# Below are mod-provided (system) packages that need to be loaded after the content packages so they can override content assets.
 		sa|bits
 		sa|bits/sounds

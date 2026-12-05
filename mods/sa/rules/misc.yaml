@@ -340,7 +340,6 @@ EditorWorld:
 	EditorActorLayer:
 	EditorCursorLayer:
 	EditorActionManager:
-	EditorSelectionLayer:
 	BuildableTerrainOverlay:
 		AllowedTerrainTypes: Clear, Rock, Vegetation
 		Image: editor-overlay
