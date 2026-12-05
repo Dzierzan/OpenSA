@@ -43,7 +43,6 @@ namespace OpenRA.Mods.OpenSA.Widgets.Logic
 		readonly ITemplatedTerrainInfo terrainInfo;
 		readonly ITiledTerrainRenderer terrainRenderer;
 		readonly TileSelectorTemplate[] allTemplates;
-		readonly EditorCursorLayer editorCursor;
 
 		[ObjectCreator.UseCtor]
 		public CustomTileSelectorLogic(Widget widget, ModData modData, World world, WorldRenderer worldRenderer)
@@ -58,7 +57,6 @@ namespace OpenRA.Mods.OpenSA.Widgets.Logic
 				throw new InvalidDataException("TileSelectorLogic requires a tile-based terrain renderer.");
 
 			allTemplates = terrainInfo.Templates.Values.Select(t => new TileSelectorTemplate(t)).ToArray();
-			editorCursor = world.WorldActor.Trait<EditorCursorLayer>();
 
 			allCategories = allTemplates.SelectMany(t => t.Categories)
 				.Distinct()
@@ -114,7 +112,7 @@ namespace OpenRA.Mods.OpenSA.Widgets.Logic
 
 				var tileId = t.Template.Id;
 				var item = ScrollItemWidget.Setup(ItemTemplate,
-					() => editorCursor.Type == EditorCursorType.TerrainTemplate && editorCursor.TerrainTemplate.Id == tileId,
+					() => Editor.CurrentBrush is CustomEditorTileBrush brush && brush.TerrainTemplate.Id == tileId,
 					() => Editor.SetBrush(new CustomEditorTileBrush(Editor, tileId, WorldRenderer)));
 
 				var preview = item.Get<TerrainTemplatePreviewWidget>("TILE_PREVIEW");

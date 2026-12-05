@@ -20,7 +20,7 @@ namespace OpenRA.Mods.OpenSA.Widgets.Logic
 {
 	public class SimpleProductionTooltipLogic : ChromeLogic
 	{
-		[TranslationReference("prequisites")]
+		[FluentReference("prequisites")]
 		const string Requires = "label-requires";
 
 		[ObjectCreator.UseCtor]
@@ -99,7 +99,7 @@ namespace OpenRA.Mods.OpenSA.Widgets.Logic
 				var requiresSize = int2.Zero;
 				if (prereqs.Any())
 				{
-					requiresLabel.Text = TranslationProvider.GetString(Requires, Translation.Arguments("prequisites", prereqs.JoinWith(", ")));
+					requiresLabel.Text = FluentProvider.GetMessage(Requires, "prequisites", prereqs.JoinWith(", "));
 					requiresSize = requiresFont.Measure(requiresLabel.Text);
 					requiresLabel.Visible = true;
 					descLabel.Bounds.Y = descLabelY + requiresLabel.Bounds.Height;

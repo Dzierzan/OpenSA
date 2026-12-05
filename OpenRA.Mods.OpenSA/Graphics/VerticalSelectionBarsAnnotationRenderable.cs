@@ -88,7 +88,7 @@ namespace OpenRA.Mods.OpenSA.Graphics
 		Color GetHealthColor(IHealth health)
 		{
 			if (Game.Settings.Game.UsePlayerStanceColors)
-				return actor.Owner.PlayerRelationshipColor(actor);
+				return actor.OwnerColor();
 
 			return health.DamageState == DamageState.Critical ? Color.FromArgb(255, 253, 2, 0) :
 				health.DamageState == DamageState.Heavy ? Color.FromArgb(255, 254, 254, 1) : Color.FromArgb(255, 0, 254, 0);

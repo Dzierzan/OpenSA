@@ -46,12 +46,9 @@ namespace OpenRA.Mods.OpenSA.Traits.Attack
 				var facing = armament.Actor.Trait<IFacing>();
 				facing.Facing = WAngle.FromDegrees(d * directionalOffset);
 
-				var barrel = armament.CheckFire(armament.Actor, facing, target);
-				if (barrel == null)
+				// Armament notifies INotifyAttack itself
+				if (!armament.CheckFire(armament.Actor, facing, target))
 					continue;
-
-				foreach (var npa in self.TraitsImplementing<INotifyAttack>())
-					npa.Attacking(self, target, armament, barrel);
 
 				d++;
 			}

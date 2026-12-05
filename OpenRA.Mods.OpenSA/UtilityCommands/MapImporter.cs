@@ -12,6 +12,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using OpenRA.Mods.OpenSA.Terrain;
 using OpenRA.Primitives;
 
@@ -229,7 +230,7 @@ namespace OpenRA.Mods.OpenSA.UtilityCommands
 				if (!map.Rules.Actors.ContainsKey(actorType))
 					Console.WriteLine($"Ignoring unknown actor type: `{actorType}`");
 				else
-					map.ActorDefinitions.Add(new MiniYamlNode("Actor" + actorCount++, actor.Save()));
+					map.ActorDefinitions = map.ActorDefinitions.Append(new MiniYamlNode("Actor" + actorCount++, actor.Save())).ToArray();
 			}
 		}
 

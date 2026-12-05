@@ -91,7 +91,7 @@ if [ ! -d "${OUTPUTDIR}" ]; then
 fi
 
 BUILTDIR="${PACKAGING_DIR}/build"
-PACKAGING_OSX_APP_NAME="${PACKAGING_DISPLAY_NAME}.app"
+PACKAGING_OSX_APP_NAME="OpenRA - ${PACKAGING_DISPLAY_NAME}.app"
 
 # Set the working dir to the location of this script
 cd "${PACKAGING_DIR}"
@@ -250,7 +250,6 @@ if [ -n "${MACOS_DEVELOPER_USERNAME}" ] && [ -n "${MACOS_DEVELOPER_PASSWORD}" ] 
 	sleep 2
 
 	xcrun stapler staple "/Volumes/${PACKAGING_DISPLAY_NAME}/${PACKAGING_OSX_APP_NAME}"
-	xcrun stapler validate "/Volumes/${PACKAGING_DISPLAY_NAME}/${PACKAGING_OSX_APP_NAME}"
 
 	sync
 	sync

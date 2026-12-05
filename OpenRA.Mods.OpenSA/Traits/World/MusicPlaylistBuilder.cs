@@ -44,13 +44,7 @@ namespace OpenRA.Mods.OpenSA.Traits.World
 			if (songFile == null)
 				return;
 
-			var music = new MusicInfo(songFile, new MiniYaml("Music")
-			{
-				Nodes = new List<MiniYamlNode>
-				{
-					new MiniYamlNode("Extension", builderInfo.Extension)
-				}
-			});
+			var music = new MusicInfo(songFile, new MiniYaml("Music", new[] { new MiniYamlNode("Extension", builderInfo.Extension) }));
 
 			music.Load(Game.ModData.ModFiles);
 

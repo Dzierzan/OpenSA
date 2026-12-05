@@ -85,7 +85,7 @@ namespace OpenRA.Mods.OpenSA.Traits.BotModules
 
 			foreach (var bit in bits)
 			{
-				var bitCollector = units.ClosestTo(bit);
+				var bitCollector = units.ClosestToIgnoringPath(bit);
 				if (bitCollector == null)
 					continue;
 

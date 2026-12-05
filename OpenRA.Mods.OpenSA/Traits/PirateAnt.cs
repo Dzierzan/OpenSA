@@ -41,7 +41,7 @@ namespace OpenRA.Mods.OpenSA.Traits
 				return;
 
 			for (var i = 0; i < 3; i++)
-				mobile.Nudge(self);
+				self.QueueActivity(false, new Nudge(self));
 		}
 
 		void INotifyActorDisposing.Disposing(Actor self)
