@@ -10,6 +10,8 @@
 #endregion
 
 using System.Collections.Generic;
+using System.Numerics;
+using OpenRA.FileSystem;
 using OpenRA.Graphics;
 using OpenRA.Primitives;
 
@@ -17,7 +19,7 @@ namespace OpenRA.Mods.OpenSA.LoadScreens
 {
 	public sealed class RandomImageLoadScreen : RandomSheetLoadScreen
 	{
-		float2 logoPos;
+		Vector2 logoPos;
 		Sprite logo;
 
 		Sheet lastSheet;
@@ -25,12 +27,12 @@ namespace OpenRA.Mods.OpenSA.LoadScreens
 
 		string message = "Loading...";
 
-		public override void Init(ModData modData, Dictionary<string, string> info)
+		public override void Init(Manifest manifest, IReadOnlyFileSystem fileSystem)
 		{
-			base.Init(modData, info);
+			base.Init(manifest, fileSystem);
 
-			if (info.ContainsKey("Text"))
-				message = info["Text"];
+			if (Info.ContainsKey("Text"))
+				message = Info["Text"];
 		}
 
 		public override void DisplayInner(Renderer r, Sheet s, int density)
@@ -47,14 +49,14 @@ namespace OpenRA.Mods.OpenSA.LoadScreens
 
 			if (logo != null)
 			{
-				logoPos = new float2((r.Resolution.Width - s.Size.Width) / 2, (-s.Size.Height + r.Resolution.Height) / 2);
-				r.RgbaSpriteRenderer.DrawSprite(logo, logoPos);
+				logoPos = new Vector2((r.Resolution.Width - s.Size.Width) / 2, (-s.Size.Height + r.Resolution.Height) / 2);
+				r.RgbaSpriteRenderer.DrawSprite(logo, new Vector3(logoPos, 0));
 			}
 
 			if (r.Fonts != null)
 			{
 				var textSize = r.Fonts["Bold"].Measure(message);
-				r.Fonts["Bold"].DrawText(message, new float2(r.Resolution.Width - textSize.X - 20, r.Resolution.Height - textSize.Y - 20), Color.White);
+				r.Fonts["Bold"].DrawText(message, new Vector2(r.Resolution.Width - textSize.X - 20, r.Resolution.Height - textSize.Y - 20), Color.White);
 			}
 		}
 	}

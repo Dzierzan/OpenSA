@@ -138,6 +138,7 @@ ChromeLayout:
 	common|chrome/settings-audio.yaml
 	common|chrome/settings-input.yaml
 	common|chrome/settings-hotkeys.yaml
+	common|chrome/settings-gameplay.yaml
 	common|chrome/settings-advanced.yaml
 	common|chrome/credits.yaml
 	common|chrome/lobby.yaml
@@ -167,6 +168,7 @@ ChromeLayout:
 	sa|chrome/mainmenu-prerelease-notification.yaml
 	sa|chrome/mainmenu.yaml
 	common|chrome/gamesave-browser.yaml
+	common|chrome/load-game-browser.yaml
 	common|chrome/gamesave-loading.yaml
 	common|chrome/text-notifications.yaml
 
@@ -189,6 +191,7 @@ Notifications:
 FluentMessages:
 	common|fluent/common.ftl
 	common|fluent/chrome.ftl
+	common|fluent/ingame-debug.ftl
 	common|fluent/hotkeys.ftl
 	common|fluent/rules.ftl
 	sa|fluent/chrome.ftl
@@ -214,7 +217,6 @@ ServerTraits:
 	SkirmishLogic
 	PlayerPinger
 	MasterServerPinger
-	LobbySettingsNotification
 
 ChromeMetrics:
 	common|metrics.yaml
@@ -262,7 +264,6 @@ Missions:
 	sa|missions.yaml
 
 MapGrid:
-	TileSize: 24, 24
 	Type: Rectangular
 
 SupportsMapsFrom: sa

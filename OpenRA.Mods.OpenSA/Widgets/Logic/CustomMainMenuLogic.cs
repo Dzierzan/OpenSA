@@ -69,18 +69,9 @@ namespace OpenRA.Mods.OpenSA.Widgets.Logic
 			var contentButton = mainMenu.GetOrNull<ButtonWidget>("CONTENT_BUTTON");
 			if (contentButton != null)
 			{
-				var contentInstaller = modData.FileSystemLoader as ContentInstallerFileSystemLoader;
+				var contentInstaller = modData.FileSystemLoader as IFileSystemExternalContent;
 				contentButton.Disabled = contentInstaller == null;
-				contentButton.OnClick = () =>
-				{
-					// Switching mods changes the world state (by disposing it),
-					// so we can't do this inside the input handler.
-					Game.RunAfterTick(() =>
-					{
-						if (contentInstaller != null)
-							Game.InitializeMod(contentInstaller.ContentInstallerMod, new Arguments());
-					});
-				};
+				contentButton.OnClick = () => contentInstaller?.ManageContent(modData);
 			}
 
 			mainMenu.Get<ButtonWidget>("SETTINGS_BUTTON").OnClick = () =>
@@ -115,7 +106,7 @@ namespace OpenRA.Mods.OpenSA.Widgets.Logic
 			skirmishButton.Disabled = !hasMaps;
 
 			var loadButton = singleplayerMenu.Get<ButtonWidget>("LOAD_BUTTON");
-			loadButton.IsDisabled = () => !GameSaveBrowserLogic.IsLoadPanelEnabled(modData.Manifest);
+			loadButton.IsDisabled = () => !LoadGameBrowserLogic.IsLoadPanelEnabled(modData.Manifest);
 			loadButton.OnClick = OpenGameSaveBrowserPanel;
 
 			singleplayerMenu.Get<ButtonWidget>("BACK_BUTTON").OnClick = () => SwitchMenu(MenuType.Main);
@@ -187,9 +178,12 @@ namespace OpenRA.Mods.OpenSA.Widgets.Logic
 				Game.OpenWindow("MAPCHOOSER_PANEL", new WidgetArgs()
 				{
 					{ "initialMap", null },
+					{ "initialGeneratedMap", (MapGenerationArgs)null },
+					{ "remoteMapPool", null },
 					{ "initialTab", MapClassification.User },
 					{ "onExit", () => SwitchMenu(MenuType.MapEditor) },
 					{ "onSelect", onSelect },
+					{ "onSelectGenerated", null },
 					{ "filter", MapVisibility.Lobby | MapVisibility.Shellmap | MapVisibility.MissionSelector },
 				});
 			};
@@ -214,7 +208,7 @@ namespace OpenRA.Mods.OpenSA.Widgets.Logic
 			Game.OnRemoteDirectConnect += OnRemoteDirectConnect;
 
 			// Check for updates in the background
-			var webServices = modData.Manifest.Get<GitHubWebServices>();
+			var webServices = modData.GetOrCreate<GitHubWebServices>();
 			if (Game.Settings.Debug.CheckVersion)
 				webServices.FetchRelease(() => LoadAndDisplayNews(webServices, newsBG));
 
@@ -424,12 +418,10 @@ namespace OpenRA.Mods.OpenSA.Widgets.Logic
 		void OpenGameSaveBrowserPanel()
 		{
 			SwitchMenu(MenuType.None);
-			Ui.OpenWindow("GAMESAVE_BROWSER_PANEL", new WidgetArgs
+			Ui.OpenWindow("LOAD_GAME_BROWSER_PANEL", new WidgetArgs
 			{
 				{ "onExit", () => SwitchMenu(MenuType.Singleplayer) },
 				{ "onStart", () => { RemoveShellmapUI(); lastGameState = MenuPanel.GameSaves; } },
-				{ "isSavePanel", false },
-				{ "world", null }
 			});
 		}
 

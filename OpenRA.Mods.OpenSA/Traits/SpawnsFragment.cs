@@ -11,6 +11,7 @@
 
 using System;
 using System.Linq;
+using System.Collections.Immutable;
 using OpenRA.GameRules;
 using OpenRA.Mods.Common;
 using OpenRA.Mods.Common.Traits;
@@ -28,7 +29,7 @@ namespace OpenRA.Mods.OpenSA.Traits
 		public readonly string Weapon = null;
 
 		[Desc("Delay between two spawns. Two values indicate a range.")]
-		public readonly int[] Delay = { 50 };
+		public readonly ImmutableArray<int> Delay = [50];
 
 		[Desc("Fragment spawn offset relative to actor's position.")]
 		public readonly WVec LocalOffset = WVec.Zero;
@@ -66,7 +67,7 @@ namespace OpenRA.Mods.OpenSA.Traits
 		readonly OpenRA.World world;
 		readonly BodyOrientation body;
 
-		[Sync]
+		[VerifySync]
 		int ticks;
 
 		WithSpawnsShrapnelAnimation[] animations;

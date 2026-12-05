@@ -12,6 +12,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Collections.Immutable;
 using OpenRA.Mods.Common;
 using OpenRA.Mods.Common.Traits;
 using OpenRA.Primitives;
@@ -30,10 +31,10 @@ namespace OpenRA.Mods.OpenSA.Traits.World
 		public readonly int Maximum = 4;
 
 		[Desc("Time (in ticks) between actor spawn.")]
-		public readonly int[] SpawnInterval = { 6000 };
+		public readonly ImmutableArray<int> SpawnInterval = [6000];
 
 		[Desc("Delay (in ticks) before the first actor spawns.")]
-		public readonly int[] InitialSpawnDelay = { 0 };
+		public readonly ImmutableArray<int> InitialSpawnDelay = [0];
 
 		[FieldLoader.Require]
 		[ActorReference]

@@ -12,6 +12,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Numerics;
 using OpenRA.Graphics;
 using OpenRA.Mods.Common.Lint;
 using OpenRA.Mods.Common.Orders;
@@ -33,7 +34,7 @@ namespace OpenRA.Mods.OpenSA.Widgets
 		public PaletteReference Palette;
 		public PaletteReference IconClockPalette;
 		public PaletteReference IconDarkenPalette;
-		public float2 Pos;
+		public Vector2 Pos;
 		public List<ProductionItem> Queued;
 		public ProductionQueue ProductionQueue;
 	}
@@ -119,7 +120,7 @@ namespace OpenRA.Mods.OpenSA.Widgets
 
 		readonly WorldRenderer worldRenderer;
 
-		float2 iconOffset;
+		Vector2 iconOffset;
 
 		Player cachedQueueOwner;
 		IProductionIconOverlay[] pios;
@@ -167,7 +168,7 @@ namespace OpenRA.Mods.OpenSA.Widgets
 			hotkeys = Exts.MakeArray(HotkeyCount,
 				i => modData.Hotkeys[HotkeyPrefix + (i + 1).ToString("D2")]);
 
-			iconOffset = 0.5f * IconSize.ToFloat2() + IconSpriteOffset;
+			iconOffset = 0.5f * IconSize.ToVector2() + IconSpriteOffset.ToVector2();
 		}
 
 		public void ScrollDown()
@@ -501,7 +502,7 @@ namespace OpenRA.Mods.OpenSA.Widgets
 					Palette = worldRenderer.Palette(palette),
 					IconClockPalette = worldRenderer.Palette(ClockPalette),
 					IconDarkenPalette = worldRenderer.Palette(NotBuildablePalette),
-					Pos = new float2(rect.Location),
+					Pos = rect.Location.ToVector2(),
 					Queued = currentQueue.AllQueued().Where(a => a.Item == item.Name).ToList(),
 					ProductionQueue = currentQueue
 				};
@@ -531,7 +532,7 @@ namespace OpenRA.Mods.OpenSA.Widgets
 
 				// Draw the ProductionIconOverlay's sprites
 				foreach (var pio in pios.Where(p => p.IsOverlayActive(icon.Actor)))
-					WidgetUtils.DrawSpriteCentered(pio.Sprite, worldRenderer.Palette(pio.Palette), icon.Pos + iconOffset + pio.Offset(IconSize));
+					WidgetUtils.DrawSpriteCentered(pio.Sprite, worldRenderer.Palette(pio.Palette), icon.Pos + iconOffset + pio.Offset(IconSize.ToVector2()));
 
 				// Build progress
 				if (icon.Queued.Count > 0)

@@ -11,6 +11,7 @@
 
 using System.Collections.Generic;
 using System.Linq;
+using System.Collections.Immutable;
 using OpenRA.Mods.Common;
 using OpenRA.Mods.Common.Traits;
 using OpenRA.Primitives;
@@ -28,10 +29,10 @@ namespace OpenRA.Mods.OpenSA.Traits.World
 		public readonly int Maximum = 255;
 
 		[Desc("Average time (ticks) between plant spawn.")]
-		public readonly int[] SpawnInterval = { 180 * 25 };
+		public readonly ImmutableArray<int> SpawnInterval = [180 * 25];
 
 		[Desc("Delay (in ticks) before the first plant spawns.")]
-		public readonly int[] InitialSpawnDelay = { 0 };
+		public readonly ImmutableArray<int> InitialSpawnDelay = [0];
 
 		[Desc("Which terrain types can we drop on?")]
 		[FieldLoader.Require]

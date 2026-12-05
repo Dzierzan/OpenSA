@@ -10,6 +10,7 @@
 #endregion
 
 using System.Linq;
+using System.Collections.Immutable;
 using OpenRA.Mods.Common;
 using OpenRA.Mods.Common.Activities;
 using OpenRA.Mods.Common.Traits;
@@ -22,10 +23,10 @@ namespace OpenRA.Mods.OpenSA.Traits.World
 	public class CreepFlyerSpawnerInfo : TraitInfo
 	{
 		[Desc("Average time (ticks) between creep spawn.")]
-		public readonly int[] SpawnInterval = { 10 * 25 };
+		public readonly ImmutableArray<int> SpawnInterval = [10 * 25];
 
 		[Desc("Delay (in ticks) before the first creep spawns.")]
-		public readonly int[] InitialSpawnDelay = { 0 };
+		public readonly ImmutableArray<int> InitialSpawnDelay = [0];
 
 		[ActorReference(typeof(AircraftInfo))]
 		[FieldLoader.Require]

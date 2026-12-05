@@ -43,7 +43,7 @@ namespace OpenRA.Mods.OpenSA.Traits.Conditions
 		readonly Actor self;
 		readonly GrantPeriodicConditionInfo info;
 
-		[Sync]
+		[VerifySync]
 		int ticks;
 
 		int cooldown, active;

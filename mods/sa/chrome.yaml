@@ -190,7 +190,7 @@ stance-icons-highlighted:
 flags:
 	Inherits: ^Glyphs
 	Regions:
-		ants: 65, 193, 30, 30, 100, 100
+		ants: 65, 193, 30, 30
 		beetles: 97, 193, 30, 30
 		wasps: 161, 193, 30, 30
 		scorpions: 193, 193, 30, 30

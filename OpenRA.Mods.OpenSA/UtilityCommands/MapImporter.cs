@@ -92,7 +92,7 @@ namespace OpenRA.Mods.OpenSA.UtilityCommands
 
 			this.terrainInfo = terrainInfo as CustomTerrain;
 
-			map = new Map(Game.ModData, terrainInfo, mapSize.Width + 2 * MapCordonWidth, mapSize.Height + 2 * MapCordonWidth)
+			map = new Map(Game.ModData, terrainInfo, new Size(mapSize.Width + 2 * MapCordonWidth, mapSize.Height + 2 * MapCordonWidth))
 			{
 				Title = Path.GetFileNameWithoutExtension(mapFile),
 				Author = "Gate 5 Creations"
@@ -171,8 +171,8 @@ namespace OpenRA.Mods.OpenSA.UtilityCommands
 			{
 				var id = stream.ReadInt32();
 				var type = stream.ReadInt32();
-				var x = (int)Math.Round((float)stream.ReadInt32() / map.Grid.TileSize.Width);
-				var y = (int)Math.Round((float)stream.ReadInt32() / map.Grid.TileSize.Height);
+				var x = (int)Math.Round((float)stream.ReadInt32() / terrainInfo.TileSize.Width);
+				var y = (int)Math.Round((float)stream.ReadInt32() / terrainInfo.TileSize.Height);
 
 				var invalidLocation = false;
 				if (x < 0 || x > mapSize.Width || y < 0 || y > mapSize.Height)

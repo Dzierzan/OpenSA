@@ -11,6 +11,7 @@
 
 using System;
 using System.Linq;
+using System.Collections.Immutable;
 using OpenRA.GameRules;
 using OpenRA.Mods.Common;
 using OpenRA.Mods.Common.Traits;
@@ -28,10 +29,10 @@ namespace OpenRA.Mods.OpenSA.Traits
 		public readonly string Weapon = null;
 
 		[Desc("Amount of shrapnels thrown. Two values indicate a range.")]
-		public readonly int[] Amount = { 1 };
+		public readonly ImmutableArray<int> Amount = [1];
 
 		[Desc("Delay between two spawns. Two values indicate a range.")]
-		public readonly int[] Delay = { 50 };
+		public readonly ImmutableArray<int> Delay = [50];
 
 		[Desc("The percentage of aiming this shrapnel to a suitable target actor.")]
 		public readonly int AimChance = 0;
@@ -69,7 +70,7 @@ namespace OpenRA.Mods.OpenSA.Traits
 		readonly OpenRA.World world;
 		readonly BodyOrientation body;
 
-		[Sync]
+		[VerifySync]
 		int ticks;
 
 		WithSpawnsShrapnelAnimation[] animations;
