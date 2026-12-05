@@ -9,6 +9,7 @@
  */
 #endregion
 
+using System;
 using System.Collections.Generic;
 using System.IO;
 using OpenRA.FileSystem;
@@ -25,15 +26,18 @@ namespace OpenRA.Mods.OpenSA.FileSystem
 			{
 			}
 
+			// The underlying stream is owned by the package, so it must not be disposed here.
+#pragma warning disable CA2215
 			protected override void Dispose(bool disposing)
 			{
 			}
+#pragma warning restore CA2215
 		}
 
 		public sealed class DdfSegmentStream : UndisposingSegmentStream
 		{
-			public long DdfPosition { get; private set; }
-			public bool IsTile { get; private set; }
+			public long DdfPosition { get; }
+			public bool IsTile { get; }
 
 			public DdfSegmentStream(Stream ddfStream, long ddfOffset, bool isTile)
 				: base(ddfStream, 0, ddfStream.Length)
@@ -45,10 +49,10 @@ namespace OpenRA.Mods.OpenSA.FileSystem
 
 		public sealed class AniSegmentStream : UndisposingSegmentStream
 		{
-			public long AniPosition { get; private set; }
-			public Stream DdfStream { get; private set; }
-			public Dictionary<string, long> DdfIndex { get; private set; }
-			public Dictionary<string, long> MetaIndex { get; private set; }
+			public long AniPosition { get; }
+			public Stream DdfStream { get; }
+			public Dictionary<string, long> DdfIndex { get; }
+			public Dictionary<string, long> MetaIndex { get; }
 
 			public AniSegmentStream(Stream aniStream, long aniOffset, Stream ddfStream, Dictionary<string, long> ddfIndex, Dictionary<string, long> metaIndex)
 				: base(aniStream, 0, aniStream.Length)
@@ -62,13 +66,13 @@ namespace OpenRA.Mods.OpenSA.FileSystem
 
 		public sealed class DdfPackage : IReadOnlyPackage
 		{
-			public string Name { get; private set; }
+			public string Name { get; }
 			public IEnumerable<string> Contents { get { return filesList; } }
 
-			readonly Dictionary<string, long> ddfIndex = new();
-			readonly Dictionary<string, long> aniIndex = new();
-			readonly Dictionary<string, long> metaIndex = new();
-			readonly List<string> filesList = new();
+			readonly Dictionary<string, long> ddfIndex = [];
+			readonly Dictionary<string, long> aniIndex = [];
+			readonly Dictionary<string, long> metaIndex = [];
+			readonly List<string> filesList = [];
 			readonly Stream ddfStream;
 			readonly Stream aniStream;
 			readonly long palettePosition;
@@ -147,7 +151,7 @@ namespace OpenRA.Mods.OpenSA.FileSystem
 					return new AniSegmentStream(aniStream, aniOffset, ddfStream, ddfIndex, metaIndex);
 
 				if (ddfIndex.TryGetValue(filename.Replace(".DDF", ""), out var ddfOffset))
-					return new DdfSegmentStream(ddfStream, ddfOffset, filename.StartsWith("TE"));
+					return new DdfSegmentStream(ddfStream, ddfOffset, filename.StartsWith("TE", StringComparison.Ordinal));
 
 				return null;
 			}
@@ -171,7 +175,7 @@ namespace OpenRA.Mods.OpenSA.FileSystem
 
 		public bool TryParsePackage(Stream s, string filename, OpenRA.FileSystem.FileSystem context, out IReadOnlyPackage package)
 		{
-			if (!filename.EndsWith("DDF"))
+			if (!filename.EndsWith("DDF", StringComparison.Ordinal))
 			{
 				package = null;
 				return false;

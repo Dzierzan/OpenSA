@@ -10,8 +10,8 @@
 #endregion
 
 using System;
-using System.Linq;
 using System.Collections.Immutable;
+using System.Linq;
 using OpenRA.GameRules;
 using OpenRA.Mods.Common;
 using OpenRA.Mods.Common.Traits;

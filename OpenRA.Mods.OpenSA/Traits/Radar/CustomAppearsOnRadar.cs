@@ -37,7 +37,7 @@ namespace OpenRA.Mods.OpenSA.Traits.Radar
 
 		readonly CustomAppearsOnRadarInfo info;
 
-		readonly List<CVec> clockCells = new();
+		readonly List<CVec> clockCells = [];
 
 		IRadarColorModifier modifier;
 

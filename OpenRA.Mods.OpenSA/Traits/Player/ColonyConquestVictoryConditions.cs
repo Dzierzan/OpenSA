@@ -57,8 +57,7 @@ namespace OpenRA.Mods.OpenSA.Traits.Player
 		void IWorldLoaded.WorldLoaded(OpenRA.World world, WorldRenderer wr)
 		{
 			// Players, NonCombatants, and IsAlliedWith are all fixed once the game starts, so we can cache the result.
-			if (enemies == null)
-				enemies = world.Players.Where(p => !p.NonCombatant && !p.IsAlliedWith(world.LocalPlayer)).ToArray();
+			enemies ??= world.Players.Where(p => !p.NonCombatant && !p.IsAlliedWith(world.LocalPlayer)).ToArray();
 		}
 
 		void ITick.Tick(Actor self)

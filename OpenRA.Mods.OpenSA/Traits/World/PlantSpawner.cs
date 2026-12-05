@@ -10,11 +10,10 @@
 #endregion
 
 using System.Collections.Generic;
-using System.Linq;
 using System.Collections.Immutable;
+using System.Linq;
 using OpenRA.Mods.Common;
 using OpenRA.Mods.Common.Traits;
-using OpenRA.Primitives;
 using OpenRA.Traits;
 
 namespace OpenRA.Mods.OpenSA.Traits.World
@@ -82,11 +81,11 @@ namespace OpenRA.Mods.OpenSA.Traits.World
 			if (!enabled)
 				return;
 
-			if (info.Tileset != null & self.World.Map.Tileset != info.Tileset)
+			if (info.Tileset != null && self.World.Map.Tileset != info.Tileset)
 				return;
 
 			if (plants > info.Maximum)
-					return;
+				return;
 
 			if (--ticks <= 0)
 			{
@@ -112,11 +111,11 @@ namespace OpenRA.Mods.OpenSA.Traits.World
 
 			self.World.AddFrameEndTask(w =>
 			{
-				w.CreateActor(plantActor, new TypeDictionary
-				{
+				w.CreateActor(plantActor,
+				[
 					new OwnerInit(w.Players.First(p => p.InternalName == info.InternalOwner)),
 					new LocationInit(position)
-				});
+				]);
 			});
 		}
 

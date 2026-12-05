@@ -64,7 +64,7 @@ namespace OpenRA.Mods.OpenSA.Widgets.Logic
 				if (foreground != null)
 					foregroundTemplate = foreground.Get("ROW_TEMPLATE");
 
-				Action<int, int> updateBackground = (_, icons) =>
+				void UpdateBackground(int _, int icons)
 				{
 					var rows = Math.Max(palette.MinimumRows, (icons + palette.Columns - 1) / palette.Columns);
 					rows = Math.Min(rows, palette.MaximumRows);
@@ -100,12 +100,12 @@ namespace OpenRA.Mods.OpenSA.Widgets.Logic
 							foreground.AddChild(row);
 						}
 					}
-				};
+				}
 
-				palette.OnIconCountChanged += updateBackground;
+				palette.OnIconCountChanged += UpdateBackground;
 
 				// Set the initial palette state
-				updateBackground(0, 0);
+				UpdateBackground(0, 0);
 			}
 
 			var typesContainer = widget.Get("PRODUCTION_TYPES");

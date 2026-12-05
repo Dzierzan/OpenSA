@@ -11,6 +11,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Numerics;
 using OpenRA.Graphics;
@@ -45,7 +46,7 @@ namespace OpenRA.Mods.OpenSA.Widgets
 		public readonly ReadyTextStyleOptions ReadyTextStyle = ReadyTextStyleOptions.AlternatingColor;
 		public readonly Color ReadyTextAltColor = Color.Gold;
 		public readonly int Columns = 3;
-		public readonly int2 IconSize = new int2(64, 48);
+		public readonly int2 IconSize = new(64, 48);
 		public readonly int2 IconMargin = int2.Zero;
 		public readonly int2 IconSpriteOffset = int2.Zero;
 
@@ -113,7 +114,7 @@ namespace OpenRA.Mods.OpenSA.Widgets
 		}
 
 		public override Rectangle EventBounds => eventBounds;
-		Dictionary<Rectangle, ProductionIcon> icons = new();
+		Dictionary<Rectangle, ProductionIcon> icons = [];
 		Animation cantBuild;
 		Animation clock;
 		Rectangle eventBounds = Rectangle.Empty;
@@ -144,7 +145,7 @@ namespace OpenRA.Mods.OpenSA.Widgets
 			if (string.IsNullOrEmpty(prefix))
 				emitError($"{widgetNode.Location} must define HotkeyPrefix if HotkeyCount > 0.");
 
-			return Exts.MakeArray(count, i => prefix + (i + 1).ToString("D2"));
+			return Exts.MakeArray(count, i => prefix + (i + 1).ToString("D2", NumberFormatInfo.InvariantInfo));
 		}
 
 		[ObjectCreator.UseCtor]
@@ -166,7 +167,7 @@ namespace OpenRA.Mods.OpenSA.Widgets
 			cantBuild = new Animation(World, NotBuildableAnimation);
 			cantBuild.PlayFetchIndex(NotBuildableSequence, () => 0);
 			hotkeys = Exts.MakeArray(HotkeyCount,
-				i => modData.Hotkeys[HotkeyPrefix + (i + 1).ToString("D2")]);
+				i => modData.Hotkeys[HotkeyPrefix + (i + 1).ToString("D2", NumberFormatInfo.InvariantInfo)]);
 
 			iconOffset = 0.5f * IconSize.ToVector2() + IconSpriteOffset.ToVector2();
 		}
@@ -356,7 +357,7 @@ namespace OpenRA.Mods.OpenSA.Widgets
 			if (item == null)
 				return false;
 
-			var handleCount = 2;
+			const int HandleCount = 2;
 
 			Game.Sound.PlayNotification(World.Map.Rules, World.LocalPlayer, "Sounds", ClickSound, null);
 
@@ -366,7 +367,7 @@ namespace OpenRA.Mods.OpenSA.Widgets
 				Game.Sound.PlayNotification(World.Map.Rules, World.LocalPlayer, "Speech", CurrentQueue.Info.CancelledAudio, World.LocalPlayer.Faction.InternalName);
 				TextNotificationsManager.AddTransientLine(World.LocalPlayer, CurrentQueue.Info.CancelledTextNotification);
 
-				World.IssueOrder(Order.CancelProduction(CurrentQueue.Actor, icon.Name, handleCount));
+				World.IssueOrder(Order.CancelProduction(CurrentQueue.Actor, icon.Name, HandleCount));
 			}
 			else
 			{
@@ -441,7 +442,7 @@ namespace OpenRA.Mods.OpenSA.Widgets
 			if (facility == null || facility.OccupiesSpace == null)
 				return true;
 
-			if (selection.Actors.Count() == 1 && selection.Contains(facility))
+			if (selection.Actors.Count == 1 && selection.Contains(facility))
 				viewport.Center(selection.Actors);
 			else
 				selection.Combine(World, new[] { facility }, false, true);
@@ -458,7 +459,7 @@ namespace OpenRA.Mods.OpenSA.Widgets
 
 		public void RefreshIcons()
 		{
-			icons = new Dictionary<Rectangle, ProductionIcon>();
+			icons = [];
 			var producer = CurrentQueue != null ? CurrentQueue.MostLikelyProducer() : default;
 			if (CurrentQueue == null || producer.Trait == null)
 			{

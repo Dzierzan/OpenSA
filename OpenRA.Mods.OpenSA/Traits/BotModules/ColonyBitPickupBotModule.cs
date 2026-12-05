@@ -22,10 +22,10 @@ namespace OpenRA.Mods.OpenSA.Traits.BotModules
 	public class ColonyBitPickupBotModuleInfo : ConditionalTraitInfo
 	{
 		[Desc("Actor types that should not start hunting for colony bits.")]
-		public readonly HashSet<string> ExcludedUnitTypes = new();
+		public readonly HashSet<string> ExcludedUnitTypes = [];
 
 		[Desc("Only these actor types should start hunting for colony bits.")]
-		public readonly HashSet<string> IncludedUnitTypes = new();
+		public readonly HashSet<string> IncludedUnitTypes = [];
 
 		[Desc("Interval (in ticks) between giving out orders to idle units.")]
 		public readonly int ScanInterval = 50;
@@ -71,16 +71,16 @@ namespace OpenRA.Mods.OpenSA.Traits.BotModules
 			scanForBitsTicks = Info.ScanInterval;
 
 			var bits = world.ActorsHavingTrait<ColonyBit>().ToList();
-			if (!bits.Any())
+			if (bits.Count == 0)
 				return;
 
 			if (Info.CheckTargetsForVisibility)
 				bits.RemoveAll(c => !c.CanBeViewedByPlayer(player));
 
 			var units = world.ActorsHavingTrait<Mobile>().Where(a => a.Owner == player && a.IsIdle
-				&& (Info.IncludedUnitTypes.Contains(a.Info.Name) || (!Info.IncludedUnitTypes.Any() && !Info.ExcludedUnitTypes.Contains(a.Info.Name)))).ToList();
+				&& (Info.IncludedUnitTypes.Contains(a.Info.Name) || (Info.IncludedUnitTypes.Count == 0 && !Info.ExcludedUnitTypes.Contains(a.Info.Name)))).ToList();
 
-			if (!units.Any())
+			if (units.Count == 0)
 				return;
 
 			foreach (var bit in bits)
@@ -94,15 +94,13 @@ namespace OpenRA.Mods.OpenSA.Traits.BotModules
 
 				units.Remove(bitCollector);
 
-				if (squadManagerBotModule == null)
-					squadManagerBotModule = bot.Player.PlayerActor.TraitsImplementing<SquadManagerBotModule>().FirstEnabledTraitOrDefault();
+				squadManagerBotModule ??= bot.Player.PlayerActor.TraitsImplementing<SquadManagerBotModule>().FirstEnabledTraitOrDefault();
 
 				if (squadManagerBotModule != null)
 				{
 					// You got ONE job!
 					var squad = squadManagerBotModule.Squads.FirstOrDefault(s => s.Units.Contains(bitCollector));
-					if (squad != null)
-						squad.Units.Remove(bitCollector);
+					squad?.Units.Remove(bitCollector);
 				}
 
 				var target = Target.FromCell(world, bit.Location);

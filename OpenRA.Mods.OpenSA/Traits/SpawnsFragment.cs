@@ -10,8 +10,8 @@
 #endregion
 
 using System;
-using System.Linq;
 using System.Collections.Immutable;
+using System.Linq;
 using OpenRA.GameRules;
 using OpenRA.Mods.Common;
 using OpenRA.Mods.Common.Traits;
@@ -38,7 +38,7 @@ namespace OpenRA.Mods.OpenSA.Traits
 		public readonly int Chance = 100;
 
 		[Desc("Target offsets relative to actor center position + LocalOffset.")]
-		public readonly WVec[] Offsets = { new WVec(0, 0, 0) };
+		public readonly WVec[] Offsets = { new(0, 0, 0) };
 
 		[Desc("If set, Offset's Z value will be used as absolute height instead of explosion height.")]
 		public readonly bool UseZOffsetAsAbsoluteHeight = false;

@@ -18,7 +18,7 @@ using OpenRA.Primitives;
 
 namespace OpenRA.Mods.OpenSA.UtilityCommands
 {
-	public class MapImporter
+	public sealed class MapImporter
 	{
 		const int MapCordonWidth = 2;
 
@@ -367,7 +367,7 @@ namespace OpenRA.Mods.OpenSA.UtilityCommands
 
 			var playerReference = new PlayerReference
 			{
-				Name = faction.Substring(0, 1).ToUpper() + faction.Substring(1),
+				Name = faction[..1].ToUpperInvariant() + faction[1..],
 				Faction = faction,
 				Color = color
 			};

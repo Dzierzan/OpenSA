@@ -9,6 +9,7 @@
  */
 #endregion
 
+using System;
 using OpenRA.Mods.Common.Traits;
 using OpenRA.Primitives;
 using OpenRA.Traits;
@@ -46,7 +47,7 @@ namespace OpenRA.Mods.OpenSA.Traits.Radar
 			if (self.Owner.InternalName == "Neutral" || self.Owner.InternalName == "Creeps")
 				return info.NeutralCreepsOverride;
 
-			if (self.Owner.InternalName.StartsWith("Multi"))
+			if (self.Owner.InternalName.StartsWith("Multi", StringComparison.Ordinal))
 				return color;
 
 			if (self.Owner.Faction.InternalName == "ants")

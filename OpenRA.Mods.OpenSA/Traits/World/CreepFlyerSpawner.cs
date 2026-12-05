@@ -9,12 +9,11 @@
  */
 #endregion
 
-using System.Linq;
 using System.Collections.Immutable;
+using System.Linq;
 using OpenRA.Mods.Common;
 using OpenRA.Mods.Common.Activities;
 using OpenRA.Mods.Common.Traits;
-using OpenRA.Primitives;
 using OpenRA.Traits;
 
 namespace OpenRA.Mods.OpenSA.Traits.World
@@ -72,7 +71,7 @@ namespace OpenRA.Mods.OpenSA.Traits.World
 			if (!enabled)
 				return;
 
-			if (info.Tileset != null & self.World.Map.Tileset != info.Tileset)
+			if (info.Tileset != null && self.World.Map.Tileset != info.Tileset)
 				return;
 
 			if (--ticks <= 0)
@@ -99,12 +98,12 @@ namespace OpenRA.Mods.OpenSA.Traits.World
 				var startEdge = target - (self.World.Map.DistanceToEdge(target, -delta) + info.Cordon).Length * delta / 1024;
 				var finishEdge = target + (self.World.Map.DistanceToEdge(target, delta) + info.Cordon).Length * delta / 1024;
 
-				var flyer = w.CreateActor(actorType, new TypeDictionary
-				{
+				var flyer = w.CreateActor(actorType,
+				[
 					new CenterPositionInit(startEdge),
 					new OwnerInit(self.World.Players.First(p => p.InternalName == info.InternalOwner)),
 					new FacingInit(facing),
-				});
+				]);
 
 				flyer.QueueActivity(false, new Fly(flyer, Target.FromPos(finishEdge)));
 				flyer.QueueActivity(new RemoveSelf());

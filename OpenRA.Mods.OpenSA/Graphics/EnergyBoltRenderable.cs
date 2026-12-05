@@ -15,7 +15,7 @@ using OpenRA.Primitives;
 
 namespace OpenRA.Mods.OpenSA.Graphics
 {
-	public struct EnergyBoltRenderable : IRenderable, IFinalizedRenderable
+	public readonly struct EnergyBoltRenderable : IRenderable, IFinalizedRenderable
 	{
 		readonly WPos[] offsets;
 		readonly int zOffset;

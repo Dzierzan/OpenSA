@@ -20,10 +20,10 @@ namespace OpenRA.Mods.OpenSA.SpriteLoaders
 	public class DdfSpriteFrame : ISpriteFrame
 	{
 		public SpriteFrameType Type { get { return SpriteFrameType.Indexed8; } }
-		public Size Size { get; private set; }
-		public Size FrameSize { get; private set; }
+		public Size Size { get; }
+		public Size FrameSize { get; }
 		public Vector2 Offset { get; private set; }
-		public byte[] Data { get; private set; }
+		public byte[] Data { get; }
 
 		public bool DisableExportPadding { get { return true; } }
 
@@ -77,10 +77,10 @@ namespace OpenRA.Mods.OpenSA.SpriteLoaders
 	public class QuarterDdfTile : ISpriteFrame
 	{
 		public SpriteFrameType Type { get { return SpriteFrameType.Indexed8; } }
-		public Size Size { get; private set; }
-		public Size FrameSize { get; private set; }
+		public Size Size { get; }
+		public Size FrameSize { get; }
 		public Vector2 Offset { get; private set; }
-		public byte[] Data { get; private set; }
+		public byte[] Data { get; }
 
 		public bool DisableExportPadding { get { return true; } }
 

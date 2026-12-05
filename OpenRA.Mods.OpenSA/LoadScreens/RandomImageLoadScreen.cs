@@ -9,7 +9,6 @@
  */
 #endregion
 
-using System.Collections.Generic;
 using System.Numerics;
 using OpenRA.FileSystem;
 using OpenRA.Graphics;

@@ -31,7 +31,7 @@ namespace OpenRA.Mods.OpenSA.Widgets.Logic
 		{
 			promptAccepted = true;
 			Ui.ResetAll();
-			Game.LoadWidget(world, "MAINMENU", Ui.Root, new WidgetArgs());
+			Game.LoadWidget(world, "MAINMENU", Ui.Root, []);
 		}
 	}
 }

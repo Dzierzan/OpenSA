@@ -51,7 +51,7 @@ namespace OpenRA.Mods.OpenSA.Traits.World
 					var g = s.ReadUInt8();
 					var b = s.ReadUInt8();
 					var a = s.ReadUInt8();
-					colors[i] = (uint)Color.FromArgb(a == 4 ? 0xff : 0x00, r, g, b).ToArgb();
+					colors[i] = Color.FromArgb(a == 4 ? 0xff : 0x00, r, g, b).ToArgb();
 				}
 			}
 

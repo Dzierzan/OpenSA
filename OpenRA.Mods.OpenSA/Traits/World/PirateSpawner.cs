@@ -11,11 +11,10 @@
 
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Collections.Immutable;
+using System.Linq;
 using OpenRA.Mods.Common;
 using OpenRA.Mods.Common.Traits;
-using OpenRA.Primitives;
 using OpenRA.Traits;
 
 namespace OpenRA.Mods.OpenSA.Traits.World
@@ -101,11 +100,11 @@ namespace OpenRA.Mods.OpenSA.Traits.World
 
 		void SpawnActor(Actor self, CPos? spawnPoint)
 		{
-			self.World.AddFrameEndTask(w => w.CreateActor(info.Actors.Random(self.World.SharedRandom), new TypeDictionary
-			{
+			self.World.AddFrameEndTask(w => w.CreateActor(info.Actors.Random(self.World.SharedRandom),
+			[
 				new OwnerInit(w.Players.First(x => x.PlayerName == info.Owner)),
 				new LocationInit(spawnPoint.Value)
-			}));
+			]));
 
 			actorsPresent++;
 		}

@@ -36,7 +36,7 @@ namespace OpenRA.Mods.OpenSA.EditorBrushes
 		readonly ITiledTerrainRenderer terrainRenderer;
 
 		CPos cell;
-		readonly List<IRenderable> preview = new();
+		readonly List<IRenderable> preview = [];
 
 		public CustomEditorTileBrush(EditorViewportControllerWidget editorWidget, ushort id, WorldRenderer wr)
 		{

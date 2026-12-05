@@ -32,7 +32,7 @@ namespace OpenRA.Mods.OpenSA.Warheads
 		public readonly string ExplodeWeapon = null;
 
 		[Desc("Terrain where the projectile explodes instead of bouncing.")]
-		public readonly HashSet<string> InvalidBounceTerrain = new();
+		public readonly HashSet<string> InvalidBounceTerrain = [];
 
 		[Desc("Modify distance of each bounce by this percentage of previous distance.")]
 		public readonly int BounceRangeModifier = 100;
@@ -68,8 +68,7 @@ namespace OpenRA.Mods.OpenSA.Warheads
 			if (InvalidBounceTerrain.Contains(world.Map.GetTerrainInfo(cell).Type)
 				|| world.ActorMap.AnyActorsAt(world.Map.CellContaining(position)))
 			{
-				if (explodeWeapon != null)
-					explodeWeapon.Impact(target, args);
+				explodeWeapon?.Impact(target, args);
 
 				return;
 			}
