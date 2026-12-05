@@ -149,6 +149,7 @@ Player:
 		EffectSequence: paralyze_explosion
 		AllowMultiple: True
 		Prerequisites: ~debug
+		BlockedCursor: move-blocked
 	SpawnActorPower@spacefighter:
 		OrderName: SupportPowerSpacefighter
 		Actor: spacefighter
@@ -163,6 +164,7 @@ Player:
 		EffectSequence: paralyze_explosion
 		AllowMultiple: True
 		Prerequisites: ~debug
+		BlockedCursor: move-blocked
 
 EditorPlayer:
 	Inherits: ^CorePlayer
@@ -339,11 +341,11 @@ EditorWorld:
 	EditorCursorLayer:
 	EditorActionManager:
 	EditorSelectionLayer:
-		Palette: OpenSA
 	BuildableTerrainOverlay:
 		AllowedTerrainTypes: Clear, Rock, Vegetation
 		Image: editor-overlay
 		Sequence: copy
+	MarkerLayerOverlay:
 
 colony_bit1:
 	Inherits: ^CoreVisibleActor

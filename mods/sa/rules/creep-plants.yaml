@@ -219,7 +219,7 @@ lolly_blue:
 		Name: Death Lolly
 	Health:
 		HP: 13000
-	Explodes:
+	FireWarheadsOnDeath:
 		Weapon: death_lolly
 		EmptyWeapon: death_lolly
 	ExternalCondition@SELF_DESTRUCT:

@@ -1,40 +1,46 @@
 Metadata:
-	Title: OpenSA Content Manager
+	Title: mod-title
 	Version: {DEV_VERSION}
 	Hidden: true
 
-Packages:
-	.
-	$sacontent: sacontent
-	^EngineDir|mods/common: common
+FileSystem: DefaultFileSystem
+	Packages:
+		^EngineDir
+		^EngineDir|mods/common-content: content
+		^EngineDir|mods/common: common
+		$sacontent: sacontent
 
 Rules:
-	sacontent|rules.yaml
+	content|rules.yaml
 
 Cursors:
-	sacontent|cursors.yaml
+	content|cursors.yaml
 
 Chrome:
-	sacontent|chrome.yaml
+	content|chrome.yaml
 
-Assemblies:
-	^BinDir|OpenRA.Mods.Common.dll
+Assemblies: OpenRA.Mods.Common.dll
 
 ChromeLayout:
-	sacontent|content.yaml
+	content|content.yaml
 
 Notifications:
-	sacontent|notifications.yaml
-
-Translations:
-	common|languages/en.ftl
+	content|notifications.yaml
 
 LoadScreen: ModContentLoadScreen
 	Image: sacontent|chrome.png
+	Image2x: sacontent|chrome-2x.png
+	Image3x: sacontent|chrome-3x.png
 
 ChromeMetrics:
 	common|metrics.yaml
-	sacontent|metrics.yaml
+	content|metrics.yaml
+
+FluentMessages:
+	common|fluent/common.ftl
+	content|fluent/content.ftl
+	content|fluent/chrome.ftl
+	sacontent|fluent/chrome.ftl
 
 Fonts:
 	Tiny:
@@ -62,14 +68,26 @@ Fonts:
 		Size: 24
 		Ascender: 18
 
-SoundFormats:
+ModContent:
+	Mod: sa
+	QuickDownload: basefiles
+	Packages:
+		ContentPackage@base:
+			Title: modcontent-package-basefiles
+			Identifier: base
+			TestFiles: ^SupportDir|Content/sa/Sprites/Game.ANI, ^SupportDir|Content/sa/Sprites/Game.DDF, ^SupportDir|Content/sa/Sprites/Game.MIN, ^SupportDir|Content/sa/Sounds/Game.SDF, ^SupportDir|Content/sa/Sprites/Start.ANI, ^SupportDir|Content/sa/Sprites/Start.DDF, ^SupportDir|Content/sa/Sprites/Start.MIN, ^SupportDir|Content/sa/Sounds/Start.SDF
+			Sources: gate5
+			Required: true
+			Download: basefiles
+	Downloads:
+		sacontent|installer/downloads.yaml
+	Sources:
+		sacontent|installer/gate5.yaml
 
-VideoFormats:
+SoundFormats:
 
 SpriteFormats: PngSheet
 
-SpriteSequenceFormat: DefaultSpriteSequence
-
-ModelSequenceFormat: PlaceholderModelSequence
-
 TerrainFormat: DefaultTerrain
+
+SpriteSequenceFormat: DefaultSpriteSequence
