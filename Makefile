@@ -166,7 +166,8 @@ check: engine
 ifneq ("$(MOD_SOLUTION_FILES)","")
 	@echo "Compiling in Debug mode..."
 	@$(DOTNET) clean -c Debug --nologo --verbosity minimal
-	@$(DOTNET) build -c Debug -nologo -warnaserror -p:TargetPlatform=$(TARGETPLATFORM)
+	@# CA1830 is reported in the engine code by newer .NET SDKs; keep it as a warning there
+	@$(DOTNET) build -c Debug -nologo -warnaserror -p:WarningsNotAsErrors=CA1830 -p:TargetPlatform=$(TARGETPLATFORM)
 endif
 	@echo "Checking for explicit interface violations..."
 	@./utility.sh --check-explicit-interfaces

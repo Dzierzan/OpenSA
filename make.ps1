@@ -122,7 +122,8 @@ function Check-Command
 
 	dotnet clean -c Debug --nologo --verbosity minimal
 	$rid = if ($env:PROCESSOR_ARCHITECTURE -eq "ARM64") { "win-arm64" } else { "win-x64" }
-	dotnet build -c Debug --nologo -warnaserror -p:TargetPlatform=$rid
+	# CA1830 is reported in the engine code by newer .NET SDKs; keep it as a warning there
+	dotnet build -c Debug --nologo -warnaserror -p:WarningsNotAsErrors=CA1830 -p:TargetPlatform=$rid
 
 	if ($lastexitcode -ne 0)
 	{
