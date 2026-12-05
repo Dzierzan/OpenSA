@@ -1,5 +1,6 @@
 World:
 	MissionData:
+		Briefing: briefing-none
 		StartVideo: sa|bits/videos/TeamLogoBlue.vqa
 		WinVideo: sa|bits/videos/TeamWinBlue.vqa
 

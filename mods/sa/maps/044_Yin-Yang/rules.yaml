@@ -1,5 +1,6 @@
 World:
 	MissionData:
+		Briefing: briefing-none
 		StartVideo: sa|bits/videos/TeamLogoYellow.vqa
 		WinVideo: sa|bits/videos/TeamWinYellow.vqa
 
