@@ -1,0 +1,251 @@
+^MapGenerators:
+	OpenSAMapGenerator@opensa:
+		Type: opensa
+		Name: map-generator-opensa
+		Tilesets: CANDY, DESERT, NORMAL, SWAMP
+		Options:
+			MultiChoiceOption@hidden_defaults:
+				Choice@hidden_defaults:
+					Parameters:
+						Rotations: 1
+						Mirror: None
+						TerrainFeatureSize: 20480
+						RockFeatureSize: 16384
+						TerrainSmoothing: 4
+						SmoothingThreshold: 833
+						Water: 150
+						MinimumLandWaterThickness: 6
+						Rock: 300
+						MinimumRockThickness: 6
+						RockContourSpacing: 3
+						Vegetation: 400
+						MinimumVegetationThickness: 4
+						VegetationContourSpacing: 2
+						CreateEntities: True
+						AreaEntityBonus: 0
+						PlayerCountEntityBonus: 1000000
+						CentralSpawnReservationFraction: 250
+						SpawnRegionSize: 12
+						SpawnBuildSize: 6
+						MinimumSpawnRadius: 6
+						SpawnReservation: 16
+						Colonies: 3
+						ColonyReservation: 10
+						ColonyOwner: Creeps
+						ColonyWeights:
+							ants_colony: 1
+							beetles_colony: 1
+							scorpions_colony: 1
+							spiders_colony: 1
+							wasps_colony: 1
+						Plants: 140
+						MinimumPlantSpacing: 2
+						LandTile: 32
+						WaterSegmentType: Water
+						RockSegmentType: Rock
+						VegetationSegmentType: Vegetation
+						SegmentedBrushes: Segmented
+						LandBrushes: Clear
+						WaterBrushes: Water
+						RockBrushes: Rock
+						VegetationBrushes: Vegetation
+						PlantBrushes: Plants
+						PlayableTerrain: Clear, Rock, Vegetation
+						ZoneableTerrain: Clear
+			IntegerOption@Seed:
+				Label: label-opensa-map-generator-option-seed
+				Parameter: Seed
+				Default: 0
+			MultiChoiceOption@TerrainType:
+				Label: label-opensa-map-generator-option-terrain-type
+				Priority: 2
+				Default: Mixed
+				Choice@Mixed:
+					Label: label-opensa-map-generator-choice-terrain-type-mixed
+					Parameters:
+				Choice@Lakes:
+					Label: label-opensa-map-generator-choice-terrain-type-lakes
+					Parameters:
+						Water: 300
+						Rock: 150
+				Choice@Rocky:
+					Label: label-opensa-map-generator-choice-terrain-type-rocky
+					Parameters:
+						Water: 50
+						Rock: 450
+						Vegetation: 250
+				Choice@Overgrown:
+					Label: label-opensa-map-generator-choice-terrain-type-overgrown
+					Parameters:
+						Water: 100
+						Rock: 400
+						Vegetation: 650
+				Choice@Plains:
+					Label: label-opensa-map-generator-choice-terrain-type-plains
+					Parameters:
+						Water: 0
+						Rock: 100
+			MultiIntegerChoiceOption@Players:
+				Label: label-opensa-map-generator-option-players
+				Parameter: Players
+				Choices: 1, 2, 3, 4, 5, 6, 7, 8
+				Default: 2
+				Priority: 1
+			MultiChoiceOption@Symmetry:
+				Label: label-opensa-map-generator-option-symmetry
+				Default: 2Rotations
+				Priority: 1
+				Choice@None:
+					Label: label-opensa-map-generator-choice-symmetry-none
+					Parameters:
+						Mirror: None
+				Choice@LeftMatchesRight:
+					Label: label-opensa-map-generator-choice-symmetry-mirror-horizontal
+					Players: 2, 4, 6, 8
+					Parameters:
+						Mirror: LeftMatchesRight
+				Choice@TopLeftMatchesBottomRight:
+					Label: label-opensa-map-generator-choice-symmetry-mirror-diagonal-tl
+					Players: 2, 4, 6, 8
+					Parameters:
+						Mirror: TopLeftMatchesBottomRight
+				Choice@TopMatchesBottom:
+					Label: label-opensa-map-generator-choice-symmetry-mirror-vertical
+					Players: 2, 4, 6, 8
+					Parameters:
+						Mirror: TopMatchesBottom
+				Choice@TopRightMatchesBottomLeft:
+					Label: label-opensa-map-generator-choice-symmetry-mirror-diagonal-tr
+					Players: 2, 4, 6, 8
+					Parameters:
+						Mirror: TopRightMatchesBottomLeft
+				Choice@2Rotations:
+					Label: label-opensa-map-generator-choice-symmetry-2-rotations
+					Players: 2, 4, 6, 8
+					Parameters:
+						Rotations: 2
+				Choice@3Rotations:
+					Label: label-opensa-map-generator-choice-symmetry-3-rotations
+					Players: 3, 6
+					Parameters:
+						Rotations: 3
+				Choice@4Rotations:
+					Label: label-opensa-map-generator-choice-symmetry-4-rotations
+					Players: 4, 8
+					Parameters:
+						Rotations: 4
+				Choice@5Rotations:
+					Label: label-opensa-map-generator-choice-symmetry-5-rotations
+					Players: 5
+					Parameters:
+						Rotations: 5
+				Choice@6Rotations:
+					Label: label-opensa-map-generator-choice-symmetry-6-rotations
+					Players: 6
+					Parameters:
+						Rotations: 6
+				Choice@7Rotations:
+					Label: label-opensa-map-generator-choice-symmetry-7-rotations
+					Players: 7
+					Parameters:
+						Rotations: 7
+				Choice@8Rotations:
+					Label: label-opensa-map-generator-choice-symmetry-8-rotations
+					Players: 8
+					Parameters:
+						Rotations: 8
+			MultiChoiceOption@Colonies:
+				Label: label-opensa-map-generator-option-colonies
+				Default: Medium
+				Choice@None:
+					Label: label-opensa-map-generator-choice-colonies-none
+					Parameters:
+						Colonies: 0
+				Choice@Low:
+					Label: label-opensa-map-generator-choice-colonies-low
+					Parameters:
+						Colonies: 1
+				Choice@Medium:
+					Label: label-opensa-map-generator-choice-colonies-medium
+					Parameters:
+						Colonies: 3
+				Choice@High:
+					Label: label-opensa-map-generator-choice-colonies-high
+					Parameters:
+						Colonies: 5
+				Choice@VeryHigh:
+					Label: label-opensa-map-generator-choice-colonies-very-high
+					Parameters:
+						Colonies: 8
+			MultiChoiceOption@Density:
+				Label: label-opensa-map-generator-option-density
+				Default: Players
+				Priority: 1
+				Choice@Players:
+					Label: label-opensa-map-generator-choice-density-players
+					Parameters:
+						AreaEntityBonus: 0
+						PlayerCountEntityBonus: 1000000
+				Choice@AreaAndPlayers:
+					Label: label-opensa-map-generator-choice-density-area-and-players
+					Parameters:
+						AreaEntityBonus: 200
+						PlayerCountEntityBonus: 500000
+				Choice@AreaLow:
+					Label: label-opensa-map-generator-choice-density-area-low
+					Parameters:
+						AreaEntityBonus: 200
+						PlayerCountEntityBonus: 0
+				Choice@AreaMedium:
+					Label: label-opensa-map-generator-choice-density-area-medium
+					Parameters:
+						AreaEntityBonus: 400
+						PlayerCountEntityBonus: 0
+				Choice@AreaHigh:
+					Label: label-opensa-map-generator-choice-density-area-high
+					Parameters:
+						AreaEntityBonus: 600
+						PlayerCountEntityBonus: 0
+			MultiChoiceOption@Plants:
+				Label: label-opensa-map-generator-option-plants
+				Default: Normal
+				Priority: 3
+				Visibility: Editor
+				Choice@Normal:
+					Label: label-opensa-map-generator-choice-plants-normal
+					Parameters:
+				Choice@None:
+					Label: label-opensa-map-generator-choice-plants-none
+					Parameters:
+						Plants: 0
+				Choice@Sparse:
+					Label: label-opensa-map-generator-choice-plants-sparse
+					Parameters:
+						Plants: 70
+				Choice@Lush:
+					Label: label-opensa-map-generator-choice-plants-lush
+					Parameters:
+						Plants: 220
+	ClearMapGenerator@clear:
+		Type: clear
+		Name: map-generator-clear
+		Tilesets: CANDY, DESERT, NORMAL, SWAMP
+		Options:
+			MultiChoiceOption@Tile:
+				Label: label-clear-map-generator-option-tile
+				Choice@Clear:
+					Label: label-clear-map-generator-choice-tile-clear
+					Parameters:
+						Tile: 32
+				Choice@Water:
+					Label: label-clear-map-generator-choice-tile-water
+					Parameters:
+						Tile: 9
+				Choice@Rock:
+					Label: label-clear-map-generator-choice-tile-rock
+					Parameters:
+						Tile: 46
+				Choice@Vegetation:
+					Label: label-clear-map-generator-choice-tile-vegetation
+					Parameters:
+						Tile: 78
