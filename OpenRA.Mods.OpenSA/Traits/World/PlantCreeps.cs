@@ -38,7 +38,15 @@ namespace OpenRA.Mods.OpenSA.Traits.World
 
 		IEnumerable<LobbyOption> ILobbyOptions.LobbyOptions(MapPreview map)
 		{
-			yield return new LobbyBooleanOption(map, "plants", CheckboxLabel, CheckboxDescription, CheckboxVisible, CheckboxDisplayOrder, CheckboxEnabled, CheckboxLocked);
+			yield return new LobbyBooleanOption(
+				map,
+				"plants",
+				CheckboxLabel,
+				CheckboxDescription,
+				CheckboxVisible,
+				CheckboxDisplayOrder,
+				CheckboxEnabled,
+				CheckboxLocked);
 		}
 
 		public override object Create(ActorInitializer init) { return new PlantCreeps(this); }

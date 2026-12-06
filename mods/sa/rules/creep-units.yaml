@@ -229,6 +229,6 @@ flying_machine:
 		VoiceSet: NeutralVoiceFlyingMachine
 	DeathSounds:
 		Voice: Die
-	Explodes:
+	FireWarheadsOnDeath:
 		Weapon: dieFlyingMachine
 		EmptyWeapon: dieFlyingMachine

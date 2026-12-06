@@ -11,6 +11,7 @@
 
 using System.Collections.Generic;
 using System.Linq;
+using OpenRA.FileSystem;
 using OpenRA.Graphics;
 using OpenRA.Mods.Common.LoadScreens;
 using OpenRA.Primitives;
@@ -27,10 +28,10 @@ namespace OpenRA.Mods.OpenSA.LoadScreens
 		Sheet sheet;
 		int density;
 
-		public override void Init(ModData modData, Dictionary<string, string> info)
+		public override void Init(Manifest manifest, IReadOnlyFileSystem fileSystem)
 		{
-			base.Init(modData, info);
-			Info = info;
+			base.Init(manifest, fileSystem);
+			Info = manifest.LoadScreen.ToDictionary(my => my.Value);
 		}
 
 		public abstract void DisplayInner(Renderer r, Sheet s, int density);
@@ -78,7 +79,7 @@ namespace OpenRA.Mods.OpenSA.LoadScreens
 
 				totalCount = Game.CosmeticRandom.TotalCount;
 
-				using (var stream = ModData.DefaultFileSystem.Open(file.Trim()))
+				using (var stream = fileSystem.Open(file.Trim()))
 				{
 					sheet = new Sheet(SheetType.BGRA, stream);
 					sheet.GetTexture().ScaleFilter = TextureScaleFilter.Linear;

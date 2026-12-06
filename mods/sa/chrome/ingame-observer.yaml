@@ -13,12 +13,12 @@ Container@OBSERVER_WIDGETS:
 			DisableWorldSounds: true
 		Container@GAME_TIMER_BLOCK:
 			Logic: GameTimerLogic
-			X: (WINDOW_RIGHT - WIDTH) / 2
+			X: (WINDOW_WIDTH - WIDTH) / 2
 			Width: 100
 			Height: 55
 			Children:
 				LabelWithTooltip@GAME_TIMER:
-					Width: PARENT_RIGHT
+					Width: PARENT_WIDTH
 					Height: 30
 					Align: Center
 					Font: Title
@@ -27,13 +27,13 @@ Container@OBSERVER_WIDGETS:
 					TooltipTemplate: SIMPLE_TOOLTIP
 				Label@GAME_TIMER_STATUS:
 					Y: 32
-					Width: PARENT_RIGHT
+					Width: PARENT_WIDTH
 					Height: 15
 					Align: Center
 					Font: Bold
 					Contrast: true
 		Background@RADAR_BG:
-			X: WINDOW_RIGHT - 255
+			X: WINDOW_WIDTH - 255
 			Y: 5
 			Width: 250
 			Height: 250
@@ -41,17 +41,17 @@ Container@OBSERVER_WIDGETS:
 				Radar@INGAME_RADAR:
 					X: 10
 					Y: 10
-					Width: PARENT_RIGHT - 19
-					Height: PARENT_BOTTOM - 19
+					Width: PARENT_WIDTH - 19
+					Height: PARENT_HEIGHT - 19
 					WorldInteractionController: INTERACTION_CONTROLLER
 				VideoPlayer@PLAYER:
 					X: 10
 					Y: 10
-					Width: PARENT_RIGHT - 20
-					Height: PARENT_BOTTOM - 20
+					Width: PARENT_WIDTH - 20
+					Height: PARENT_HEIGHT - 20
 					Skippable: false
 		Background@OBSERVER_CONTROL_BG:
-			X: WINDOW_RIGHT - 255
+			X: WINDOW_WIDTH - 255
 			Y: 260
 			Width: 250
 			Height: 55
@@ -72,14 +72,16 @@ Container@OBSERVER_WIDGETS:
 							Height: 23
 							X: 4
 							Y: 2
-						Label@LABEL:
+						LabelWithTooltip@LABEL:
 							X: 34
 							Width: 60
 							Height: 25
 							Shadow: True
+							TooltipContainer: TOOLTIP_CONTAINER
+							TooltipTemplate: SIMPLE_TOOLTIP
 						Label@NOFLAG_LABEL:
 							X: 5
-							Width: PARENT_RIGHT
+							Width: PARENT_WIDTH
 							Height: 25
 							Shadow: True
 				Container@REPLAY_PLAYER:
@@ -183,33 +185,33 @@ Container@OBSERVER_WIDGETS:
 				Container@GRAPH_BG:
 					Y: 30
 					X: 0
-					Width: PARENT_RIGHT
+					Width: PARENT_WIDTH
 					Height: 25
 					Children:
 						Container@BASIC_STATS_HEADERS:
 							X: 0
 							Y: 0
 							Width: 700
-							Height: PARENT_BOTTOM
+							Height: PARENT_HEIGHT
 							Children:
 								ColorBlock@HEADER_COLOR:
 									X: 0
 									Y: 0
 									Color: 00000090
-									Width: PARENT_RIGHT - 200
-									Height: PARENT_BOTTOM
+									Width: PARENT_WIDTH - 200
+									Height: PARENT_HEIGHT
 								GradientColorBlock@HEADER_GRADIENT:
-									X: PARENT_RIGHT - 200
+									X: PARENT_WIDTH - 200
 									Y: 0
 									TopLeftColor: 00000090
 									BottomLeftColor: 00000090
 									Width: 200
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 								Label@PLAYER_HEADER:
 									X: 35
 									Y: 0
 									Width: 120
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Font: Bold
 									Text: Player
 									Align: Left
@@ -218,7 +220,7 @@ Container@OBSERVER_WIDGETS:
 									X: 155
 									Y: 0
 									Width: 40
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Font: Bold
 									Text: Kills
 									Align: Right
@@ -227,7 +229,7 @@ Container@OBSERVER_WIDGETS:
 									X: 215
 									Y: 0
 									Width: 60
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Font: Bold
 									Text: Deaths
 									Align: Right
@@ -236,7 +238,7 @@ Container@OBSERVER_WIDGETS:
 									X: 275
 									Y: 0
 									Width: 60
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Font: Bold
 									Text: Score
 									Align: Right
@@ -245,7 +247,7 @@ Container@OBSERVER_WIDGETS:
 									X: 335
 									Y: 0
 									Width: 60
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Font: Bold
 									Text: APM
 									Align: Right
@@ -254,32 +256,32 @@ Container@OBSERVER_WIDGETS:
 							X: 0
 							Y: 0
 							Width: 640
-							Height: PARENT_BOTTOM
+							Height: PARENT_HEIGHT
 							Children:
 								ColorBlock@HEADER_COLOR:
 									X: 0
 									Y: 0
 									Color: 00000090
-									Width: PARENT_RIGHT - 200
-									Height: PARENT_BOTTOM
+									Width: PARENT_WIDTH - 200
+									Height: PARENT_HEIGHT
 								GradientColorBlock@HEADER_GRADIENT:
-									X: PARENT_RIGHT - 200
+									X: PARENT_WIDTH - 200
 									Y: 0
 									TopLeftColor: 00000090
 									BottomLeftColor: 00000090
 									Width: 200
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 								Label@PLAYER_HEADER:
 									X: 35
 									Width: 120
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Font: Bold
 									Text: Player
 									Shadow: True
 								Label@COLONIES_HEADER:
 									X: 155
 									Width: 80
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Font: Bold
 									Text: Colonies
 									Align: Right
@@ -288,26 +290,26 @@ Container@OBSERVER_WIDGETS:
 							X: 0
 							Y: 0
 							Width: 400
-							Height: PARENT_BOTTOM
+							Height: PARENT_HEIGHT
 							Children:
 								ColorBlock@HEADER_COLOR:
 									X: 0
 									Y: 0
 									Color: 00000090
-									Width: PARENT_RIGHT - 200
-									Height: PARENT_BOTTOM
+									Width: PARENT_WIDTH - 200
+									Height: PARENT_HEIGHT
 								GradientColorBlock@HEADER_GRADIENT:
-									X: PARENT_RIGHT - 200
+									X: PARENT_WIDTH - 200
 									Y: 0
 									TopLeftColor: 00000090
 									BottomLeftColor: 00000090
 									Width: 200
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 								Label@PLAYER_HEADER:
 									X: 35
 									Y: 0
 									Width: 120
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Font: Bold
 									Text: Player
 									Align: Left
@@ -316,7 +318,7 @@ Container@OBSERVER_WIDGETS:
 									X: 155
 									Y: 0
 									Width: 100
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Font: Bold
 									Text: Production
 									Shadow: True
@@ -324,26 +326,26 @@ Container@OBSERVER_WIDGETS:
 							X: 0
 							Y: 0
 							Width: 400
-							Height: PARENT_BOTTOM
+							Height: PARENT_HEIGHT
 							Children:
 								ColorBlock@HEADER_COLOR:
 									X: 0
 									Y: 0
 									Color: 00000090
-									Width: PARENT_RIGHT - 200
-									Height: PARENT_BOTTOM
+									Width: PARENT_WIDTH - 200
+									Height: PARENT_HEIGHT
 								GradientColorBlock@HEADER_GRADIENT:
-									X: PARENT_RIGHT - 200
+									X: PARENT_WIDTH - 200
 									Y: 0
 									TopLeftColor: 00000090
 									BottomLeftColor: 00000090
 									Width: 200
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 								Label@PLAYER_HEADER:
 									X: 40
 									Y: 0
 									Width: 120
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Font: Bold
 									Text: Player
 									Align: Left
@@ -352,7 +354,7 @@ Container@OBSERVER_WIDGETS:
 									X: 160
 									Y: 0
 									Width: 100
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Font: Bold
 									Text: Army
 									Shadow: True
@@ -360,26 +362,26 @@ Container@OBSERVER_WIDGETS:
 							X: 0
 							Y: 0
 							Width: 735
-							Height: PARENT_BOTTOM
+							Height: PARENT_HEIGHT
 							Children:
 								ColorBlock@HEADER_COLOR:
 									X: 0
 									Y: 0
 									Color: 00000090
-									Width: PARENT_RIGHT - 200
-									Height: PARENT_BOTTOM
+									Width: PARENT_WIDTH - 200
+									Height: PARENT_HEIGHT
 								GradientColorBlock@HEADER_GRADIENT:
-									X: PARENT_RIGHT - 200
+									X: PARENT_WIDTH - 200
 									Y: 0
 									TopLeftColor: 00000090
 									BottomLeftColor: 00000090
 									Width: 200
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 								Label@PLAYER_HEADER:
 									X: 35
 									Y: 0
 									Width: 120
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Font: Bold
 									Text: Player
 									Align: Left
@@ -388,7 +390,7 @@ Container@OBSERVER_WIDGETS:
 									X: 155
 									Y: 0
 									Width: 90
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Font: Bold
 									Text: Killed
 									Align: Right
@@ -397,7 +399,7 @@ Container@OBSERVER_WIDGETS:
 									X: 215
 									Y: 0
 									Width: 80
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Font: Bold
 									Text: Lost
 									Align: Right
@@ -406,7 +408,7 @@ Container@OBSERVER_WIDGETS:
 									X: 305
 									Y: 0
 									Width: 60
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Font: Bold
 									Text: Vision
 									Align: Right
@@ -414,7 +416,7 @@ Container@OBSERVER_WIDGETS:
 				ScrollPanel@PLAYER_STATS_PANEL:
 					X: 0
 					Y: 55
-					Width: PARENT_RIGHT
+					Width: PARENT_WIDTH
 					Height: 250
 					TopBottomSpacing: 0
 					BorderWidth: 0
@@ -432,20 +434,20 @@ Container@OBSERVER_WIDGETS:
 									X: 0
 									Y: 0
 									Color: 00000090
-									Width: PARENT_RIGHT - 200
-									Height: PARENT_BOTTOM
+									Width: PARENT_WIDTH - 200
+									Height: PARENT_HEIGHT
 								GradientColorBlock@TEAM_GRADIENT:
-									X: PARENT_RIGHT - 200
+									X: PARENT_WIDTH - 200
 									Y: 0
 									TopLeftColor: 00000090
 									BottomLeftColor: 00000090
 									Width: 200
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 								Label@TEAM:
 									X: 10
 									Y: 0
-									Width: PARENT_RIGHT
-									Height: PARENT_BOTTOM
+									Width: PARENT_WIDTH
+									Height: PARENT_HEIGHT
 									Font: Bold
 									Shadow: True
 						ScrollItem@BASIC_PLAYER_TEMPLATE:
@@ -458,13 +460,13 @@ Container@OBSERVER_WIDGETS:
 								ColorBlock@PLAYER_COLOR:
 									X: 0
 									Y: 0
-									Width: PARENT_RIGHT - 200
-									Height: PARENT_BOTTOM
+									Width: PARENT_WIDTH - 200
+									Height: PARENT_HEIGHT
 								GradientColorBlock@PLAYER_GRADIENT:
-									X: PARENT_RIGHT - 200
+									X: PARENT_WIDTH - 200
 									Y: 0
 									Width: 200
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 								Image@FLAG:
 									X: 2
 									Y: 2
@@ -474,35 +476,35 @@ Container@OBSERVER_WIDGETS:
 									X: 35
 									Y: 0
 									Width: 120
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Font: Bold
 									Shadow: True
 								Label@KILLS:
 									X: 155
 									Y: 0
 									Width: 40
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Align: Right
 									Shadow: True
 								Label@DEATHS:
 									X: 215
 									Y: 0
 									Width: 60
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Align: Right
 									Shadow: True
 								Label@EXPERIENCE:
 									X: 275
 									Y: 0
 									Width: 60
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Align: Right
 									Shadow: True
 								Label@ACTIONS_MIN:
 									X: 335
 									Y: 0
 									Width: 60
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Align: Right
 									Shadow: True
 						ScrollItem@ECONOMY_PLAYER_TEMPLATE:
@@ -515,13 +517,13 @@ Container@OBSERVER_WIDGETS:
 								ColorBlock@PLAYER_COLOR:
 									X: 0
 									Y: 0
-									Width: PARENT_RIGHT - 200
-									Height: PARENT_BOTTOM
+									Width: PARENT_WIDTH - 200
+									Height: PARENT_HEIGHT
 								GradientColorBlock@PLAYER_GRADIENT:
-									X: PARENT_RIGHT - 200
+									X: PARENT_WIDTH - 200
 									Y: 0
 									Width: 200
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 								Image@FLAG:
 									X: 2
 									Y: 2
@@ -531,14 +533,14 @@ Container@OBSERVER_WIDGETS:
 									X: 35
 									Y: 0
 									Width: 120
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Font: Bold
 									Shadow: True
 								Label@COLONIES:
 									X: 155
 									Y: 0
 									Width: 80
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Align: Right
 									Shadow: True
 						ScrollItem@PRODUCTION_PLAYER_TEMPLATE:
@@ -551,13 +553,13 @@ Container@OBSERVER_WIDGETS:
 								ColorBlock@PLAYER_COLOR:
 									X: 0
 									Y: 0
-									Width: PARENT_RIGHT - 200
-									Height: PARENT_BOTTOM
+									Width: PARENT_WIDTH - 200
+									Height: PARENT_HEIGHT
 								GradientColorBlock@PLAYER_GRADIENT:
-									X: PARENT_RIGHT - 200
+									X: PARENT_WIDTH - 200
 									Y: 0
 									Width: 200
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 								Image@FLAG:
 									X: 2
 									Y: 2
@@ -567,14 +569,14 @@ Container@OBSERVER_WIDGETS:
 									X: 35
 									Y: 0
 									Width: 120
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Font: Bold
 									Shadow: True
 								ObserverProductionIcons@PRODUCTION_ICONS:
 									X: 155
 									Y: 0
 									Width: 0
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									TooltipContainer: TOOLTIP_CONTAINER
 						ScrollItem@ARMY_PLAYER_TEMPLATE:
 							X: 0
@@ -586,32 +588,32 @@ Container@OBSERVER_WIDGETS:
 								ColorBlock@PLAYER_COLOR:
 									X: 0
 									Y: 0
-									Width: PARENT_RIGHT - 200
-									Height: PARENT_BOTTOM
+									Width: PARENT_WIDTH - 200
+									Height: PARENT_HEIGHT
 								GradientColorBlock@PLAYER_GRADIENT:
-									X: PARENT_RIGHT - 200
+									X: PARENT_WIDTH - 200
 									Y: 0
 									Width: 200
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 								Image@FLAG:
 									X: 5
 									Y: 4
 									Width: 35
-									Height: PARENT_BOTTOM - 4
+									Height: PARENT_HEIGHT - 4
 									ImageName: random
 									ImageCollection: flags
 								Label@PLAYER:
 									X: 35
 									Y: 0
 									Width: 120
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Font: Bold
 									Shadow: True
 								ObserverArmyIcons@ARMY_ICONS:
 									X: 155
 									Y: 0
 									Width: 0
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									TooltipContainer: TOOLTIP_CONTAINER
 						ScrollItem@COMBAT_PLAYER_TEMPLATE:
 							X: 0
@@ -623,13 +625,13 @@ Container@OBSERVER_WIDGETS:
 								ColorBlock@PLAYER_COLOR:
 									X: 0
 									Y: 0
-									Width: PARENT_RIGHT - 200
-									Height: PARENT_BOTTOM
+									Width: PARENT_WIDTH - 200
+									Height: PARENT_HEIGHT
 								GradientColorBlock@PLAYER_GRADIENT:
-									X: PARENT_RIGHT - 200
+									X: PARENT_WIDTH - 200
 									Y: 0
 									Width: 200
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 								Image@FLAG:
 									X: 2
 									Y: 2
@@ -639,27 +641,27 @@ Container@OBSERVER_WIDGETS:
 									X: 35
 									Y: 0
 									Width: 120
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Font: Bold
 									Shadow: True
 								Label@UNITS_KILLED:
 									X: 155
 									Y: 0
 									Width: 90
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Align: Right
 									Shadow: True
 								Label@UNITS_DEAD:
 									X: 215
 									Y: 0
 									Width: 80
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Align: Right
 									Shadow: True
 								Label@VISION:
 									X: 275
 									Y: 0
 									Width: 60
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Align: Right
 									Shadow: True

@@ -37,7 +37,7 @@ namespace OpenRA.Mods.OpenSA.Traits.Radar
 
 		readonly CustomAppearsOnRadarInfo info;
 
-		readonly List<CVec> clockCells = new();
+		readonly List<CVec> clockCells = [];
 
 		IRadarColorModifier modifier;
 
@@ -80,7 +80,7 @@ namespace OpenRA.Mods.OpenSA.Traits.Radar
 		{
 			var isProducing = productionQueues.Any(queue => queue.AllQueued().Any());
 
-			var color = Game.Settings.Game.UsePlayerStanceColors ? self.Owner.PlayerRelationshipColor(self) : self.Owner.Color;
+			var color = self.OwnerColor();
 			if (modifier != null)
 				color = modifier.RadarColorOverride(self, color);
 

@@ -3,7 +3,6 @@ mpspawn:
 	Interactable:
 	EditorOnlyTooltip:
 		Name: Multiplayer player starting point.
-	AlwaysVisible:
 	Immobile:
 		OccupiesSpace: false
 	RenderSpritesEditorOnly:
@@ -17,7 +16,6 @@ mpspawn:
 
 anthole:
 	Interactable:
-	AlwaysVisible:
 	AntHole:
 		Actors: ant_bull_pirate, ants_grenadier_pirate, ants_bazooka_pirate
 		ActorShares: 45, 45, 10
@@ -31,7 +29,6 @@ anthole:
 		QuantizedFacings: 1
 
 ^CorePlayer:
-	AlwaysVisible:
 	Shroud:
 		FogCheckboxEnabled: True
 		FogCheckboxDisplayOrder: 10
@@ -52,8 +49,9 @@ Player:
 	# Required for FrozenUnderFog to work
 	FrozenActorLayer:
 	PlayerRadarTerrain:
-	BaseAttackNotifier:
+	DamageNotifier:
 		Notification: BaseAttack
+		ValidTargets: Colony
 	PlayerStatistics:
 	# This actor enables the radar minimap.
 	ProvidesRadar:
@@ -149,6 +147,7 @@ Player:
 		EffectSequence: paralyze_explosion
 		AllowMultiple: True
 		Prerequisites: ~debug
+		BlockedCursor: move-blocked
 	SpawnActorPower@spacefighter:
 		OrderName: SupportPowerSpacefighter
 		Actor: spacefighter
@@ -163,13 +162,13 @@ Player:
 		EffectSequence: paralyze_explosion
 		AllowMultiple: True
 		Prerequisites: ~debug
+		BlockedCursor: move-blocked
 
 EditorPlayer:
 	Inherits: ^CorePlayer
 
 ^CoreWorld:
 	Inherits: ^Palettes
-	AlwaysVisible:
 	Selection:
 	ControlGroups:
 	ScreenMap:
@@ -338,12 +337,11 @@ EditorWorld:
 	EditorActorLayer:
 	EditorCursorLayer:
 	EditorActionManager:
-	EditorSelectionLayer:
-		Palette: OpenSA
 	BuildableTerrainOverlay:
 		AllowedTerrainTypes: Clear, Rock, Vegetation
 		Image: editor-overlay
 		Sequence: copy
+	MarkerLayerOverlay:
 
 colony_bit1:
 	Inherits: ^CoreVisibleActor
@@ -388,7 +386,6 @@ green_colony_bit_small4:
 
 STARTCAMERA:
 	Interactable:
-	AlwaysVisible:
 	EditorOnlyTooltip:
 		Name: Camera actor used for missions.
 	Immobile:
@@ -404,7 +401,6 @@ STARTCAMERA:
 
 RANDOMCOLONY:
 	Interactable:
-	AlwaysVisible:
 	EditorOnlyTooltip:
 		Name: Spawns a random colony
 	Immobile:

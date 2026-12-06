@@ -12,6 +12,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Numerics;
 using OpenRA.Graphics;
 using OpenRA.Mods.Common.Terrain;
 using OpenRA.Mods.Common.Traits;
@@ -28,14 +29,14 @@ namespace OpenRA.Mods.OpenSA.Traits.World
 		{
 			var missingImages = new HashSet<string>();
 			var failed = false;
-			Action<uint, string> onMissingImage = (id, f) =>
+			void OnMissingImage(uint id, string f)
 			{
 				onError($"\tTemplate `{id}` references sprite `{f}` that does not exist.");
 				missingImages.Add(f);
 				failed = true;
-			};
+			}
 
-			var tileCache = new CustomTileCache((CustomTerrain)terrainInfo, onMissingImage);
+			var tileCache = new CustomTileCache((CustomTerrain)terrainInfo, OnMissingImage);
 			foreach (var t in terrainInfo.Templates)
 			{
 				var templateInfo = (CustomTerrainTemplateInfo)t.Value;
@@ -48,7 +49,7 @@ namespace OpenRA.Mods.OpenSA.Traits.World
 							if (t.Value[i] == null || tileCache.HasTileSprite(new TerrainTile(t.Key, (byte)i), v))
 								continue;
 
-							onError($"\tTemplate `{t.Key}` references frame {i} that does not exist in sprite `{templateInfo.Images[v]}`");
+							onError($"\tTemplate `{t.Key}` references frame {i} that does not exist in sprite `{templateInfo.Images[v]}`.");
 							failed = true;
 						}
 					}
@@ -75,7 +76,7 @@ namespace OpenRA.Mods.OpenSA.Traits.World
 			map = world.Map;
 			terrainInfo = map.Rules.TerrainInfo as CustomTerrain;
 			if (terrainInfo == null)
-				throw new InvalidDataException("CustomTerrainRenderer can only be used with the CustomTerrain parser");
+				throw new InvalidDataException($"{nameof(CustomTerrainRenderer)} can only be used with the {nameof(CustomTerrain)} parser");
 
 			tileCache = new CustomTileCache(terrainInfo);
 		}
@@ -94,7 +95,7 @@ namespace OpenRA.Mods.OpenSA.Traits.World
 		public void UpdateCell(CPos cell)
 		{
 			var tile = map.Tiles[cell];
-			var palette = TileSet.TerrainPaletteInternalName;
+			var palette = terrainInfo.Palette;
 			if (terrainInfo.Templates.TryGetValue(tile.Type, out var template))
 				palette = ((CustomTerrainTemplateInfo)template).Palette ?? palette;
 
@@ -135,7 +136,7 @@ namespace OpenRA.Mods.OpenSA.Traits.World
 		Rectangle ITiledTerrainRenderer.TemplateBounds(TerrainTemplateInfo template)
 		{
 			Rectangle? templateRect = null;
-			var tileSize = map.Grid.TileSize;
+			var tileSize = map.Rules.TerrainInfo.TileSize;
 
 			var i = 0;
 			for (var y = 0; y < template.Size.Y; y++)
@@ -150,7 +151,7 @@ namespace OpenRA.Mods.OpenSA.Traits.World
 					var u = map.Grid.Type == MapGridType.Rectangular ? x : (x - y) / 2f;
 					var v = map.Grid.Type == MapGridType.Rectangular ? y : (x + y) / 2f;
 
-					var tl = new float2(u * tileSize.Width, (v - 0.5f * tileInfo.Height) * tileSize.Height) - 0.5f * sprite.Size;
+					var tl = new Vector3(u * tileSize.Width, (v - 0.5f * tileInfo.Height) * tileSize.Height, 0) - 0.5f * sprite.Size;
 					var rect = new Rectangle((int)(tl.X + sprite.Offset.X), (int)(tl.Y + sprite.Offset.Y), (int)sprite.Size.X, (int)sprite.Size.Y);
 					templateRect = templateRect.HasValue ? Rectangle.Union(templateRect.Value, rect) : rect;
 				}
@@ -161,11 +162,10 @@ namespace OpenRA.Mods.OpenSA.Traits.World
 
 		IEnumerable<IRenderable> ITiledTerrainRenderer.RenderUIPreview(WorldRenderer wr, TerrainTemplateInfo t, int2 origin, float scale)
 		{
-			var template = t as CustomTerrainTemplateInfo;
-			if (template == null)
+			if (t is not CustomTerrainTemplateInfo template)
 				yield break;
 
-			var ts = map.Grid.TileSize;
+			var ts = map.Rules.TerrainInfo.TileSize;
 			var gridType = map.Grid.Type;
 
 			var i = 0;
@@ -180,10 +180,10 @@ namespace OpenRA.Mods.OpenSA.Traits.World
 					var sprite = tileCache.TileSprite(tile, 0);
 					var u = gridType == MapGridType.Rectangular ? x : (x - y) / 2f;
 					var v = gridType == MapGridType.Rectangular ? y : (x + y) / 2f;
-					var offset = (new float2(u * ts.Width, (v - 0.5f * tileInfo.Height) * ts.Height) - 0.5f * sprite.Size.XY).ToInt2();
-					var palette = template.Palette ?? TileSet.TerrainPaletteInternalName;
+					var offset = scale * (new Vector2(u * ts.Width, (v - 0.5f * tileInfo.Height) * ts.Height) - 0.5f * sprite.Size.AsVector2());
+					var palette = template.Palette ?? terrainInfo.Palette;
 
-					yield return new UISpriteRenderable(sprite, WPos.Zero, origin + offset, 0, wr.Palette(palette), scale);
+					yield return new UISpriteRenderable(sprite, WPos.Zero, origin.ToVector2() + offset, 0, wr.Palette(palette), scale);
 				}
 			}
 		}
@@ -204,11 +204,22 @@ namespace OpenRA.Mods.OpenSA.Traits.World
 
 					var sprite = tileCache.TileSprite(tile, 0);
 					var offset = map.Offset(new CVec(x, y), tileInfo.Height);
-					var palette = wr.Palette(template.Palette ?? TileSet.TerrainPaletteInternalName);
+					var palette = wr.Palette(template.Palette ?? terrainInfo.Palette);
 
-					yield return new SpriteRenderable(sprite, origin, offset, 0, palette, 1f, 1f, float3.Ones, TintModifiers.None, false);
+					yield return new SpriteRenderable(sprite, origin, offset, 0, palette, 1f, 1f, Vector3.One, TintModifiers.None, false);
 				}
 			}
+		}
+
+		IEnumerable<IRenderable> ITiledTerrainRenderer.RenderPreview(WorldRenderer wr, TerrainTile tile, WPos origin)
+		{
+			if (!terrainInfo.Templates.TryGetValue(tile.Type, out var template) || !template.Contains(tile.Index))
+				yield break;
+
+			var sprite = tileCache.TileSprite(tile, 0);
+			var palette = wr.Palette(((CustomTerrainTemplateInfo)template)?.Palette ?? terrainInfo.Palette);
+
+			yield return new SpriteRenderable(sprite, origin, WVec.Zero, 0, palette, 1f, 1f, Vector3.One, TintModifiers.None, false);
 		}
 	}
 }

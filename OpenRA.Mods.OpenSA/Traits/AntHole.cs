@@ -12,7 +12,6 @@
 using System.Linq;
 using OpenRA.Effects;
 using OpenRA.Mods.OpenSA.Traits.Render;
-using OpenRA.Primitives;
 using OpenRA.Traits;
 
 namespace OpenRA.Mods.OpenSA.Traits
@@ -87,11 +86,11 @@ namespace OpenRA.Mods.OpenSA.Traits
 					self.World.Add(new DelayedAction(info.Delay * i, () =>
 					{
 						var actor = ChooseActor(self);
-						var ant = self.World.CreateActor(true, actor.ToLowerInvariant(), new TypeDictionary
-						{
+						var ant = self.World.CreateActor(true, actor.ToLowerInvariant(),
+						[
 							new OwnerInit(self.World.Players.First(x => x.PlayerName == info.Owner)),
 							new LocationInit(self.Location)
-						});
+						]);
 						ant.Trait<PirateAnt>().AntHoleAmount = amount;
 					}));
 				}
@@ -100,7 +99,7 @@ namespace OpenRA.Mods.OpenSA.Traits
 				{
 					Game.Sound.Play(SoundType.World, info.CloseSound, self.CenterPosition);
 
-					body.PlayCustomAnimation(self, info.CloseSequence, () => { self.Dispose(); });
+					body.PlayCustomAnimation(self, info.CloseSequence, () => self.Dispose());
 				})));
 			});
 		}

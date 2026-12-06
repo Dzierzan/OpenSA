@@ -12,12 +12,13 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using OpenRA.Mods.OpenSA.Terrain;
 using OpenRA.Primitives;
 
 namespace OpenRA.Mods.OpenSA.UtilityCommands
 {
-	public class MapImporter
+	public sealed class MapImporter
 	{
 		const int MapCordonWidth = 2;
 
@@ -91,7 +92,7 @@ namespace OpenRA.Mods.OpenSA.UtilityCommands
 
 			this.terrainInfo = terrainInfo as CustomTerrain;
 
-			map = new Map(Game.ModData, terrainInfo, mapSize.Width + 2 * MapCordonWidth, mapSize.Height + 2 * MapCordonWidth)
+			map = new Map(Game.ModData, terrainInfo, new Size(mapSize.Width + 2 * MapCordonWidth, mapSize.Height + 2 * MapCordonWidth))
 			{
 				Title = Path.GetFileNameWithoutExtension(mapFile),
 				Author = "Gate 5 Creations"
@@ -170,8 +171,8 @@ namespace OpenRA.Mods.OpenSA.UtilityCommands
 			{
 				var id = stream.ReadInt32();
 				var type = stream.ReadInt32();
-				var x = (int)Math.Round((float)stream.ReadInt32() / map.Grid.TileSize.Width);
-				var y = (int)Math.Round((float)stream.ReadInt32() / map.Grid.TileSize.Height);
+				var x = (int)Math.Round((float)stream.ReadInt32() / terrainInfo.TileSize.Width);
+				var y = (int)Math.Round((float)stream.ReadInt32() / terrainInfo.TileSize.Height);
 
 				var invalidLocation = false;
 				if (x < 0 || x > mapSize.Width || y < 0 || y > mapSize.Height)
@@ -229,7 +230,7 @@ namespace OpenRA.Mods.OpenSA.UtilityCommands
 				if (!map.Rules.Actors.ContainsKey(actorType))
 					Console.WriteLine($"Ignoring unknown actor type: `{actorType}`");
 				else
-					map.ActorDefinitions.Add(new MiniYamlNode("Actor" + actorCount++, actor.Save()));
+					map.ActorDefinitions = map.ActorDefinitions.Append(new MiniYamlNode("Actor" + actorCount++, actor.Save())).ToArray();
 			}
 		}
 
@@ -366,7 +367,7 @@ namespace OpenRA.Mods.OpenSA.UtilityCommands
 
 			var playerReference = new PlayerReference
 			{
-				Name = faction.Substring(0, 1).ToUpper() + faction.Substring(1),
+				Name = faction[..1].ToUpperInvariant() + faction[1..],
 				Faction = faction,
 				Color = color
 			};

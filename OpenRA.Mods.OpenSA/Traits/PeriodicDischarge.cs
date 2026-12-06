@@ -62,7 +62,7 @@ namespace OpenRA.Mods.OpenSA.Traits
 		int burst;
 		AmmoPool ammoPool;
 
-		readonly List<(int Delay, Action Action)> delayedActions = new List<(int, Action)>();
+		readonly List<(int Delay, Action Action)> delayedActions = [];
 
 		public PeriodicDischarge(Actor self, PeriodicDischargeInfo info)
 			: base(info)
@@ -139,10 +139,9 @@ namespace OpenRA.Mods.OpenSA.Traits
 
 					if (weapon.AfterFireSound != null && weapon.AfterFireSound.Any())
 					{
-						ScheduleDelayedAction(weapon.AfterFireSoundDelay, () =>
-						{
-							Game.Sound.Play(SoundType.World, weapon.AfterFireSound.Random(self.World.SharedRandom), self.CenterPosition);
-						});
+						ScheduleDelayedAction(
+							weapon.AfterFireSoundDelay,
+							() => Game.Sound.Play(SoundType.World, weapon.AfterFireSound.Random(self.World.SharedRandom), self.CenterPosition));
 					}
 				}
 			}

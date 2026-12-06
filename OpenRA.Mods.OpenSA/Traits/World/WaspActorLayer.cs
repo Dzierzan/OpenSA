@@ -52,7 +52,7 @@ namespace OpenRA.Mods.OpenSA.Traits.World
 		{
 			var terrainType = world.Map.GetTerrainInfo(cell).Type;
 			var wli = (WaspLocomotorInfo)li;
-			if (!wli.TransitionTerrainTypes.Contains(terrainType) && wli.TransitionTerrainTypes.Any())
+			if (!wli.TransitionTerrainTypes.Contains(terrainType) && wli.TransitionTerrainTypes.Count != 0)
 				return false;
 
 			return true;

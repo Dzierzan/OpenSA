@@ -10,11 +10,12 @@
 #endregion
 
 using System;
+using System.Collections.Immutable;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using OpenRA.Graphics;
 using OpenRA.Mods.Common.Terrain;
-using OpenRA.Mods.Common.Traits;
 using OpenRA.Mods.Common.Widgets;
 using OpenRA.Mods.Common.Widgets.Logic;
 using OpenRA.Mods.OpenSA.EditorBrushes;
@@ -22,12 +23,13 @@ using OpenRA.Widgets;
 
 namespace OpenRA.Mods.OpenSA.Widgets.Logic
 {
+	[IncludeStaticFluentReferences(typeof(CommonSelectorLogic))]
 	public class CustomTileSelectorLogic : CommonSelectorLogic
 	{
-		class TileSelectorTemplate
+		sealed class TileSelectorTemplate
 		{
 			public readonly TerrainTemplateInfo Template;
-			public readonly string[] Categories;
+			public readonly ImmutableArray<string> Categories;
 			public readonly string[] SearchTerms;
 			public readonly string Tooltip;
 
@@ -35,30 +37,23 @@ namespace OpenRA.Mods.OpenSA.Widgets.Logic
 			{
 				Template = template;
 				Categories = template.Categories;
-				Tooltip = template.Id.ToString();
-				SearchTerms = new[] { Tooltip };
+				Tooltip = template.Id.ToString(NumberFormatInfo.CurrentInfo);
+				SearchTerms = [Tooltip];
 			}
 		}
 
 		readonly ITemplatedTerrainInfo terrainInfo;
-		readonly ITiledTerrainRenderer terrainRenderer;
-		readonly TileSelectorTemplate[] allTemplates;
-		readonly EditorCursorLayer editorCursor;
+		readonly ImmutableArray<TileSelectorTemplate> allTemplates;
 
 		[ObjectCreator.UseCtor]
 		public CustomTileSelectorLogic(Widget widget, ModData modData, World world, WorldRenderer worldRenderer)
-			: base(widget,  modData, world, worldRenderer, "TILETEMPLATE_LIST", "TILEPREVIEW_TEMPLATE")
+			: base(widget, modData, world, worldRenderer, "TILETEMPLATE_LIST", "TILEPREVIEW_TEMPLATE")
 		{
 			terrainInfo = world.Map.Rules.TerrainInfo as ITemplatedTerrainInfo;
 			if (terrainInfo == null)
 				throw new InvalidDataException("CustomTileSelectorLogic requires a template-based tileset.");
 
-			terrainRenderer = world.WorldActor.TraitOrDefault<ITiledTerrainRenderer>();
-			if (terrainRenderer == null)
-				throw new InvalidDataException("TileSelectorLogic requires a tile-based terrain renderer.");
-
-			allTemplates = terrainInfo.Templates.Values.Select(t => new TileSelectorTemplate(t)).ToArray();
-			editorCursor = world.WorldActor.Trait<EditorCursorLayer>();
+			allTemplates = terrainInfo.TemplatesInDefinitionOrder.Select(t => new TileSelectorTemplate(t)).ToImmutableArray();
 
 			allCategories = allTemplates.SelectMany(t => t.Categories)
 				.Distinct()
@@ -79,7 +74,7 @@ namespace OpenRA.Mods.OpenSA.Widgets.Logic
 				if (!string.IsNullOrEmpty(searchFilter))
 					FilteredCategories.AddRange(
 						allTemplates.Where(t => t.SearchTerms.Any(
-							s => s.IndexOf(searchFilter, StringComparison.OrdinalIgnoreCase) >= 0))
+							s => s.Contains(searchFilter, StringComparison.CurrentCultureIgnoreCase)))
 						.SelectMany(t => t.Categories)
 						.Distinct()
 						.OrderBy(CategoryOrder));
@@ -101,7 +96,7 @@ namespace OpenRA.Mods.OpenSA.Widgets.Logic
 		protected override void InitializePreviews()
 		{
 			Panel.RemoveChildren();
-			if (!SelectedCategories.Any())
+			if (SelectedCategories.Count == 0)
 				return;
 
 			foreach (var t in allTemplates)
@@ -109,27 +104,31 @@ namespace OpenRA.Mods.OpenSA.Widgets.Logic
 				if (!SelectedCategories.Overlaps(t.Categories))
 					continue;
 
-				if (!string.IsNullOrEmpty(searchFilter) && !t.SearchTerms.Any(s => s.IndexOf(searchFilter, StringComparison.OrdinalIgnoreCase) >= 0))
+				if (!string.IsNullOrEmpty(searchFilter) &&
+					!t.SearchTerms.Any(s => s.Contains(searchFilter, StringComparison.CurrentCultureIgnoreCase)))
 					continue;
 
 				var tileId = t.Template.Id;
 				var item = ScrollItemWidget.Setup(ItemTemplate,
-					() => editorCursor.Type == EditorCursorType.TerrainTemplate && editorCursor.TerrainTemplate.Id == tileId,
+					() => Editor.CurrentBrush is CustomEditorTileBrush brush && brush.TerrainTemplate.Id == tileId,
 					() => Editor.SetBrush(new CustomEditorTileBrush(Editor, tileId, WorldRenderer)));
 
 				var preview = item.Get<TerrainTemplatePreviewWidget>("TILE_PREVIEW");
-				var template = terrainInfo.Templates[tileId];
-				var bounds = terrainRenderer.TemplateBounds(template);
+				preview.SetTemplate(terrainInfo.Templates[tileId]);
 
 				// Scale templates to fit within the panel
+				// Preview position is assumed to be a margin
+				var maxPreviewWidth = item.Bounds.Width - 2 * preview.Bounds.X;
+				var maxPreviewHeight = item.Bounds.Height - 2 * preview.Bounds.Y;
+
+				// OpenSA: halve the scale (instead of scaling freely) to keep the pixel art crisp
 				var scale = 1f;
-				while (scale * bounds.Width > ItemTemplate.Bounds.Width)
+				while (scale > 1 / 16f && (scale * preview.IdealPreviewSize.X > maxPreviewWidth || scale * preview.IdealPreviewSize.Y > maxPreviewHeight))
 					scale /= 2;
 
-				preview.SetTemplate(template);
-				preview.GetScale = () => scale;
-				preview.Bounds.Width = (int)(scale * bounds.Width);
-				preview.Bounds.Height = (int)(scale * bounds.Height);
+				preview.Scale = scale;
+				preview.Bounds.Width = (int)(scale * preview.IdealPreviewSize.X);
+				preview.Bounds.Height = (int)(scale * preview.IdealPreviewSize.Y);
 
 				item.Bounds.Width = preview.Bounds.Width + 2 * preview.Bounds.X;
 				item.Bounds.Height = preview.Bounds.Height + 2 * preview.Bounds.Y;

@@ -190,7 +190,7 @@ stance-icons-highlighted:
 flags:
 	Inherits: ^Glyphs
 	Regions:
-		ants: 65, 193, 30, 30, 100, 100
+		ants: 65, 193, 30, 30
 		beetles: 97, 193, 30, 30
 		wasps: 161, 193, 30, 30
 		scorpions: 193, 193, 30, 30
@@ -242,6 +242,7 @@ lobby-bits:
 		spawn-claimed: 68, 119, 22, 22
 		spawn-disabled: 68, 119, 22, 22
 		admin: 170, 0, 6, 5
+		bot: 154, 159, 16, 16
 		colorpicker: 68, 119, 22, 22
 		huepicker: 136, 0, 7, 15
 		kick: 153, 0, 11, 11
@@ -643,3 +644,18 @@ loadscreen-stripe:
 	Inherits: ^LoadScreen
 	PanelRegion: 258, 0, 0, 0, 253, 256, 0, 0
 	PanelSides: Center
+
+editor:
+	Inherits: ^Glyphs
+	Regions:
+		tiles: 34, 159, 16, 16
+		overlays: 51, 159, 16, 16
+		tools: 69, 159, 16, 16
+		history: 86, 159, 16, 16
+		select: 100, 159, 16, 16
+		actors: 120, 159, 16, 16
+		erase: 137, 159, 16, 16
+		copy: 179, 159, 16, 16
+		paste: 195, 159, 16, 16
+		undo: 210, 159, 16, 16
+		redo: 228, 159, 16, 16

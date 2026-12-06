@@ -22,7 +22,7 @@ namespace OpenRA.Mods.OpenSA.Traits
 		public readonly int Lifetime = 0;
 
 		[Desc("Allowed to land on.")]
-		public readonly HashSet<string> TerrainTypes = new();
+		public readonly HashSet<string> TerrainTypes = [];
 
 		public override object Create(ActorInitializer init) { return new Plant(this); }
 	}
@@ -47,15 +47,13 @@ namespace OpenRA.Mods.OpenSA.Traits
 		void INotifyAddedToWorld.AddedToWorld(Actor self)
 		{
 			var spawner = self.World.WorldActor.TraitsImplementing<PlantSpawner>().FirstEnabledTraitOrDefault();
-			if (spawner != null)
-				spawner.IncrementPlants();
+			spawner?.IncrementPlants();
 		}
 
 		void INotifyRemovedFromWorld.RemovedFromWorld(Actor self)
 		{
 			var spawner = self.World.WorldActor.TraitsImplementing<PlantSpawner>().FirstEnabledTraitOrDefault();
-			if (spawner != null)
-				spawner.DecrementPlants();
+			spawner?.DecrementPlants();
 		}
 	}
 }

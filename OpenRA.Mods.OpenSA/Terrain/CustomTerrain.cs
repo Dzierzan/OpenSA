@@ -9,11 +9,16 @@
  */
 #endregion
 
+using System.Collections.Frozen;
 using System.Collections.Generic;
+using System.Collections.Immutable;
 using System.IO;
 using System.Linq;
 using OpenRA.FileSystem;
+using OpenRA.Graphics;
+using OpenRA.Mods.Common.MapGenerator;
 using OpenRA.Mods.Common.Terrain;
+using OpenRA.Mods.Common.UtilityCommands;
 using OpenRA.Primitives;
 using OpenRA.Support;
 
@@ -38,48 +43,59 @@ namespace OpenRA.Mods.OpenSA.Terrain
 
 	public class CustomTerrainTemplateInfo : TerrainTemplateInfo
 	{
-		public readonly string[] Images;
-		public readonly int[] Frames;
+		public readonly ImmutableArray<string> Images;
+		public readonly ImmutableArray<string> DepthImages;
+		public readonly ImmutableArray<int> Frames;
 		public readonly string Palette;
 
 		public CustomTerrainTemplateInfo(ITerrainInfo terrainInfo, MiniYaml my)
 			: base(terrainInfo, my) { }
 
-		protected override TerrainTileInfo LoadTileInfo(ITerrainInfo terrainInfo, MiniYaml my)
+		protected override CustomTerrainTileInfo LoadTileInfo(ITerrainInfo terrainInfo, MiniYaml my)
 		{
 			var tile = new CustomTerrainTileInfo();
 			FieldLoader.Load(tile, my);
 
 			// Terrain type must be converted from a string to an index
-			tile.GetType().GetField("TerrainType").SetValue(tile, terrainInfo.GetTerrainIndex(my.Value));
+			tile.GetType().GetField(nameof(tile.TerrainType)).SetValue(tile, terrainInfo.GetTerrainIndex(my.Value));
 
 			// Fall back to the terrain-type color if necessary
 			var overrideColor = terrainInfo.TerrainTypes[tile.TerrainType].Color;
 			if (tile.MinColor == default)
-				tile.GetType().GetField("MinColor").SetValue(tile, overrideColor);
+				tile.GetType().GetField(nameof(tile.MinColor)).SetValue(tile, overrideColor);
 
 			if (tile.MaxColor == default)
-				tile.GetType().GetField("MaxColor").SetValue(tile, overrideColor);
+				tile.GetType().GetField(nameof(tile.MaxColor)).SetValue(tile, overrideColor);
 
 			return tile;
 		}
 	}
 
-	public class CustomTerrain : ITemplatedTerrainInfo, ITerrainInfoNotifyMapCreated
+	public class CustomTerrain : ITemplatedTerrainInfo, IDumpSheetsTerrainInfo, ITerrainInfoNotifyMapCreated
 	{
+		[FluentReference]
 		public readonly string Name;
 		public readonly string Id;
+		public readonly Size TileSize = new(24, 24);
 		public readonly int SheetSize = 512;
-		public readonly Color[] HeightDebugColors = { Color.Red };
-		public readonly string[] EditorTemplateOrder;
+		public readonly ImmutableArray<Color> HeightDebugColors = [Color.Red];
+		public readonly ImmutableArray<string> EditorTemplateOrder;
 		public readonly bool IgnoreTileSpriteOffsets;
+		public readonly bool EnableDepth = false;
+		public readonly float MinHeightColorBrightness = 1.0f;
+		public readonly float MaxHeightColorBrightness = 1.0f;
+		public readonly string Palette = TileSet.TerrainPaletteInternalName;
 
 		[FieldLoader.Ignore]
-		public readonly IReadOnlyDictionary<ushort, TerrainTemplateInfo> Templates;
+		public readonly FrozenDictionary<ushort, TerrainTemplateInfo> Templates;
+		[FieldLoader.Ignore]
+		public readonly ImmutableArray<TerrainTemplateInfo> TemplatesInDefinitionOrder;
+		[FieldLoader.Ignore]
+		public readonly FrozenDictionary<string, ImmutableArray<MultiBrushInfo>> MultiBrushCollections;
 
 		[FieldLoader.Ignore]
-		public readonly TerrainTypeInfo[] TerrainInfo;
-		readonly Dictionary<string, byte> terrainIndexByType = new();
+		public readonly ImmutableArray<TerrainTypeInfo> TerrainInfo;
+		readonly FrozenDictionary<string, byte> terrainIndexByType;
 		readonly byte defaultWalkableTerrainIndex;
 
 		public CustomTerrain(IReadOnlyFileSystem fileSystem, string filepath)
@@ -94,39 +110,49 @@ namespace OpenRA.Mods.OpenSA.Terrain
 			TerrainInfo = yaml["Terrain"].ToDictionary().Values
 				.Select(y => new TerrainTypeInfo(y))
 				.OrderBy(tt => tt.Type)
-				.ToArray();
+				.ToImmutableArray();
 
 			if (TerrainInfo.Length >= byte.MaxValue)
 				throw new YamlException("Too many terrain types.");
 
+			var tiby = new Dictionary<string, byte>(TerrainInfo.Length);
 			for (byte i = 0; i < TerrainInfo.Length; i++)
 			{
 				var tt = TerrainInfo[i].Type;
 
-				if (terrainIndexByType.ContainsKey(tt))
+				if (!tiby.TryAdd(tt, i))
 					throw new YamlException($"Duplicate terrain type '{tt}' in '{filepath}'.");
-
-				terrainIndexByType.Add(tt, i);
 			}
+
+			terrainIndexByType = tiby.ToFrozenDictionary();
 
 			defaultWalkableTerrainIndex = GetTerrainIndex("Clear");
 
 			// Templates
-			Templates = yaml["Templates"].ToDictionary().Values
-				.Select(y => (TerrainTemplateInfo)new CustomTerrainTemplateInfo(this, y)).ToDictionary(t => t.Id);
+			TemplatesInDefinitionOrder = yaml["Templates"].Nodes
+				.Select(n => (TerrainTemplateInfo)new CustomTerrainTemplateInfo(this, n.Value))
+				.ToImmutableArray();
+			Templates = TemplatesInDefinitionOrder
+				.ToFrozenDictionary(t => t.Id);
+
+			MultiBrushCollections =
+				yaml.TryGetValue("MultiBrushCollections", out var collectionDefinitions)
+					? collectionDefinitions.ToDictionary()
+						.Select(kv => new KeyValuePair<string, ImmutableArray<MultiBrushInfo>>(
+							kv.Key,
+							MultiBrushInfo.ParseCollection(kv.Value)))
+						.ToFrozenDictionary()
+					: FrozenDictionary<string, ImmutableArray<MultiBrushInfo>>.Empty;
 		}
 
-		public TerrainTypeInfo this[byte index]
-		{
-			get { return TerrainInfo[index]; }
-		}
+		public TerrainTypeInfo this[byte index] => TerrainInfo[index];
 
 		public byte GetTerrainIndex(string type)
 		{
 			if (terrainIndexByType.TryGetValue(type, out var index))
 				return index;
 
-			throw new InvalidDataException("Tileset '{Id}' lacks terrain type '{type}'");
+			throw new InvalidDataException($"Tileset '{Id}' lacks terrain type '{type}'");
 		}
 
 		public byte GetTerrainIndex(TerrainTile r)
@@ -164,18 +190,34 @@ namespace OpenRA.Mods.OpenSA.Terrain
 			return info != null;
 		}
 
-		string ITerrainInfo.Id { get { return Id; } }
-		TerrainTypeInfo[] ITerrainInfo.TerrainTypes { get { return TerrainInfo; } }
+		string ITerrainInfo.Id => Id;
+		string ITerrainInfo.Name => Name;
+		Size ITerrainInfo.TileSize => TileSize;
+		ImmutableArray<TerrainTypeInfo> ITerrainInfo.TerrainTypes => TerrainInfo;
 		TerrainTileInfo ITerrainInfo.GetTerrainInfo(TerrainTile r) { return GetTileInfo(r); }
 		bool ITerrainInfo.TryGetTerrainInfo(TerrainTile r, out TerrainTileInfo info) { return TryGetTileInfo(r, out info); }
-		Color[] ITerrainInfo.HeightDebugColors { get { return HeightDebugColors; } }
+		ImmutableArray<Color> ITerrainInfo.HeightDebugColors => HeightDebugColors;
 		IEnumerable<Color> ITerrainInfo.RestrictedPlayerColors { get { return TerrainInfo.Where(ti => ti.RestrictPlayerColor).Select(ti => ti.Color); } }
-		float ITerrainInfo.MinHeightColorBrightness { get { return 1.0f; } }
-		float ITerrainInfo.MaxHeightColorBrightness { get { return 1.0f; } }
-		TerrainTile ITerrainInfo.DefaultTerrainTile { get { return new TerrainTile(Templates.First().Key, 0); } }
+		float ITerrainInfo.MinHeightColorBrightness => MinHeightColorBrightness;
+		float ITerrainInfo.MaxHeightColorBrightness => MaxHeightColorBrightness;
 
-		string[] ITemplatedTerrainInfo.EditorTemplateOrder { get { return EditorTemplateOrder; } }
-		IReadOnlyDictionary<ushort, TerrainTemplateInfo> ITemplatedTerrainInfo.Templates { get { return Templates; } }
+		TerrainTile ITerrainInfo.DefaultTerrainTile => new(TemplatesInDefinitionOrder[0].Id, 0);
+
+		ImmutableArray<string> ITemplatedTerrainInfo.EditorTemplateOrder => EditorTemplateOrder;
+		FrozenDictionary<ushort, TerrainTemplateInfo> ITemplatedTerrainInfo.Templates => Templates;
+		ImmutableArray<TerrainTemplateInfo> ITemplatedTerrainInfo.TemplatesInDefinitionOrder => TemplatesInDefinitionOrder;
+		FrozenDictionary<string, ImmutableArray<MultiBrushInfo>> ITemplatedTerrainInfo.MultiBrushCollections => MultiBrushCollections;
+
+		void IDumpSheetsTerrainInfo.DumpSheets(string terrainName, ImmutablePalette palette, ref int sheetCount)
+		{
+			var tileCache = new CustomTileCache(this);
+			var sb = tileCache.GetSheetBuilder(SheetType.Indexed);
+			foreach (var s in sb.AllSheets)
+				DumpSequenceSheetsCommand.CommitSheet(sb, s, terrainName, palette, ref sheetCount);
+
+			foreach (var s in tileCache.GetSheetBuilder(SheetType.BGRA).AllSheets)
+				DumpSequenceSheetsCommand.CommitSheet(null, s, terrainName, palette, ref sheetCount);
+		}
 
 		void ITerrainInfoNotifyMapCreated.MapCreated(Map map)
 		{

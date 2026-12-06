@@ -23,14 +23,12 @@ namespace OpenRA.Mods.OpenSA.Traits
 	class PirateAnt : INotifyAddedToWorld, INotifyActorDisposing
 	{
 		readonly PirateSpawner spawner;
-		readonly Mobile mobile;
 		bool disposed;
 
 		public int AntHoleAmount;
 
 		public PirateAnt(Actor self)
 		{
-			mobile = self.Trait<Mobile>();
 			spawner = self.World.WorldActor.Trait<PirateSpawner>();
 		}
 
@@ -41,7 +39,7 @@ namespace OpenRA.Mods.OpenSA.Traits
 				return;
 
 			for (var i = 0; i < 3; i++)
-				mobile.Nudge(self);
+				self.QueueActivity(false, new Nudge(self));
 		}
 
 		void INotifyActorDisposing.Disposing(Actor self)

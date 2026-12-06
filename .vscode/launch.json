@@ -1,24 +1,30 @@
 {
-    "version": "0.2.0",
-    "configurations": [
-        {
-            "name": "OpenSA",
-            "type": "clr",
-            "linux": {
-                "type": "mono"
-            },
-            "osx": {
-                "type": "mono"
-            },
-            "request": "launch",
-            "preLaunchTask": "build",
-            "program": "${workspaceRoot}/engine/bin/OpenRA.exe",
-            "args": [
-                "Engine.EngineDir=${workspaceRoot}/engine/",
-                "Engine.ModSearchPaths=${workspaceRoot}/mods",
-                "Game.Mod=sa",
-                "Debug.DisplayDeveloperSettings=true",
-            ]
-        },
-    ]
+	"version": "0.2.0",
+	"configurations": [
+		{
+			"name": "Launch (OpenSA)",
+			"type": "coreclr",
+			"request": "launch",
+			"program": "${workspaceRoot}/engine/bin/OpenRA.dll",
+			"args": [
+				"Game.Mod=sa",
+				"Engine.EngineDir=${workspaceRoot}/engine",
+				"Engine.ModSearchPaths=${workspaceRoot}/mods, ${workspaceRoot}/engine/mods",
+				"Debug.DisplayDeveloperSettings=true",
+			],
+			"preLaunchTask": "build",
+		},
+		{
+			"name": "Launch Utility",
+			"type": "coreclr",
+			"request": "launch",
+			"program": "${workspaceRoot}/engine/bin/OpenRA.Utility.dll",
+			"args": ["sa", "--check-yaml"],
+			"env": {
+				"ENGINE_DIR": "${workspaceRoot}/engine",
+				"MOD_SEARCH_PATHS": "${workspaceRoot}/mods, ${workspaceRoot}/engine/mods"
+			},
+			"preLaunchTask": "build",
+		},
+	],
 }

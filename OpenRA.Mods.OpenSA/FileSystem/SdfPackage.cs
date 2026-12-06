@@ -9,6 +9,7 @@
  */
 #endregion
 
+using System;
 using System.Collections.Generic;
 using System.IO;
 using OpenRA.FileSystem;
@@ -20,7 +21,7 @@ namespace OpenRA.Mods.OpenSA.FileSystem
 	{
 		public sealed class SdfSegmentStream : SegmentStream
 		{
-			public long SdfPosition { get; private set; }
+			public long SdfPosition { get; }
 
 			public SdfSegmentStream(Stream stream, long offset)
 				: base(stream, 0, stream.Length)
@@ -28,17 +29,20 @@ namespace OpenRA.Mods.OpenSA.FileSystem
 				SdfPosition = offset;
 			}
 
+			// The underlying stream is owned by the package, so it must not be disposed here.
+#pragma warning disable CA2215
 			protected override void Dispose(bool disposing)
 			{
 			}
+#pragma warning restore CA2215
 		}
 
 		public sealed class SdfPackage : IReadOnlyPackage
 		{
-			public string Name { get; private set; }
+			public string Name { get; }
 			public IEnumerable<string> Contents { get { return index.Keys; } }
 
-			readonly Dictionary<string, long> index = new();
+			readonly Dictionary<string, long> index = [];
 			readonly Stream s;
 
 			public SdfPackage(Stream sBase, string filename)
@@ -88,7 +92,7 @@ namespace OpenRA.Mods.OpenSA.FileSystem
 		public bool TryParsePackage(Stream s, string filename, OpenRA.FileSystem.FileSystem context,
 			out IReadOnlyPackage package)
 		{
-			if (!filename.EndsWith("SDF"))
+			if (!filename.EndsWith("SDF", StringComparison.Ordinal))
 			{
 				package = null;
 				return false;

@@ -39,7 +39,7 @@ namespace OpenRA.Mods.OpenSA.Traits.BotModules
 
 		void IBotTick.BotTick(IBot bot)
 		{
-			var colonies = AIUtils.GetActorsWithTrait<Colony.Colony>(world).Where(c => c.Owner == player).ToArray();
+			var colonies = world.ActorsHavingTrait<Colony.Colony>().Where(c => c.Owner == player).ToArray();
 			foreach (var colony in colonies)
 			{
 				var health = colony.Trait<IHealth>();

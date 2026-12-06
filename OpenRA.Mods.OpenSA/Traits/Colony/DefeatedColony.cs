@@ -77,7 +77,7 @@ namespace OpenRA.Mods.OpenSA.Traits.Colony
 	public class DefeatedColony : ITick, INotifyKilled
 	{
 		readonly DefeatedColonyInfo info;
-		readonly Dictionary<OpenRA.Player, int> bitPickers = new();
+		readonly Dictionary<OpenRA.Player, int> bitPickers = [];
 
 		int fireBitTimer;
 		OpenRA.Player newOwner;
@@ -145,19 +145,16 @@ namespace OpenRA.Mods.OpenSA.Traits.Colony
 
 		void ITick.Tick(Actor self)
 		{
-			if (fireBitTimer > 0)
+			if (fireBitTimer > 0 && --fireBitTimer == 0)
 			{
-				if (--fireBitTimer == 0)
-				{
-					var tiles = GetBitTargetTiles(self);
+				var tiles = GetBitTargetTiles(self);
 
-					for (var i = 0; i < info.NumberOfBits; i++)
-					{
-						var tile = tiles[self.World.SharedRandom.Next(0, tiles.Count)];
-						tiles.Remove(tile);
-						LaunchBits(self, tile);
-						Explodes(self);
-					}
+				for (var i = 0; i < info.NumberOfBits; i++)
+				{
+					var tile = tiles[self.World.SharedRandom.Next(0, tiles.Count)];
+					tiles.Remove(tile);
+					LaunchBits(self, tile);
+					Explodes(self);
 				}
 			}
 

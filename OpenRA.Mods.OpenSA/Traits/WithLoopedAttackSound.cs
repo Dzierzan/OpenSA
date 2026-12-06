@@ -40,8 +40,7 @@ namespace OpenRA.Mods.OpenSA.Traits
 
 		void INotifyAttack.Attacking(Actor self, in Target target, Armament a, Barrel barrel)
 		{
-			if (sound == null)
-				sound = Game.Sound.PlayLooped(SoundType.World, info.Report.Random(self.World.SharedRandom), self.CenterPosition);
+			sound ??= Game.Sound.PlayLooped(SoundType.World, info.Report.Random(self.World.SharedRandom), self.CenterPosition);
 
 			tick = self.World.WorldTick + info.Delay;
 		}

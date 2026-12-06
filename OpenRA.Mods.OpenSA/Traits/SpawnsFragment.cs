@@ -10,6 +10,7 @@
 #endregion
 
 using System;
+using System.Collections.Immutable;
 using System.Linq;
 using OpenRA.GameRules;
 using OpenRA.Mods.Common;
@@ -28,7 +29,7 @@ namespace OpenRA.Mods.OpenSA.Traits
 		public readonly string Weapon = null;
 
 		[Desc("Delay between two spawns. Two values indicate a range.")]
-		public readonly int[] Delay = { 50 };
+		public readonly ImmutableArray<int> Delay = [50];
 
 		[Desc("Fragment spawn offset relative to actor's position.")]
 		public readonly WVec LocalOffset = WVec.Zero;
@@ -37,7 +38,7 @@ namespace OpenRA.Mods.OpenSA.Traits
 		public readonly int Chance = 100;
 
 		[Desc("Target offsets relative to actor center position + LocalOffset.")]
-		public readonly WVec[] Offsets = { new WVec(0, 0, 0) };
+		public readonly WVec[] Offsets = { new(0, 0, 0) };
 
 		[Desc("If set, Offset's Z value will be used as absolute height instead of explosion height.")]
 		public readonly bool UseZOffsetAsAbsoluteHeight = false;
@@ -66,7 +67,7 @@ namespace OpenRA.Mods.OpenSA.Traits
 		readonly OpenRA.World world;
 		readonly BodyOrientation body;
 
-		[Sync]
+		[VerifySync]
 		int ticks;
 
 		WithSpawnsShrapnelAnimation[] animations;

@@ -10,6 +10,7 @@
 #endregion
 
 using System.IO;
+using System.Numerics;
 using OpenRA.Graphics;
 using OpenRA.Mods.OpenSA.FileSystem;
 using OpenRA.Primitives;
@@ -19,14 +20,14 @@ namespace OpenRA.Mods.OpenSA.SpriteLoaders
 	public class DdfSpriteFrame : ISpriteFrame
 	{
 		public SpriteFrameType Type { get { return SpriteFrameType.Indexed8; } }
-		public Size Size { get; private set; }
-		public Size FrameSize { get; private set; }
-		public float2 Offset { get; private set; }
-		public byte[] Data { get; private set; }
+		public Size Size { get; }
+		public Size FrameSize { get; }
+		public Vector2 Offset { get; private set; }
+		public byte[] Data { get; }
 
 		public bool DisableExportPadding { get { return true; } }
 
-		public DdfSpriteFrame(Stream s, float2 offset)
+		public DdfSpriteFrame(Stream s, Vector2 offset)
 		{
 			var fileOffset = s.ReadUInt32();
 			var format = s.ReadUInt32();
@@ -36,7 +37,7 @@ namespace OpenRA.Mods.OpenSA.SpriteLoaders
 
 			Size = new Size(width, height);
 			FrameSize = new Size(width, height);
-			Offset = new float2(width / 2 + offset.X, height / 2 + offset.Y);
+			Offset = new Vector2(width / 2 + offset.X, height / 2 + offset.Y);
 
 			if (format == 0)
 			{
@@ -76,10 +77,10 @@ namespace OpenRA.Mods.OpenSA.SpriteLoaders
 	public class QuarterDdfTile : ISpriteFrame
 	{
 		public SpriteFrameType Type { get { return SpriteFrameType.Indexed8; } }
-		public Size Size { get; private set; }
-		public Size FrameSize { get; private set; }
-		public float2 Offset { get; private set; }
-		public byte[] Data { get; private set; }
+		public Size Size { get; }
+		public Size FrameSize { get; }
+		public Vector2 Offset { get; private set; }
+		public byte[] Data { get; }
 
 		public bool DisableExportPadding { get { return true; } }
 
@@ -87,7 +88,7 @@ namespace OpenRA.Mods.OpenSA.SpriteLoaders
 		{
 			Size = new Size(fullTile.Size.Width / 2, fullTile.Size.Height / 2);
 			FrameSize = new Size(fullTile.Size.Width / 2, fullTile.Size.Height / 2);
-			Offset = new float2(fullTile.Offset.X / 2, fullTile.Offset.Y / 2);
+			Offset = new Vector2(fullTile.Offset.X / 2, fullTile.Offset.Y / 2);
 
 			Data = new byte[Size.Width * Size.Height];
 
@@ -119,7 +120,7 @@ namespace OpenRA.Mods.OpenSA.SpriteLoaders
 
 			if (ddfStream.IsTile)
 			{
-				var fullTile = new DdfSpriteFrame(ddfStream, new float2(0, 0));
+				var fullTile = new DdfSpriteFrame(ddfStream, new Vector2(0, 0));
 				frames = new ISpriteFrame[]
 				{
 					new QuarterDdfTile(fullTile, 0, 0),
@@ -131,7 +132,7 @@ namespace OpenRA.Mods.OpenSA.SpriteLoaders
 			else
 				frames = new ISpriteFrame[]
 				{
-					new DdfSpriteFrame(ddfStream, new float2(0, 0))
+					new DdfSpriteFrame(ddfStream, new Vector2(0, 0))
 				};
 
 			return true;
@@ -177,7 +178,7 @@ namespace OpenRA.Mods.OpenSA.SpriteLoaders
 
 					var ddfName = metaStream.ReadASCII(32).Replace("\0", string.Empty);
 					metaStream.Position += 4 * 3;
-					var offset = new float2(metaStream.ReadInt32(), metaStream.ReadInt32());
+					var offset = new Vector2(metaStream.ReadInt32(), metaStream.ReadInt32());
 
 					if (aniStream.DdfIndex.TryGetValue(ddfName, out var ddfPosition))
 					{

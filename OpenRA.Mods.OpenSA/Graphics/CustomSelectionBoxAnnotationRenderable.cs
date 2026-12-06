@@ -9,6 +9,7 @@
  */
 #endregion
 
+using System.Numerics;
 using OpenRA.Graphics;
 using OpenRA.Primitives;
 
@@ -16,7 +17,6 @@ namespace OpenRA.Mods.OpenSA.Graphics
 {
 	public class CustomSelectionBoxAnnotationRenderable : IRenderable, IFinalizedRenderable
 	{
-		readonly WPos pos;
 		readonly Rectangle decorationBounds;
 		readonly Color color;
 
@@ -25,35 +25,35 @@ namespace OpenRA.Mods.OpenSA.Graphics
 
 		public CustomSelectionBoxAnnotationRenderable(WPos pos, Rectangle decorationBounds, Color color)
 		{
-			this.pos = pos;
+			Pos = pos;
 			this.decorationBounds = decorationBounds;
 			this.color = color;
 		}
 
-		public WPos Pos => pos;
+		public WPos Pos { get; }
 
 		public int ZOffset => 0;
 		public bool IsDecoration => true;
 
 		public IRenderable WithZOffset(int newOffset) { return this; }
-		public IRenderable OffsetBy(in WVec vec) { return new CustomSelectionBoxAnnotationRenderable(pos + vec, decorationBounds, color); }
+		public IRenderable OffsetBy(in WVec vec) { return new CustomSelectionBoxAnnotationRenderable(Pos + vec, decorationBounds, color); }
 		public IRenderable AsDecoration() { return this; }
 
 		public IFinalizedRenderable PrepareRender(WorldRenderer wr) { return this; }
 		public void Render(WorldRenderer wr)
 		{
-			var tl = wr.Viewport.WorldToViewPx(new float2(decorationBounds.Left, decorationBounds.Top)).ToFloat2();
-			var br = wr.Viewport.WorldToViewPx(new float2(decorationBounds.Right, decorationBounds.Bottom)).ToFloat2();
-			var bl = new float2(tl.X, br.Y);
+			var tl = wr.Viewport.WorldToViewPx(new Vector3(decorationBounds.Left, decorationBounds.Top, 0)).ToVector2();
+			var br = wr.Viewport.WorldToViewPx(new Vector3(decorationBounds.Right, decorationBounds.Bottom, 0)).ToVector2();
+			var bl = new Vector2(tl.X, br.Y);
 
-			var a = new float2(2, 0);
-			var c = new float2(7, 0);
-			var d = new float2(1, 1);
-			var e = new float2(1, -1);
-			var f = new float2(0, 1);
-			var g = new float2(0, -1);
-			var moveleftboxtl = new float2(-3, -1);
-			var moveleftboxbl = new float2(-3, 0);
+			var a = new Vector2(2, 0);
+			var c = new Vector2(7, 0);
+			var d = new Vector2(1, 1);
+			var e = new Vector2(1, -1);
+			var f = new Vector2(0, 1);
+			var g = new Vector2(0, -1);
+			var moveleftboxtl = new Vector2(-3, -1);
+			var moveleftboxbl = new Vector2(-3, 0);
 
 			var cr = Game.Renderer.RgbaColorRenderer;
 			cr.DrawLine(tl + moveleftboxtl, tl + a + moveleftboxtl, 1, color);

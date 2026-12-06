@@ -11,7 +11,9 @@
 
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
+using System.Numerics;
 using OpenRA.Graphics;
 using OpenRA.Mods.Common.Lint;
 using OpenRA.Mods.Common.Orders;
@@ -33,7 +35,7 @@ namespace OpenRA.Mods.OpenSA.Widgets
 		public PaletteReference Palette;
 		public PaletteReference IconClockPalette;
 		public PaletteReference IconDarkenPalette;
-		public float2 Pos;
+		public Vector2 Pos;
 		public List<ProductionItem> Queued;
 		public ProductionQueue ProductionQueue;
 	}
@@ -44,7 +46,7 @@ namespace OpenRA.Mods.OpenSA.Widgets
 		public readonly ReadyTextStyleOptions ReadyTextStyle = ReadyTextStyleOptions.AlternatingColor;
 		public readonly Color ReadyTextAltColor = Color.Gold;
 		public readonly int Columns = 3;
-		public readonly int2 IconSize = new int2(64, 48);
+		public readonly int2 IconSize = new(64, 48);
 		public readonly int2 IconMargin = int2.Zero;
 		public readonly int2 IconSpriteOffset = int2.Zero;
 
@@ -112,14 +114,14 @@ namespace OpenRA.Mods.OpenSA.Widgets
 		}
 
 		public override Rectangle EventBounds => eventBounds;
-		Dictionary<Rectangle, ProductionIcon> icons = new();
+		Dictionary<Rectangle, ProductionIcon> icons = [];
 		Animation cantBuild;
 		Animation clock;
 		Rectangle eventBounds = Rectangle.Empty;
 
 		readonly WorldRenderer worldRenderer;
 
-		float2 iconOffset;
+		Vector2 iconOffset;
 
 		Player cachedQueueOwner;
 		IProductionIconOverlay[] pios;
@@ -143,7 +145,7 @@ namespace OpenRA.Mods.OpenSA.Widgets
 			if (string.IsNullOrEmpty(prefix))
 				emitError($"{widgetNode.Location} must define HotkeyPrefix if HotkeyCount > 0.");
 
-			return Exts.MakeArray(count, i => prefix + (i + 1).ToString("D2"));
+			return Exts.MakeArray(count, i => prefix + (i + 1).ToString("D2", NumberFormatInfo.InvariantInfo));
 		}
 
 		[ObjectCreator.UseCtor]
@@ -165,9 +167,9 @@ namespace OpenRA.Mods.OpenSA.Widgets
 			cantBuild = new Animation(World, NotBuildableAnimation);
 			cantBuild.PlayFetchIndex(NotBuildableSequence, () => 0);
 			hotkeys = Exts.MakeArray(HotkeyCount,
-				i => modData.Hotkeys[HotkeyPrefix + (i + 1).ToString("D2")]);
+				i => modData.Hotkeys[HotkeyPrefix + (i + 1).ToString("D2", NumberFormatInfo.InvariantInfo)]);
 
-			iconOffset = 0.5f * IconSize.ToFloat2() + IconSpriteOffset;
+			iconOffset = 0.5f * IconSize.ToVector2() + IconSpriteOffset.ToVector2();
 		}
 
 		public void ScrollDown()
@@ -309,7 +311,7 @@ namespace OpenRA.Mods.OpenSA.Widgets
 				// Resume a paused item
 				Game.Sound.PlayNotification(World.Map.Rules, World.LocalPlayer, "Sounds", ClickSound, null);
 				Game.Sound.PlayNotification(World.Map.Rules, World.LocalPlayer, "Speech", CurrentQueue.Info.QueuedAudio, World.LocalPlayer.Faction.InternalName);
-				TextNotificationsManager.AddTransientLine(CurrentQueue.Info.QueuedTextNotification, World.LocalPlayer);
+				TextNotificationsManager.AddTransientLine(World.LocalPlayer, CurrentQueue.Info.QueuedTextNotification);
 
 				World.IssueOrder(Order.PauseProduction(CurrentQueue.Actor, icon.Name, false));
 				return true;
@@ -336,7 +338,7 @@ namespace OpenRA.Mods.OpenSA.Widgets
 				if (!CurrentQueue.AllQueued().Any())
 				{
 					Game.Sound.PlayNotification(World.Map.Rules, World.LocalPlayer, "Speech", notification, World.LocalPlayer.Faction.InternalName);
-					TextNotificationsManager.AddTransientLine(textNotification, World.LocalPlayer);
+					TextNotificationsManager.AddTransientLine(World.LocalPlayer, textNotification);
 				}
 
 				if (canQueue)
@@ -355,7 +357,7 @@ namespace OpenRA.Mods.OpenSA.Widgets
 			if (item == null)
 				return false;
 
-			var handleCount = 2;
+			const int HandleCount = 2;
 
 			Game.Sound.PlayNotification(World.Map.Rules, World.LocalPlayer, "Sounds", ClickSound, null);
 
@@ -363,15 +365,15 @@ namespace OpenRA.Mods.OpenSA.Widgets
 			{
 				// Instantly cancel items that haven't started, have finished, or if the queue doesn't support pausing
 				Game.Sound.PlayNotification(World.Map.Rules, World.LocalPlayer, "Speech", CurrentQueue.Info.CancelledAudio, World.LocalPlayer.Faction.InternalName);
-				TextNotificationsManager.AddTransientLine(CurrentQueue.Info.CancelledTextNotification, World.LocalPlayer);
+				TextNotificationsManager.AddTransientLine(World.LocalPlayer, CurrentQueue.Info.CancelledTextNotification);
 
-				World.IssueOrder(Order.CancelProduction(CurrentQueue.Actor, icon.Name, handleCount));
+				World.IssueOrder(Order.CancelProduction(CurrentQueue.Actor, icon.Name, HandleCount));
 			}
 			else
 			{
 				// Pause an existing item
 				Game.Sound.PlayNotification(World.Map.Rules, World.LocalPlayer, "Speech", CurrentQueue.Info.OnHoldAudio, World.LocalPlayer.Faction.InternalName);
-				TextNotificationsManager.AddTransientLine(CurrentQueue.Info.OnHoldTextNotification, World.LocalPlayer);
+				TextNotificationsManager.AddTransientLine(World.LocalPlayer, CurrentQueue.Info.OnHoldTextNotification);
 
 				World.IssueOrder(Order.PauseProduction(CurrentQueue.Actor, icon.Name, true));
 			}
@@ -387,7 +389,7 @@ namespace OpenRA.Mods.OpenSA.Widgets
 			// Directly cancel, skipping "on-hold"
 			Game.Sound.PlayNotification(World.Map.Rules, World.LocalPlayer, "Sounds", ClickSound, null);
 			Game.Sound.PlayNotification(World.Map.Rules, World.LocalPlayer, "Speech", CurrentQueue.Info.CancelledAudio, World.LocalPlayer.Faction.InternalName);
-			TextNotificationsManager.AddTransientLine(CurrentQueue.Info.CancelledTextNotification, World.LocalPlayer);
+			TextNotificationsManager.AddTransientLine(World.LocalPlayer, CurrentQueue.Info.CancelledTextNotification);
 
 			World.IssueOrder(Order.CancelProduction(CurrentQueue.Actor, icon.Name, handleCount));
 
@@ -440,7 +442,7 @@ namespace OpenRA.Mods.OpenSA.Widgets
 			if (facility == null || facility.OccupiesSpace == null)
 				return true;
 
-			if (selection.Actors.Count() == 1 && selection.Contains(facility))
+			if (selection.Actors.Count == 1 && selection.Contains(facility))
 				viewport.Center(selection.Actors);
 			else
 				selection.Combine(World, new[] { facility }, false, true);
@@ -457,7 +459,7 @@ namespace OpenRA.Mods.OpenSA.Widgets
 
 		public void RefreshIcons()
 		{
-			icons = new Dictionary<Rectangle, ProductionIcon>();
+			icons = [];
 			var producer = CurrentQueue != null ? CurrentQueue.MostLikelyProducer() : default;
 			if (CurrentQueue == null || producer.Trait == null)
 			{
@@ -501,7 +503,7 @@ namespace OpenRA.Mods.OpenSA.Widgets
 					Palette = worldRenderer.Palette(palette),
 					IconClockPalette = worldRenderer.Palette(ClockPalette),
 					IconDarkenPalette = worldRenderer.Palette(NotBuildablePalette),
-					Pos = new float2(rect.Location),
+					Pos = rect.Location.ToVector2(),
 					Queued = currentQueue.AllQueued().Where(a => a.Item == item.Name).ToList(),
 					ProductionQueue = currentQueue
 				};
@@ -531,7 +533,7 @@ namespace OpenRA.Mods.OpenSA.Widgets
 
 				// Draw the ProductionIconOverlay's sprites
 				foreach (var pio in pios.Where(p => p.IsOverlayActive(icon.Actor)))
-					WidgetUtils.DrawSpriteCentered(pio.Sprite, worldRenderer.Palette(pio.Palette), icon.Pos + iconOffset + pio.Offset(IconSize));
+					WidgetUtils.DrawSpriteCentered(pio.Sprite, worldRenderer.Palette(pio.Palette), icon.Pos + iconOffset + pio.Offset(IconSize.ToVector2()));
 
 				// Build progress
 				if (icon.Queued.Count > 0)

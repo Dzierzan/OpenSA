@@ -9,7 +9,6 @@
  */
 #endregion
 
-using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -23,6 +22,7 @@ namespace OpenRA.Mods.OpenSA.EditorBrushes
 {
 	public sealed class CustomEditorTileBrush : IEditorBrush
 	{
+		public readonly TerrainTemplateInfo TerrainTemplate;
 		public readonly ushort Template;
 
 		readonly WorldRenderer worldRenderer;
@@ -30,10 +30,13 @@ namespace OpenRA.Mods.OpenSA.EditorBrushes
 		readonly ITemplatedTerrainInfo terrainInfo;
 		readonly EditorViewportControllerWidget editorWidget;
 		readonly EditorActionManager editorActionManager;
-		readonly EditorCursorLayer editorCursor;
-		readonly int cursorToken;
 
 		bool painting;
+
+		readonly ITiledTerrainRenderer terrainRenderer;
+
+		CPos cell;
+		readonly List<IRenderable> preview = [];
 
 		public CustomEditorTileBrush(EditorViewportControllerWidget editorWidget, ushort id, WorldRenderer wr)
 		{
@@ -45,14 +48,12 @@ namespace OpenRA.Mods.OpenSA.EditorBrushes
 				throw new InvalidDataException("CustomEditorTileBrush can only be used with template-based tilesets");
 
 			editorActionManager = world.WorldActor.Trait<EditorActionManager>();
-			editorCursor = world.WorldActor.Trait<EditorCursorLayer>();
+			terrainRenderer = world.WorldActor.Trait<ITiledTerrainRenderer>();
 
 			Template = id;
-			worldRenderer = wr;
-			world = wr.World;
-
-			var template = terrainInfo.Templates.First(t => t.Value.Id == id).Value;
-			cursorToken = editorCursor.SetTerrainTemplate(wr, template);
+			TerrainTemplate = terrainInfo.Templates.First(t => t.Value.Id == id).Value;
+			cell = wr.Viewport.ViewToWorld(wr.Viewport.WorldToViewPx(Viewport.LastMousePos));
+			UpdatePreview();
 		}
 
 		public bool HandleMouseInput(MouseInput mi)
@@ -86,9 +87,6 @@ namespace OpenRA.Mods.OpenSA.EditorBrushes
 			if (mi.Event != MouseInputEvent.Down && mi.Event != MouseInputEvent.Move)
 				return true;
 
-			if (editorCursor.CurrentToken != cursorToken)
-				return false;
-
 			var cell = worldRenderer.Viewport.ViewToWorld(mi.Location);
 			var isMoving = mi.Event == MouseInputEvent.Move;
 
@@ -109,19 +107,22 @@ namespace OpenRA.Mods.OpenSA.EditorBrushes
 			if (isMoving && PlacementOverlapsSameTemplate(template, cell))
 				return;
 
-			editorActionManager.Add(new PaintTileEditorAction(Template, world.Map, cell));
+			editorActionManager.Add(new CustomPaintTileEditorAction(Template, world.Map, cell));
 		}
 
 		void FloodFillWithBrush(CPos cell)
 		{
 			var map = world.Map;
+			if (!map.Contains(cell))
+				return;
+
 			var mapTiles = map.Tiles;
 			var replace = mapTiles[cell];
 
 			if (replace.Type == Template)
 				return;
 
-			editorActionManager.Add(new FloodFillEditorAction(Template, map, cell));
+			editorActionManager.Add(new CustomFloodFillEditorAction(Template, map, cell));
 		}
 
 		bool PlacementOverlapsSameTemplate(TerrainTemplateInfo template, CPos cell)
@@ -145,26 +146,44 @@ namespace OpenRA.Mods.OpenSA.EditorBrushes
 			return false;
 		}
 
+		void UpdatePreview()
+		{
+			var pos = world.Map.CenterOfCell(cell);
+
+			preview.Clear();
+			preview.AddRange(terrainRenderer.RenderPreview(worldRenderer, TerrainTemplate, pos));
+		}
+
+		void IEditorBrush.TickRender(WorldRenderer wr, Actor self)
+		{
+			var currentCell = wr.Viewport.ViewToWorld(Viewport.LastMousePos);
+			if (cell != currentCell)
+			{
+				cell = currentCell;
+				UpdatePreview();
+			}
+		}
+
+		IEnumerable<IRenderable> IEditorBrush.RenderAboveShroud(Actor self, WorldRenderer wr) { return preview; }
+		IEnumerable<IRenderable> IEditorBrush.RenderAnnotations(Actor self, WorldRenderer wr) { yield break; }
+
 		public void Tick() { }
 
-		public void Dispose()
-		{
-			editorCursor.Clear(cursorToken);
-		}
+		public void Dispose() { }
 	}
 
-	class PaintTileEditorAction : IEditorAction
+	sealed class CustomPaintTileEditorAction : IEditorAction
 	{
-		public string Text { get; private set; }
+		public string Text { get; }
 
 		readonly ushort template;
 		readonly Map map;
 		readonly CPos cell;
 
-		readonly Queue<UndoTile> undoTiles = new();
+		readonly Queue<CustomUndoTile> undoTiles = new();
 		readonly TerrainTemplateInfo terrainTemplate;
 
-		public PaintTileEditorAction(ushort template, Map map, CPos cell)
+		public CustomPaintTileEditorAction(ushort template, Map map, CPos cell)
 		{
 			this.template = template;
 			this.map = map;
@@ -193,14 +212,15 @@ namespace OpenRA.Mods.OpenSA.EditorBrushes
 				{
 					if (terrainTemplate.Contains(i) && terrainTemplate[i] != null)
 					{
+						var index = (byte)i;
 						var c = cell + new CVec(x, y);
 						if (!mapTiles.Contains(c))
 							continue;
 
-						undoTiles.Enqueue(new UndoTile(c, mapTiles[c], mapHeight[c]));
+						undoTiles.Enqueue(new CustomUndoTile(c, mapTiles[c], mapHeight[c]));
 
-						mapTiles[c] = new TerrainTile(template, (byte)i);
-						mapHeight[c] = (byte)(baseHeight + terrainTemplate[(byte)i].Height).Clamp(0, map.Grid.MaximumTerrainHeight);
+						mapTiles[c] = new TerrainTile(template, index);
+						mapHeight[c] = (byte)(baseHeight + terrainTemplate[index].Height).Clamp(0, map.Grid.MaximumTerrainHeight);
 					}
 				}
 			}
@@ -221,19 +241,18 @@ namespace OpenRA.Mods.OpenSA.EditorBrushes
 		}
 	}
 
-	class FloodFillEditorAction : IEditorAction
+	sealed class CustomFloodFillEditorAction : IEditorAction
 	{
-		public string Text { get; private set; }
+		public string Text { get; }
 
-		ushort template;
-
+		readonly ushort template;
 		readonly Map map;
 		readonly CPos cell;
 
-		readonly Queue<UndoTile> undoTiles = new();
+		readonly Queue<CustomUndoTile> undoTiles = new();
 		readonly TerrainTemplateInfo terrainTemplate;
 
-		public FloodFillEditorAction(ushort template, Map map, CPos cell)
+		public CustomFloodFillEditorAction(ushort template, Map map, CPos cell)
 		{
 			this.template = template;
 			this.map = map;
@@ -255,20 +274,19 @@ namespace OpenRA.Mods.OpenSA.EditorBrushes
 			var touched = new CellLayer<bool>(map);
 			var mapTiles = map.Tiles;
 			var replace = mapTiles[cell];
+			var terrainInfo = map.Rules.TerrainInfo;
+			var terrainIndex = terrainInfo.GetTerrainIndex(replace);
 
-			Action<CPos> maybeEnqueue = newCell =>
+			void MaybeEnqueue(CPos newCell)
 			{
 				if (map.Contains(cell) && !touched[newCell])
 				{
 					queue.Enqueue(newCell);
 					touched[newCell] = true;
 				}
-			};
+			}
 
-			var terrainInfo = map.Rules.TerrainInfo;
-			var terrainIndex = terrainInfo.GetTerrainIndex(replace);
-
-			Func<CPos, bool> shouldPaint = cellToCheck =>
+			bool ShouldPaint(CPos cellToCheck)
 			{
 				for (var y = 0; y < terrainTemplate.Size.Y; y++)
 				{
@@ -281,28 +299,28 @@ namespace OpenRA.Mods.OpenSA.EditorBrushes
 				}
 
 				return true;
-			};
+			}
 
-			Func<CPos, CVec, CPos> findEdge = (refCell, direction) =>
+			CPos FindEdge(CPos refCell, CVec direction)
 			{
 				while (true)
 				{
 					var newCell = refCell + direction;
-					if (!shouldPaint(newCell))
+					if (!ShouldPaint(newCell))
 						return refCell;
 					refCell = newCell;
 				}
-			};
+			}
 
 			queue.Enqueue(cell);
 			while (queue.Count > 0)
 			{
 				var queuedCell = queue.Dequeue();
-				if (!shouldPaint(queuedCell))
+				if (!ShouldPaint(queuedCell))
 					continue;
 
-				var previousCell = findEdge(queuedCell, new CVec(-1 * terrainTemplate.Size.X, 0));
-				var nextCell = findEdge(queuedCell, new CVec(1 * terrainTemplate.Size.X, 0));
+				var previousCell = FindEdge(queuedCell, new CVec(-1 * terrainTemplate.Size.X, 0));
+				var nextCell = FindEdge(queuedCell, new CVec(1 * terrainTemplate.Size.X, 0));
 
 				for (var x = previousCell.X; x <= nextCell.X; x += terrainTemplate.Size.X)
 				{
@@ -310,10 +328,10 @@ namespace OpenRA.Mods.OpenSA.EditorBrushes
 					var upperCell = new CPos(x, queuedCell.Y - 1 * terrainTemplate.Size.Y);
 					var lowerCell = new CPos(x, queuedCell.Y + 1 * terrainTemplate.Size.Y);
 
-					if (shouldPaint(upperCell))
-						maybeEnqueue(upperCell);
-					if (shouldPaint(lowerCell))
-						maybeEnqueue(lowerCell);
+					if (ShouldPaint(upperCell))
+						MaybeEnqueue(upperCell);
+					if (ShouldPaint(lowerCell))
+						MaybeEnqueue(lowerCell);
 				}
 			}
 		}
@@ -336,16 +354,17 @@ namespace OpenRA.Mods.OpenSA.EditorBrushes
 		{
 			var mapTiles = map.Tiles;
 			var mapHeight = map.Height;
+			var baseHeight = mapHeight.Contains(cellToPaint) ? mapHeight[cellToPaint] : (byte)0;
 
-			if (terrainTemplate.PickAny)
+			var paintTemplate = template;
+			if (terrainTemplate.PickAny && map.Rules.TerrainInfo is CustomTerrain terrainInfo)
 			{
-				var terrainInfo = map.Rules.TerrainInfo as CustomTerrain;
 				var terrainIndex = terrainInfo.GetTerrainIndex(new TerrainTile(terrainTemplate.Id, 0x00));
 				var similarTiles = terrainInfo.Templates.Where(t => t.Value.PickAny
 					&& terrainInfo.GetTerrainIndex(new TerrainTile(t.Key, 0x00)) == terrainIndex)
 						.Select(t => t.Value.Id);
 
-				template = similarTiles.Random(Game.CosmeticRandom);
+				paintTemplate = similarTiles.Random(Game.CosmeticRandom);
 			}
 
 			var i = 0;
@@ -355,25 +374,28 @@ namespace OpenRA.Mods.OpenSA.EditorBrushes
 				{
 					if (terrainTemplate.Contains(i) && terrainTemplate[i] != null)
 					{
+						var index = (byte)i;
 						var c = cellToPaint + new CVec(x, y);
 						if (!mapTiles.Contains(c))
 							continue;
 
-						undoTiles.Enqueue(new UndoTile(c, mapTiles[c], mapHeight[c]));
-						mapTiles[c] = new TerrainTile(template, (byte)i);
+						undoTiles.Enqueue(new CustomUndoTile(c, mapTiles[c], mapHeight[c]));
+
+						mapTiles[c] = new TerrainTile(paintTemplate, index);
+						mapHeight[c] = (byte)(baseHeight + terrainTemplate[index].Height).Clamp(0, map.Grid.MaximumTerrainHeight);
 					}
 				}
 			}
 		}
 	}
 
-	class UndoTile
+	sealed class CustomUndoTile
 	{
-		public CPos Cell { get; private set; }
-		public TerrainTile MapTile { get; private set; }
-		public byte Height { get; private set; }
+		public CPos Cell { get; }
+		public TerrainTile MapTile { get; }
+		public byte Height { get; }
 
-		public UndoTile(CPos cell, TerrainTile mapTile, byte height)
+		public CustomUndoTile(CPos cell, TerrainTile mapTile, byte height)
 		{
 			Cell = cell;
 			MapTile = mapTile;

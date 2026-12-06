@@ -12,6 +12,7 @@
 using System;
 using System.Linq;
 using OpenRA.Mods.Common;
+using OpenRA.Mods.Common.FileSystem;
 using OpenRA.Mods.Common.Widgets;
 using OpenRA.Mods.Common.Widgets.Logic;
 using OpenRA.Network;
@@ -21,10 +22,10 @@ namespace OpenRA.Mods.OpenSA.Widgets.Logic
 {
 	public class CustomMainMenuLogic : ChromeLogic
 	{
-		[TranslationReference]
+		[FluentReference]
 		const string LoadingNews = "label-loading-news";
 
-		[TranslationReference("author", "datetime")]
+		[FluentReference("author", "datetime")]
 		const string AuthorDateTime = "label-author-datetime";
 
 		protected enum MenuType { Main, Singleplayer, Extras, MapEditor, StartupPrompts, None }
@@ -65,16 +66,13 @@ namespace OpenRA.Mods.OpenSA.Widgets.Logic
 
 			mainMenu.Get<ButtonWidget>("MULTIPLAYER_BUTTON").OnClick = OpenMultiplayerPanel;
 
-			mainMenu.Get<ButtonWidget>("CONTENT_BUTTON").OnClick = () =>
+			var contentButton = mainMenu.GetOrNull<ButtonWidget>("CONTENT_BUTTON");
+			if (contentButton != null)
 			{
-				// Switching mods changes the world state (by disposing it),
-				// so we can't do this inside the input handler.
-				Game.RunAfterTick(() =>
-				{
-					var content = modData.Manifest.Get<ModContent>();
-					Game.InitializeMod(content.ContentInstallerMod, new Arguments(new[] { "Content.Mod=" + modData.Manifest.Id }));
-				});
-			};
+				var contentInstaller = modData.FileSystemLoader as IFileSystemExternalContent;
+				contentButton.Disabled = contentInstaller == null;
+				contentButton.OnClick = () => contentInstaller?.ManageContent(modData);
+			}
 
 			mainMenu.Get<ButtonWidget>("SETTINGS_BUTTON").OnClick = () =>
 			{
@@ -108,7 +106,7 @@ namespace OpenRA.Mods.OpenSA.Widgets.Logic
 			skirmishButton.Disabled = !hasMaps;
 
 			var loadButton = singleplayerMenu.Get<ButtonWidget>("LOAD_BUTTON");
-			loadButton.IsDisabled = () => !GameSaveBrowserLogic.IsLoadPanelEnabled(modData.Manifest);
+			loadButton.IsDisabled = () => !LoadGameBrowserLogic.IsLoadPanelEnabled(modData.Manifest);
 			loadButton.OnClick = OpenGameSaveBrowserPanel;
 
 			singleplayerMenu.Get<ButtonWidget>("BACK_BUTTON").OnClick = () => SwitchMenu(MenuType.Main);
@@ -180,9 +178,12 @@ namespace OpenRA.Mods.OpenSA.Widgets.Logic
 				Game.OpenWindow("MAPCHOOSER_PANEL", new WidgetArgs()
 				{
 					{ "initialMap", null },
+					{ "initialGeneratedMap", (MapGenerationArgs)null },
+					{ "remoteMapPool", null },
 					{ "initialTab", MapClassification.User },
 					{ "onExit", () => SwitchMenu(MenuType.MapEditor) },
 					{ "onSelect", onSelect },
+					{ "onSelectGenerated", null },
 					{ "filter", MapVisibility.Lobby | MapVisibility.Shellmap | MapVisibility.MissionSelector },
 				});
 			};
@@ -196,18 +197,18 @@ namespace OpenRA.Mods.OpenSA.Widgets.Logic
 			{
 				newsBG.IsVisible = () => Game.Settings.Game.FetchNews && menuType != MenuType.None && menuType != MenuType.StartupPrompts;
 
-				newsPanel = Ui.LoadWidget<ScrollPanelWidget>("NEWS_PANEL", null, new WidgetArgs());
+				newsPanel = Ui.LoadWidget<ScrollPanelWidget>("NEWS_PANEL", null, []);
 				newsTemplate = newsPanel.Get("NEWS_ITEM_TEMPLATE");
 				newsPanel.RemoveChild(newsTemplate);
 
 				newsStatus = newsPanel.Get<LabelWidget>("NEWS_STATUS");
-				SetNewsStatus(TranslationProvider.GetString(LoadingNews));
+				SetNewsStatus(FluentProvider.GetMessage(LoadingNews));
 			}
 
 			Game.OnRemoteDirectConnect += OnRemoteDirectConnect;
 
 			// Check for updates in the background
-			var webServices = modData.Manifest.Get<GitHubWebServices>();
+			var webServices = modData.GetOrCreate<GitHubWebServices>();
 			if (Game.Settings.Debug.CheckVersion)
 				webServices.FetchRelease(() => LoadAndDisplayNews(webServices, newsBG));
 
@@ -229,33 +230,30 @@ namespace OpenRA.Mods.OpenSA.Widgets.Logic
 
 			menuType = MenuType.StartupPrompts;
 
-			Action onIntroductionComplete = () =>
+			void OnIntroductionComplete()
 			{
-				Action onSysInfoComplete = () =>
-				{
-					SwitchMenu(MenuType.Main);
-				};
+				void OnSysInfoComplete() => SwitchMenu(MenuType.Main);
 
 				if (SystemInfoPromptLogic.ShouldShowPrompt())
 				{
 					Ui.OpenWindow("MAINMENU_SYSTEM_INFO_PROMPT", new WidgetArgs
 					{
-						{ "onComplete", onSysInfoComplete }
+						{ "onComplete", OnSysInfoComplete }
 					});
 				}
 				else
-					onSysInfoComplete();
-			};
+					OnSysInfoComplete();
+			}
 
 			if (IntroductionPromptLogic.ShouldShowPrompt())
 			{
 				Game.OpenWindow("MAINMENU_INTRODUCTION_PROMPT", new WidgetArgs
 				{
-					{ "onComplete", onIntroductionComplete }
+					{ "onComplete", OnIntroductionComplete }
 				});
 			}
 			else
-				onIntroductionComplete();
+				OnIntroductionComplete();
 
 			Game.OnShellmapLoaded += OpenMenuBasedOnLastGame;
 
@@ -302,9 +300,9 @@ namespace OpenRA.Mods.OpenSA.Widgets.Logic
 			titleLabel.GetText = () => newsItem.Title;
 
 			var authorDateTimeLabel = newsWidget.Get<LabelWidget>("AUTHOR_DATETIME");
-			var authorDateTime = TranslationProvider.GetString(AuthorDateTime, Translation.Arguments(
+			var authorDateTime = FluentProvider.GetMessage(AuthorDateTime,
 					"author", newsItem.Author,
-					"datetime", newsItem.DateTime.ToLocalTime()));
+					"datetime", newsItem.DateTime.ToLocalTime());
 
 			authorDateTimeLabel.GetText = () => authorDateTime;
 
@@ -417,12 +415,10 @@ namespace OpenRA.Mods.OpenSA.Widgets.Logic
 		void OpenGameSaveBrowserPanel()
 		{
 			SwitchMenu(MenuType.None);
-			Ui.OpenWindow("GAMESAVE_BROWSER_PANEL", new WidgetArgs
+			Ui.OpenWindow("LOAD_GAME_BROWSER_PANEL", new WidgetArgs
 			{
 				{ "onExit", () => SwitchMenu(MenuType.Singleplayer) },
 				{ "onStart", () => { RemoveShellmapUI(); lastGameState = MenuPanel.GameSaves; } },
-				{ "isSavePanel", false },
-				{ "world", null }
 			});
 		}
 

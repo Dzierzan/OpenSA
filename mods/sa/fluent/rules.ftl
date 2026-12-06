@@ -8,3 +8,6 @@ options-difficulty =
 
 options-starting-units =
     .colony = Colony
+
+## Mission browser
+briefing-none = { "" }

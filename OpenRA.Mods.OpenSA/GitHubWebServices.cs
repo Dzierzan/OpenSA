@@ -48,7 +48,7 @@ namespace OpenRA.Mods.OpenSA
 				{
 					var httpClient = HttpClientFactory.Create();
 					var metadata = Game.ModData.Manifest.Metadata;
-					var header = new ProductHeaderValue(metadata.Title);
+					var header = new ProductHeaderValue(metadata.TitleTranslated);
 					var userAgent = new ProductInfoHeaderValue(header);
 					httpClient.DefaultRequestHeaders.UserAgent.Add(userAgent);
 

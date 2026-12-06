@@ -10,10 +10,10 @@
 #endregion
 
 using System.Collections.Generic;
+using System.Collections.Immutable;
 using System.Linq;
 using OpenRA.Mods.Common;
 using OpenRA.Mods.Common.Traits;
-using OpenRA.Primitives;
 using OpenRA.Traits;
 
 namespace OpenRA.Mods.OpenSA.Traits.World
@@ -28,10 +28,10 @@ namespace OpenRA.Mods.OpenSA.Traits.World
 		public readonly int Maximum = 255;
 
 		[Desc("Average time (ticks) between plant spawn.")]
-		public readonly int[] SpawnInterval = { 180 * 25 };
+		public readonly ImmutableArray<int> SpawnInterval = [180 * 25];
 
 		[Desc("Delay (in ticks) before the first plant spawns.")]
-		public readonly int[] InitialSpawnDelay = { 0 };
+		public readonly ImmutableArray<int> InitialSpawnDelay = [0];
 
 		[Desc("Which terrain types can we drop on?")]
 		[FieldLoader.Require]
@@ -81,11 +81,11 @@ namespace OpenRA.Mods.OpenSA.Traits.World
 			if (!enabled)
 				return;
 
-			if (info.Tileset != null & self.World.Map.Tileset != info.Tileset)
+			if (info.Tileset != null && self.World.Map.Tileset != info.Tileset)
 				return;
 
 			if (plants > info.Maximum)
-					return;
+				return;
 
 			if (--ticks <= 0)
 			{
@@ -111,11 +111,11 @@ namespace OpenRA.Mods.OpenSA.Traits.World
 
 			self.World.AddFrameEndTask(w =>
 			{
-				w.CreateActor(plantActor, new TypeDictionary
-				{
+				w.CreateActor(plantActor,
+				[
 					new OwnerInit(w.Players.First(p => p.InternalName == info.InternalOwner)),
 					new LocationInit(position)
-				});
+				]);
 			});
 		}
 

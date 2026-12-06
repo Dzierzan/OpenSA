@@ -30,7 +30,7 @@ Container@PLAYER_WIDGETS:
 					ClockSequence: idle
 		Image@COMMAND_BAR_BACKGROUND:
 			X: 0
-			Y: WINDOW_BOTTOM - HEIGHT
+			Y: WINDOW_HEIGHT - HEIGHT
 			Width: 416
 			Height: 43
 			ImageCollection: commandbar
@@ -38,7 +38,7 @@ Container@PLAYER_WIDGETS:
 		Container@COMMAND_BAR:
 			Logic: CommandBarLogic
 			X: 4
-			Y: WINDOW_BOTTOM - HEIGHT + 9
+			Y: WINDOW_HEIGHT - HEIGHT + 9
 			Width: 286
 			Height: 46
 			Children:
@@ -185,7 +185,7 @@ Container@PLAYER_WIDGETS:
 		Container@STANCE_BAR:
 			Logic: StanceSelectorLogic
 			X: 290
-			Y: WINDOW_BOTTOM - HEIGHT + 9
+			Y: WINDOW_HEIGHT - HEIGHT + 9
 			Width: 147
 			Height: 46
 			Children:
@@ -262,26 +262,26 @@ Container@PLAYER_WIDGETS:
 							ImageName: hold-fire
 		Container@MUTE_INDICATOR:
 			Logic: MuteIndicatorLogic
-			X: WINDOW_RIGHT - WIDTH - 231
+			X: WINDOW_WIDTH - WIDTH - 231
 			Y: 5
 			Width: 200
 			Height: 25
 			Children:
 				Image@ICON:
-					X: PARENT_RIGHT - WIDTH
+					X: PARENT_WIDTH - WIDTH
 					Y: 1
 					Width: 24
 					Height: 24
 					ImageCollection: sidebar-bits
 					ImageName: indicator-muted
 				Label@LABEL:
-					Width: PARENT_RIGHT - 30
+					Width: PARENT_WIDTH - 30
 					Height: 25
 					Align: Right
 					Text: Audio Muted
 					Contrast: true
 		Image@SIDEBAR_BACKGROUND:
-			X: WINDOW_RIGHT - WIDTH
+			X: WINDOW_WIDTH - WIDTH
 			Y: 0
 			Width: 226
 			Height: 448
@@ -330,12 +330,12 @@ Container@PLAYER_WIDGETS:
 					Logic: GameTimerLogic
 					X: 25
 					Y: 14
-					Width: PARENT_RIGHT
+					Width: PARENT_WIDTH
 					Height: 22
 					Font: TinyBold
 		Container@SIDEBAR_PRODUCTION:
 			Logic: IndividualProductionLogic
-			X: WINDOW_RIGHT - 226
+			X: WINDOW_WIDTH - 226
 			Y: 332
 			Width: 226
 			Height: 250
@@ -367,20 +367,19 @@ Container@PLAYER_WIDGETS:
 					Children:
 		Container@HPF_OVERLAY:
 			Logic: HierarchicalPathFinderOverlayLogic
-			X: WINDOW_RIGHT - WIDTH - 231
+			X: WINDOW_WIDTH - WIDTH - 231
 			Y: 40
 			Width: 175
 			Height: 60
 			Children:
 				DropDownButton@HPF_OVERLAY_LOCOMOTOR:
-					Y: PARENT_TOP
-					Width: PARENT_RIGHT
+					Width: PARENT_WIDTH
 					Height: 25
 					Text: Select Locomotor
 					Font: Regular
 				DropDownButton@HPF_OVERLAY_CHECK:
-					Y: PARENT_TOP + 35
-					Width: PARENT_RIGHT
+					Y: 0 + 35
+					Width: PARENT_WIDTH
 					Height: 25
 					Text: Select BlockedByActor
 					Font: Regular

@@ -1,25 +1,39 @@
 Metadata:
-	Title: OpenSA
-	WindowTitle: OpenSA
+	Title: mod-title
+	WindowTitle: mod-windowtitle
 	Version: {DEV_VERSION}
 	Website: https://www.moddb.com/mods/opensa
 	WebIcon32: https://raw.githubusercontent.com/Dzierzan/OpenSA/master/packaging/artwork/icon_32x32.png
 
 PackageFormats: SdfPackage, DdfPackage
 
-Packages:
-	~^SupportDir|Content/sa/
-	^EngineDir
-	$sa: sa
-	^EngineDir|mods/common: common
-	~Sounds/Game.SDF: sounds
-	~Sounds/Start.SDF: sounds_MENU
-	~Sprites/Game.DDF: sprites
-	~Sprites/Start.DDF: sprites
-	sa|uibits
-	sa|bits
-	sa|bits/sounds
-	sa|bits/videos
+FileSystem: ContentInstallerFileSystem
+	SystemPackages:
+		^EngineDir
+		$sa: sa
+		^EngineDir|mods/common: common
+		~^SupportDir|Content/sa/: content
+		sa|uibits
+	ContentPackages:
+		content|Sounds/Game.SDF: sounds
+		content|Sounds/Start.SDF: sounds_MENU
+		# Start.DDF is mounted without a name before Game.DDF, so that Game.DDF wins for duplicate file names.
+		content|Sprites/Start.DDF
+		content|Sprites/Game.DDF: sprites
+		# Below are mod-provided (system) packages that need to be loaded after the content packages so they can override content assets.
+		sa|bits
+		sa|bits/sounds
+		sa|bits/videos
+	RequiredContentFiles:
+		content|Sprites/Game.ANI
+		content|Sprites/Game.DDF
+		content|Sprites/Game.MIN
+		content|Sounds/Game.SDF
+		content|Sprites/Start.ANI
+		content|Sprites/Start.DDF
+		content|Sprites/Start.MIN
+		content|Sounds/Start.SDF
+	ContentInstallerMod: sacontent
 
 MapFolders:
 	sa|maps: System
@@ -97,10 +111,7 @@ Cursors:
 Chrome:
 	sa|chrome.yaml
 
-Assemblies:
-	^BinDir|OpenRA.Mods.Common.dll
-	^BinDir|OpenRA.Mods.Cnc.dll
-	^BinDir|OpenRA.Mods.OpenSA.dll
+Assemblies: OpenRA.Mods.Common.dll, OpenRA.Mods.Cnc.dll, OpenRA.Mods.OpenSA.dll
 
 ChromeLayout:
 	common|chrome/ingame.yaml
@@ -118,14 +129,16 @@ ChromeLayout:
 	sa|chrome/ingame-player.yaml
 	common|chrome/ingame-perf.yaml
 	common|chrome/ingame-debug.yaml
+	common|chrome/ingame-debug-hpf.yaml
 	common|chrome/ingame-debuginfo.yaml
 	common|chrome/ingame-infochat.yaml
 	common|chrome/mainmenu-prompts.yaml
 	common|chrome/settings.yaml
 	common|chrome/settings-display.yaml
-    common|chrome/settings-audio.yaml
+	common|chrome/settings-audio.yaml
 	common|chrome/settings-input.yaml
 	common|chrome/settings-hotkeys.yaml
+	common|chrome/settings-gameplay.yaml
 	common|chrome/settings-advanced.yaml
 	common|chrome/credits.yaml
 	common|chrome/lobby.yaml
@@ -155,6 +168,7 @@ ChromeLayout:
 	sa|chrome/mainmenu-prerelease-notification.yaml
 	sa|chrome/mainmenu.yaml
 	common|chrome/gamesave-browser.yaml
+	common|chrome/load-game-browser.yaml
 	common|chrome/gamesave-loading.yaml
 	common|chrome/text-notifications.yaml
 
@@ -174,10 +188,14 @@ Voices:
 Notifications:
 	sa|audio/notifications.yaml
 
-Translations:
-	sa|languages/rules/en.ftl
-	common|languages/en.ftl
-	common|languages/rules/en.ftl
+FluentMessages:
+	common|fluent/common.ftl
+	common|fluent/chrome.ftl
+	common|fluent/ingame-debug.ftl
+	common|fluent/hotkeys.ftl
+	common|fluent/rules.ftl
+	sa|fluent/chrome.ftl
+	sa|fluent/rules.ftl
 
 Hotkeys:
 	common|hotkeys/game.yaml
@@ -196,9 +214,9 @@ LoadScreen: RandomImageLoadScreen
 
 ServerTraits:
 	LobbyCommands
+	SkirmishLogic
 	PlayerPinger
 	MasterServerPinger
-	LobbySettingsNotification
 
 ChromeMetrics:
 	common|metrics.yaml
@@ -246,7 +264,6 @@ Missions:
 	sa|missions.yaml
 
 MapGrid:
-	TileSize: 24, 24
 	Type: Rectangular
 
 SupportsMapsFrom: sa
@@ -260,8 +277,6 @@ VideoFormats: Vqa
 TerrainFormat: CustomTerrain
 
 SpriteSequenceFormat: DefaultSpriteSequence
-
-ModelSequenceFormat: PlaceholderModelSequence
 
 GameSpeeds:
 	DefaultSpeed: default
@@ -293,25 +308,6 @@ GameSpeeds:
 
 DefaultPlayer:
 	Color: ada294
-
-ModContent:
-	InstallPromptMessage: OpenSA requires artwork and audio from the original game.
-	ContentInstallerMod: sacontent
-	QuickDownload: basefiles
-	HeaderMessage: Game content may be extracted from an existing installation.
-	Packages:
-		ContentPackage@base:
-			Title: Game files
-			TestFiles: ^SupportDir|Content/sa/Sprites/Game.ANI, ^SupportDir|Content/sa/Sprites/Game.DDF, ^SupportDir|Content/sa/Sprites/Game.MIN, ^SupportDir|Content/sa/Sounds/Game.SDF, ^SupportDir|Content/sa/Sprites/Start.ANI, ^SupportDir|Content/sa/Sprites/Start.DDF, ^SupportDir|Content/sa/Sprites/Start.MIN, ^SupportDir|Content/sa/Sounds/Start.SDF
-			Download: basefiles
-			Sources: gate5
-			Required: true
-
-	Downloads:
-		sa|installer/downloads.yaml
-
-	Sources:
-		sa|installer/gate5.yaml
 
 DiscordService:
 	ApplicationId: 754764145668128848
