@@ -1,5 +1,5 @@
 Background@MISSIONBROWSER_PANEL:
-	Logic: MissionBrowserLogic
+	Logic: CustomMissionBrowserLogic
 	X: (WINDOW_WIDTH - WIDTH) / 2
 	Y: (WINDOW_HEIGHT - HEIGHT) / 2
 	Width: 700

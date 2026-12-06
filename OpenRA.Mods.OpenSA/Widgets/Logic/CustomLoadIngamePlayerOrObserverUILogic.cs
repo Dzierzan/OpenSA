@@ -104,8 +104,10 @@ namespace OpenRA.Mods.OpenSA.Widgets.Logic
 					var missionData = world.WorldActor.Info.TraitInfoOrDefault<MissionDataInfo>();
 					if (missionData != null && !(scriptContext != null && scriptContext.FatalErrorOccurred))
 					{
-						var video = world.LocalPlayer.WinState == WinState.Won ? missionData.WinVideo : missionData.LossVideo;
-						if (!string.IsNullOrEmpty(video))
+						var won = world.LocalPlayer.WinState == WinState.Won;
+						var video = won ? missionData.WinVideo : missionData.LossVideo;
+						var playVideo = !won || Game.ModData.GetSettings<AccessibilitySettings>().PlayMissionWinVideo;
+						if (playVideo && !string.IsNullOrEmpty(video))
 							Media.PlayFMVFullscreen(world, video, () => { });
 					}
 				}
