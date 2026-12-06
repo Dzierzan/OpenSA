@@ -1264,3 +1264,473 @@ Templates:
 			1: Rock
 			2: Rock
 			3: Rock
+
+MultiBrushCollections:
+	# Edge transitions for the Path Tiler and the map generator.
+	# Every transition template is 2x2 with the edge running through its centre;
+	# the inner terrain (Water, Rock or Vegetation) is on the right-hand side of the path.
+	Segmented:
+		# Clear-Water coast
+		MultiBrush@Water00:
+			Template: 0
+			Segment:
+				Start: Water.U
+				End: Water.R
+				Points: 1,2, 1,1, 2,1
+		MultiBrush@Water01:
+			Template: 1
+			Segment:
+				Start: Water.R
+				End: Water.R
+				Points: 0,1, 1,1, 2,1
+		MultiBrush@Water02:
+			Template: 2
+			Segment:
+				Start: Water.R
+				End: Water.D
+				Points: 0,1, 1,1, 1,2
+		MultiBrush@Water03:
+			Template: 3
+			Segment:
+				Start: Water.U
+				End: Water.R
+				Points: 1,2, 1,1, 2,1
+		MultiBrush@Water04:
+			Template: 4
+			Segment:
+				Start: Water.R
+				End: Water.R
+				Points: 0,1, 1,1, 2,1
+		MultiBrush@Water05:
+			Template: 5
+			Segment:
+				Start: Water.R
+				End: Water.D
+				Points: 0,1, 1,1, 1,2
+		MultiBrush@Water06:
+			Template: 6
+			Segment:
+				Start: Water.L
+				End: Water.D
+				Points: 2,1, 1,1, 1,2
+		MultiBrush@Water07:
+			Template: 7
+			Segment:
+				Start: Water.U
+				End: Water.L
+				Points: 1,2, 1,1, 0,1
+		MultiBrush@Water08:
+			Template: 8
+			Segment:
+				Start: Water.U
+				End: Water.U
+				Points: 1,2, 1,1, 1,0
+		MultiBrush@Water10:
+			Template: 10
+			Segment:
+				Start: Water.D
+				End: Water.D
+				Points: 1,0, 1,1, 1,2
+		MultiBrush@Water11:
+			Template: 11
+			Segment:
+				Start: Water.U
+				End: Water.U
+				Points: 1,2, 1,1, 1,0
+		MultiBrush@Water13:
+			Template: 13
+			Segment:
+				Start: Water.D
+				End: Water.D
+				Points: 1,0, 1,1, 1,2
+		MultiBrush@Water14:
+			Template: 14
+			Segment:
+				Start: Water.D
+				End: Water.R
+				Points: 1,0, 1,1, 2,1
+		MultiBrush@Water15:
+			Template: 15
+			Segment:
+				Start: Water.R
+				End: Water.U
+				Points: 0,1, 1,1, 1,0
+		MultiBrush@Water16:
+			Template: 16
+			Segment:
+				Start: Water.L
+				End: Water.U
+				Points: 2,1, 1,1, 1,0
+		MultiBrush@Water17:
+			Template: 17
+			Segment:
+				Start: Water.L
+				End: Water.L
+				Points: 2,1, 1,1, 0,1
+		MultiBrush@Water18:
+			Template: 18
+			Segment:
+				Start: Water.D
+				End: Water.L
+				Points: 1,0, 1,1, 0,1
+		MultiBrush@Water19:
+			Template: 19
+			Segment:
+				Start: Water.L
+				End: Water.U
+				Points: 2,1, 1,1, 1,0
+		MultiBrush@Water20:
+			Template: 20
+			Segment:
+				Start: Water.L
+				End: Water.L
+				Points: 2,1, 1,1, 0,1
+		MultiBrush@Water21:
+			Template: 21
+			Segment:
+				Start: Water.D
+				End: Water.L
+				Points: 1,0, 1,1, 0,1
+		MultiBrush@Water22:
+			Template: 22
+			Segment:
+				Start: Water.L
+				End: Water.D
+				Points: 2,1, 1,1, 1,2
+		MultiBrush@Water23:
+			Template: 23
+			Segment:
+				Start: Water.U
+				End: Water.L
+				Points: 1,2, 1,1, 0,1
+		MultiBrush@Water30:
+			Template: 30
+			Segment:
+				Start: Water.D
+				End: Water.R
+				Points: 1,0, 1,1, 2,1
+		MultiBrush@Water31:
+			Template: 31
+			Segment:
+				Start: Water.R
+				End: Water.U
+				Points: 0,1, 1,1, 1,0
+		# Clear-Rock edge
+		MultiBrush@Rock00:
+			Template: 37
+			Segment:
+				Start: Rock.U
+				End: Rock.R
+				Points: 1,2, 1,1, 2,1
+		MultiBrush@Rock01:
+			Template: 38
+			Segment:
+				Start: Rock.R
+				End: Rock.R
+				Points: 0,1, 1,1, 2,1
+		MultiBrush@Rock02:
+			Template: 39
+			Segment:
+				Start: Rock.R
+				End: Rock.D
+				Points: 0,1, 1,1, 1,2
+		MultiBrush@Rock03:
+			Template: 40
+			Segment:
+				Start: Rock.U
+				End: Rock.R
+				Points: 1,2, 1,1, 2,1
+		MultiBrush@Rock04:
+			Template: 41
+			Segment:
+				Start: Rock.R
+				End: Rock.R
+				Points: 0,1, 1,1, 2,1
+		MultiBrush@Rock05:
+			Template: 42
+			Segment:
+				Start: Rock.R
+				End: Rock.D
+				Points: 0,1, 1,1, 1,2
+		MultiBrush@Rock06:
+			Template: 43
+			Segment:
+				Start: Rock.L
+				End: Rock.D
+				Points: 2,1, 1,1, 1,2
+		MultiBrush@Rock07:
+			Template: 44
+			Segment:
+				Start: Rock.U
+				End: Rock.L
+				Points: 1,2, 1,1, 0,1
+		MultiBrush@Rock08:
+			Template: 45
+			Segment:
+				Start: Rock.U
+				End: Rock.U
+				Points: 1,2, 1,1, 1,0
+		MultiBrush@Rock10:
+			Template: 47
+			Segment:
+				Start: Rock.D
+				End: Rock.D
+				Points: 1,0, 1,1, 1,2
+		MultiBrush@Rock11:
+			Template: 48
+			Segment:
+				Start: Rock.U
+				End: Rock.U
+				Points: 1,2, 1,1, 1,0
+		MultiBrush@Rock13:
+			Template: 50
+			Segment:
+				Start: Rock.D
+				End: Rock.D
+				Points: 1,0, 1,1, 1,2
+		MultiBrush@Rock14:
+			Template: 51
+			Segment:
+				Start: Rock.D
+				End: Rock.R
+				Points: 1,0, 1,1, 2,1
+		MultiBrush@Rock15:
+			Template: 52
+			Segment:
+				Start: Rock.R
+				End: Rock.U
+				Points: 0,1, 1,1, 1,0
+		MultiBrush@Rock16:
+			Template: 53
+			Segment:
+				Start: Rock.L
+				End: Rock.U
+				Points: 2,1, 1,1, 1,0
+		MultiBrush@Rock17:
+			Template: 54
+			Segment:
+				Start: Rock.L
+				End: Rock.L
+				Points: 2,1, 1,1, 0,1
+		MultiBrush@Rock18:
+			Template: 55
+			Segment:
+				Start: Rock.D
+				End: Rock.L
+				Points: 1,0, 1,1, 0,1
+		MultiBrush@Rock19:
+			Template: 56
+			Segment:
+				Start: Rock.L
+				End: Rock.U
+				Points: 2,1, 1,1, 1,0
+		MultiBrush@Rock20:
+			Template: 57
+			Segment:
+				Start: Rock.L
+				End: Rock.L
+				Points: 2,1, 1,1, 0,1
+		MultiBrush@Rock21:
+			Template: 58
+			Segment:
+				Start: Rock.D
+				End: Rock.L
+				Points: 1,0, 1,1, 0,1
+		MultiBrush@Rock22:
+			Template: 59
+			Segment:
+				Start: Rock.L
+				End: Rock.D
+				Points: 2,1, 1,1, 1,2
+		MultiBrush@Rock23:
+			Template: 60
+			Segment:
+				Start: Rock.U
+				End: Rock.L
+				Points: 1,2, 1,1, 0,1
+		MultiBrush@Rock30:
+			Template: 67
+			Segment:
+				Start: Rock.D
+				End: Rock.R
+				Points: 1,0, 1,1, 2,1
+		MultiBrush@Rock31:
+			Template: 68
+			Segment:
+				Start: Rock.R
+				End: Rock.U
+				Points: 0,1, 1,1, 1,0
+		# Rock-Vegetation edge
+		MultiBrush@Vegetation00:
+			Template: 69
+			Segment:
+				Start: Vegetation.U
+				End: Vegetation.R
+				Points: 1,2, 1,1, 2,1
+		MultiBrush@Vegetation01:
+			Template: 70
+			Segment:
+				Start: Vegetation.R
+				End: Vegetation.R
+				Points: 0,1, 1,1, 2,1
+		MultiBrush@Vegetation02:
+			Template: 71
+			Segment:
+				Start: Vegetation.R
+				End: Vegetation.D
+				Points: 0,1, 1,1, 1,2
+		MultiBrush@Vegetation03:
+			Template: 72
+			Segment:
+				Start: Vegetation.U
+				End: Vegetation.R
+				Points: 1,2, 1,1, 2,1
+		MultiBrush@Vegetation04:
+			Template: 73
+			Segment:
+				Start: Vegetation.R
+				End: Vegetation.R
+				Points: 0,1, 1,1, 2,1
+		MultiBrush@Vegetation05:
+			Template: 74
+			Segment:
+				Start: Vegetation.R
+				End: Vegetation.D
+				Points: 0,1, 1,1, 1,2
+		MultiBrush@Vegetation06:
+			Template: 75
+			Segment:
+				Start: Vegetation.L
+				End: Vegetation.D
+				Points: 2,1, 1,1, 1,2
+		MultiBrush@Vegetation07:
+			Template: 76
+			Segment:
+				Start: Vegetation.U
+				End: Vegetation.L
+				Points: 1,2, 1,1, 0,1
+		MultiBrush@Vegetation08:
+			Template: 77
+			Segment:
+				Start: Vegetation.U
+				End: Vegetation.U
+				Points: 1,2, 1,1, 1,0
+		MultiBrush@Vegetation10:
+			Template: 79
+			Segment:
+				Start: Vegetation.D
+				End: Vegetation.D
+				Points: 1,0, 1,1, 1,2
+		MultiBrush@Vegetation11:
+			Template: 80
+			Segment:
+				Start: Vegetation.U
+				End: Vegetation.U
+				Points: 1,2, 1,1, 1,0
+		MultiBrush@Vegetation13:
+			Template: 82
+			Segment:
+				Start: Vegetation.D
+				End: Vegetation.D
+				Points: 1,0, 1,1, 1,2
+		MultiBrush@Vegetation14:
+			Template: 83
+			Segment:
+				Start: Vegetation.D
+				End: Vegetation.R
+				Points: 1,0, 1,1, 2,1
+		MultiBrush@Vegetation15:
+			Template: 84
+			Segment:
+				Start: Vegetation.R
+				End: Vegetation.U
+				Points: 0,1, 1,1, 1,0
+		MultiBrush@Vegetation16:
+			Template: 85
+			Segment:
+				Start: Vegetation.L
+				End: Vegetation.U
+				Points: 2,1, 1,1, 1,0
+		MultiBrush@Vegetation17:
+			Template: 86
+			Segment:
+				Start: Vegetation.L
+				End: Vegetation.L
+				Points: 2,1, 1,1, 0,1
+		MultiBrush@Vegetation18:
+			Template: 87
+			Segment:
+				Start: Vegetation.D
+				End: Vegetation.L
+				Points: 1,0, 1,1, 0,1
+		MultiBrush@Vegetation19:
+			Template: 88
+			Segment:
+				Start: Vegetation.L
+				End: Vegetation.U
+				Points: 2,1, 1,1, 1,0
+		MultiBrush@Vegetation20:
+			Template: 89
+			Segment:
+				Start: Vegetation.L
+				End: Vegetation.L
+				Points: 2,1, 1,1, 0,1
+		MultiBrush@Vegetation21:
+			Template: 90
+			Segment:
+				Start: Vegetation.D
+				End: Vegetation.L
+				Points: 1,0, 1,1, 0,1
+		MultiBrush@Vegetation22:
+			Template: 91
+			Segment:
+				Start: Vegetation.L
+				End: Vegetation.D
+				Points: 2,1, 1,1, 1,2
+		MultiBrush@Vegetation23:
+			Template: 92
+			Segment:
+				Start: Vegetation.U
+				End: Vegetation.L
+				Points: 1,2, 1,1, 0,1
+		MultiBrush@Vegetation30:
+			Template: 99
+			Segment:
+				Start: Vegetation.D
+				End: Vegetation.R
+				Points: 1,0, 1,1, 2,1
+		MultiBrush@Vegetation31:
+			Template: 100
+			Segment:
+				Start: Vegetation.R
+				End: Vegetation.U
+				Points: 0,1, 1,1, 1,0
+	Clear:
+		FromTemplates@Plain: 32, 33, 34, 35, 36
+			Weight: 1000
+		FromTemplates@Debris: 61, 62
+			Weight: 25
+	Water:
+		FromTemplates@Plain: 9, 12, 28, 29
+			Weight: 1000
+		FromTemplates@Detail: 26, 27
+			Weight: 250
+	Rock:
+		FromTemplates@Plain: 46, 49, 65, 66
+			Weight: 1000
+		FromTemplates@Detail: 63, 64
+			Weight: 250
+	Vegetation:
+		FromTemplates@Plain: 78, 81, 97, 98
+			Weight: 1000
+		FromTemplates@Detail: 95, 96
+			Weight: 250
+	Plants:
+		FromActors@flower: plant_flower
+			Weight: 850
+		FromActors@broad_leaf_grass: plant_broad_leaf_grass
+			Weight: 970
+		FromActors@brown_mushroom: plant_brown_mushroom
+			Weight: 330
+		FromActors@toad_stool: plant_toad_stool
+			Weight: 250
