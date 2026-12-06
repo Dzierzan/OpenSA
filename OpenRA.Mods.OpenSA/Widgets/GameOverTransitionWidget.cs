@@ -109,6 +109,8 @@ namespace OpenRA.Mods.OpenSA.Widgets
 		Sprite emblemSprite;
 		SheetBuilder sheetBuilder;
 		Action onComplete;
+		ISound startSound;
+		ISound landSound;
 		readonly WorldRenderer worldRenderer;
 
 		[ObjectCreator.UseCtor]
@@ -243,10 +245,46 @@ namespace OpenRA.Mods.OpenSA.Widgets
 			sheetBuilder = null;
 		}
 
-		void PlaySound(string sound)
+		ISound PlaySound(string sound)
 		{
-			if (!string.IsNullOrEmpty(sound))
-				Game.Sound.Play(SoundType.UI, sound, SoundVolume);
+			return string.IsNullOrEmpty(sound) ? null : Game.Sound.Play(SoundType.UI, sound, SoundVolume);
+		}
+
+		void Finish()
+		{
+			running = false;
+			var callback = onComplete;
+			onComplete = null;
+
+			// The callback rebuilds the ingame widget tree (observer widgets, menu),
+			// so it must not run while the UI is still iterating widgets.
+			if (callback != null)
+				Game.RunAfterTick(callback);
+		}
+
+		// Stops the animation and its sounds and continues with the post-game flow right away.
+		public void Skip()
+		{
+			if (!running)
+				return;
+
+			Game.Sound.StopSound(startSound);
+			Game.Sound.StopSound(landSound);
+			startSound = landSound = null;
+			startSoundPlayed = landSoundPlayed = true;
+			Finish();
+		}
+
+		public override bool HandleKeyPress(KeyInput e)
+		{
+			if (!running || e.Key != Keycode.ESCAPE)
+				return false;
+
+			if (e.Event == KeyInputEvent.Down && !e.IsRepeat)
+				Skip();
+
+			// Swallow both press and release so ESC doesn't also open the ingame menu.
+			return true;
 		}
 
 		public override void Tick()
@@ -259,26 +297,17 @@ namespace OpenRA.Mods.OpenSA.Widgets
 			if (!startSoundPlayed && t >= StartDelay + StartSoundDelay)
 			{
 				startSoundPlayed = true;
-				PlaySound(won ? WinStartSound : LoseStartSound);
+				startSound = PlaySound(won ? WinStartSound : LoseStartSound);
 			}
 
 			if (!landSoundPlayed && t >= StartDelay + EntryDuration + LandSoundOffset)
 			{
 				landSoundPlayed = true;
-				PlaySound(won ? WinLandSound : LoseLandSound);
+				landSound = PlaySound(won ? WinLandSound : LoseLandSound);
 			}
 
 			if (t >= EndTime)
-			{
-				running = false;
-				var callback = onComplete;
-				onComplete = null;
-
-				// The callback rebuilds the ingame widget tree (observer widgets, menu),
-				// so it must not run while the UI is still iterating widgets this tick.
-				if (callback != null)
-					Game.RunAfterTick(callback);
-			}
+				Finish();
 		}
 
 		static float Clamp01(float v) => Math.Max(0f, Math.Min(1f, v));

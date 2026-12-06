@@ -10,6 +10,7 @@
 #endregion
 
 using System;
+using System.Linq;
 using OpenRA.Mods.Common.Scripting;
 using OpenRA.Mods.Common.Traits;
 using OpenRA.Mods.Common.Widgets;
@@ -59,7 +60,12 @@ namespace OpenRA.Mods.OpenSA.Widgets.Logic
 
 					var gameOver = pendingGameOver;
 					pendingGameOver = null;
-					gameOver?.Invoke();
+
+					// If skipped before MissionObjectives' GameOverDelay ran out, end the game now so the post-game screen shows straight away.
+					if (gameOver != null)
+						gameOver();
+					else if (!world.IsGameOver && world.Players.All(p => p.NonCombatant || p.WinState != WinState.Undefined || !p.HasObjectives))
+						world.EndGame();
 				});
 			}
 
