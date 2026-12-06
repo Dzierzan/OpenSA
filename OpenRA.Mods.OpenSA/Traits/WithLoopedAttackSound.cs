@@ -9,6 +9,7 @@
  */
 #endregion
 
+using OpenRA.Graphics;
 using OpenRA.Mods.Common.Traits;
 using OpenRA.Traits;
 
@@ -26,12 +27,13 @@ namespace OpenRA.Mods.OpenSA.Traits
 		public override object Create(ActorInitializer init) { return new WithLoopedAttackSound(this); }
 	}
 
-	public class WithLoopedAttackSound : INotifyAttack, ITick, INotifyRemovedFromWorld
+	public class WithLoopedAttackSound : INotifyAttack, ITick, ITickRender, INotifyRemovedFromWorld
 	{
 		readonly WithLoopedAttackSoundInfo info;
 
 		ISound sound;
 		int tick;
+		bool wasPaused;
 
 		public WithLoopedAttackSound(WithLoopedAttackSoundInfo info)
 		{
@@ -54,6 +56,26 @@ namespace OpenRA.Mods.OpenSA.Traits
 				Game.Sound.StopSound(sound);
 				sound = null;
 			}
+		}
+
+		// TickRender keeps running while the world is paused, ITick doesn't
+		void ITickRender.TickRender(WorldRenderer wr, Actor self)
+		{
+			var paused = self.World.Paused;
+			if (paused == wasPaused)
+				return;
+
+			wasPaused = paused;
+			if (sound == null)
+				return;
+
+			// While paused let the current play-through finish, then stay silent
+			if (paused)
+				Game.Sound.SetLooped(sound, false);
+			else if (sound.Complete)
+				sound = null;
+			else
+				Game.Sound.SetLooped(sound, true);
 		}
 
 		void INotifyRemovedFromWorld.RemovedFromWorld(Actor self)
