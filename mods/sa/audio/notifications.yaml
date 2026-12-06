@@ -1,14 +1,14 @@
 Sounds:
 	DefaultVariant:
 	Notifications:
-		ChatLine: click.wav
-		ClickSound: click.wav
+		ChatLine: CLICK.wav
+		ClickSound: CLICK.wav
 		TabClick:
 
 Speech:
 	DefaultVariant:
 	Notifications:
-		UnitReady: empty.wav
+		UnitReady: EMPTY.wav
 			RateLimit: 10000
 		Building: sa|bits/sounds/PRODUCTIONCHANGE.wav
 			RateLimit: 500
@@ -16,4 +16,4 @@ Speech:
 		StartGame:
 		GameLoaded:
 		GameSaved:
-		BaseAttack: warning.wav
+		BaseAttack: WARNING.wav

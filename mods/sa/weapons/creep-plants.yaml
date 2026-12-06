@@ -52,7 +52,7 @@ gumnut:
 	ValidTargets: Ground, Paralyzed, Water, Air, Colony
 	Range: 10c0
 	ReloadDelay: 75
-	Report: sa|bits/sounds/Missle_Launch.wav
+	Report: sa|bits/sounds/MISSILELAUNCH2.wav
 	Projectile: Missile
 		MinimumLaunchSpeed: 25
 		MaximumLaunchSpeed: 100
@@ -124,7 +124,7 @@ gas:
 	ValidTargets: Ground, Paralyzed, Water, Air, Colony
 	ReloadDelay: 50
 	Range: 6c0
-	Report: sa|bits/sounds/gas.wav
+	Report: sa|bits/sounds/GAS.wav
 	Projectile: Bullet
 		Speed: 175
 		Inaccuracy: 128
@@ -138,7 +138,7 @@ gas:
 	Warhead@Effect: CreateEffect
 		Image: explosions
 		Explosions: gas_end
-		ImpactSounds: sa|bits/sounds/gas_explosion.wav
+		ImpactSounds: sa|bits/sounds/GAS_EXPLOSION.wav
 		ValidTargets: Ground, Paralyzed, Water, Air, Colony
 	Warhead@Cluster: FireCluster
 		Weapon: gas_cluster
@@ -165,7 +165,7 @@ gas_cluster:
 	Warhead@Effect: CreateEffect
 		Image: explosions
 		Explosions: gas_end
-		ImpactSounds: sa|bits/sounds/gas_explosion.wav
+		ImpactSounds: sa|bits/sounds/GAS_EXPLOSION.wav
 		ValidTargets: Ground, Paralyzed, Water, Air, Colony
 
 freckles:

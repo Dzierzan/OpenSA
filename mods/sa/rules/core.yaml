@@ -103,7 +103,7 @@
 		TargetTypes: Colony
 	HitShape:
 	Colony:
-		LostSound: sa|bits/sounds/turretPowerDown.wav
+		LostSound: sa|bits/sounds/TURRETPOWERDOWN.wav
 	VerticalSelectionDecorations:
 	Selectable:
 		Bounds: 1536, 1536
@@ -153,8 +153,8 @@
 		MaxRange: 7
 		ResurrectHealth: 25
 		Weapon: green_colony_bit_small
-		CaptureSound: sa|bits/sounds/TurretPowerUp.wav
-		ColonyExplosionSound: sa|bits/sounds/TurretExplosion.wav
+		CaptureSound: sa|bits/sounds/TURRETPOWERUP.wav
+		ColonyExplosionSound: sa|bits/sounds/TURRETEXPLOSION.wav
 		Explode: dieTurret
 	Targetable:
 		TargetTypes: Ground, Colony
