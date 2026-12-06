@@ -24,10 +24,9 @@ ant_bull_pirate:
 		Tick: 9000
 		ZOffset: -5000
 	icon:
-		Filename: bits/ant_bull_pirate-icon.png
+		Filename: bits/empty.png
 	icon-clicked:
-		Filename: bits/ant_bull_pirate-icon.png
-		Start: 1
+		Filename: bits/empty.png
 	paralysis:
 		Filename: bits/PARALYSIS.png
 		Tick: 50
@@ -60,10 +59,9 @@ ants_grenadier_pirate:
 		Tick: 9000
 		ZOffset: -5000
 	icon:
-		Filename: bits/ants_grenadier_pirate-icon.png
+		Filename: bits/empty.png
 	icon-clicked:
-		Filename: bits/ants_grenadier_pirate-icon.png
-		Start: 1
+		Filename: bits/empty.png
 	paralysis:
 		Filename: bits/PARALYSIS.png
 		Tick: 50
@@ -97,10 +95,9 @@ ants_bazooka_pirate:
 		Tick: 9000
 		ZOffset: -5000
 	icon:
-		Filename: bits/ants_bazooka_pirate-icon.png
+		Filename: bits/empty.png
 	icon-clicked:
-		Filename: bits/ants_bazooka_pirate-icon.png
-		Start: 1
+		Filename: bits/empty.png
 	paralysis:
 		Filename: bits/PARALYSIS.png
 		Tick: 50
@@ -169,9 +166,9 @@ dragonfly:
 		Length: 4
 		ZOffset: 3500
 	name:
-		Filename: bits/dragonfly-name.png
+		Filename: bits/empty.png
 	portrait:
-		Filename: bits/dragonfly-portrait.png
+		Filename: bits/empty.png
 
 fly:
 	idle:
