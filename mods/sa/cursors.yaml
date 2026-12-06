@@ -1,7 +1,7 @@
 Cursors:
-	sprites|MouseNormal.ANI: OpenSA
+	bits/cursors.png: OpenSA
 		ingame-default:
-			Start: 0
+			Start: 57
 			X: 0
 			Y: 0
 	bits/cursors.png: OpenSA
@@ -10,14 +10,14 @@ Cursors:
 			Length: 4
 			X: 0
 			Y: 0
-	sprites|MouseNormalB.ANI: OpenSA
+	bits/cursors.png: OpenSA
 		default:
-			Start: 0
+			Start: 58
 			X: 0
 			Y: 0
-	sprites|MouseSelectB.ANI: OpenSA
+	bits/cursors.png: OpenSA
 		select:
-			Start: 0
+			Start: 59
 			X: 0
 			Y: 0
 	bits/cursors.png: OpenSA

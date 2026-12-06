@@ -36,7 +36,7 @@ wasps_colony:
 		Path: 6,5
 	WithIdleOverlay:
 	WithLoopedAttackSound:
-		Report: sounds|CHAINGUN.SDF
+		Report: sa|bits/sounds/CHAINGUN.wav
 		Delay: 4
 	Armament:
 		Weapon: wasps_colony
@@ -96,7 +96,7 @@ wasps_colony_turret:
 			Radius: 256
 	WithIdleOverlay:
 	WithLoopedAttackSound:
-		Report: sounds|CHAINGUN.SDF
+		Report: sa|bits/sounds/CHAINGUN.wav
 		Delay: 4
 	Turreted:
 		Turret: primary

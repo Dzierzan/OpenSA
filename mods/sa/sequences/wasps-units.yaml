@@ -1,84 +1,23 @@
 wasps_light:
 	idle:
-		Combine:
-			0:
-				Filename: sprites|UNWASPLB_STT.ANI
-			1:
-				Filename: sprites|UNWASPLB_STTL.ANI
-			2:
-				Filename: sprites|UNWASPLB_STL.ANI
-			3:
-				Filename: sprites|UNWASPLB_STBL.ANI
-			4:
-				Filename: sprites|UNWASPLB_STB.ANI
-			5:
-				Filename: sprites|UNWASPLB_STBR.ANI
-			6:
-				Filename: sprites|UNWASPLB_STR.ANI
-			7:
-				Filename: sprites|UNWASPLB_STTR.ANI
+		Filename: bits/wasps_light.png
 		Facings: 8
 	shoot:
-		Combine:
-			0:
-				Filename: sprites|UNWASPLB_ATT.ANI
-				Length: 2
-			1:
-				Filename: sprites|UNWASPLB_ATTL.ANI
-				Length: 2
-			2:
-				Filename: sprites|UNWASPLB_ATL.ANI
-				Length: 2
-			3:
-				Filename: sprites|UNWASPLB_ATBL.ANI
-				Length: 2
-			4:
-				Filename: sprites|UNWASPLB_ATB.ANI
-				Length: 2
-			5:
-				Filename: sprites|UNWASPLB_ATBR.ANI
-				Length: 2
-			6:
-				Filename: sprites|UNWASPLB_ATR.ANI
-				Length: 2
-			7:
-				Filename: sprites|UNWASPLB_ATTR.ANI
-				Length: 2
+		Filename: bits/wasps_light.png
+		Start: 8
 		Length: 2
 		Facings: 8
 		Tick: 130
 	move:
-		Combine:
-			0:
-				Filename: sprites|UNWASPLB_WAT.ANI
-				Length: 3
-			1:
-				Filename: sprites|UNWASPLB_WATL.ANI
-				Length: 3
-			2:
-				Filename: sprites|UNWASPLB_WAL.ANI
-				Length: 3
-			3:
-				Filename: sprites|UNWASPLB_WABL.ANI
-				Length: 3
-			4:
-				Filename: sprites|UNWASPLB_WAB.ANI
-				Length: 3
-			5:
-				Filename: sprites|UNWASPLB_WABR.ANI
-				Length: 3
-			6:
-				Filename: sprites|UNWASPLB_WAR.ANI
-				Length: 3
-			7:
-				Filename: sprites|UNWASPLB_WATR.ANI
-				Length: 3
+		Filename: bits/wasps_light.png
+		Start: 24
 		Length: 3
 		Tick: 55
 		Facings: 8
 		ZOffset: 1600
 	die:
-		Filename: sprites|UNWASPLB_DEAD.ANI
+		Filename: bits/wasps_light.png
+		Start: 48
 		Length: 2
 		Tick: 9000
 		ZOffset: -5000
@@ -89,92 +28,31 @@ wasps_light:
 		Filename: bits/icons.png
 		Start: 19
 	paralysis:
-		Filename: sprites|PARALYSIS.ANI
+		Filename: bits/PARALYSIS.png
 		Tick: 50
 		Length: 4
 		ZOffset: 1700
 
 wasps_medium:
 	idle:
-		Combine:
-			0:
-				Filename: sprites|UNWASPAB_STT.ANI
-			1:
-				Filename: sprites|UNWASPAB_STTL.ANI
-			2:
-				Filename: sprites|UNWASPAB_STL.ANI
-			3:
-				Filename: sprites|UNWASPAB_STBL.ANI
-			4:
-				Filename: sprites|UNWASPAB_STB.ANI
-			5:
-				Filename: sprites|UNWASPAB_STBR.ANI
-			6:
-				Filename: sprites|UNWASPAB_STR.ANI
-			7:
-				Filename: sprites|UNWASPAB_STTR.ANI
+		Filename: bits/wasps_medium.png
 		Facings: 8
 	shoot:
-		Combine:
-			0:
-				Filename: sprites|UNWASPAB_ATT.ANI
-				Length: 2
-			1:
-				Filename: sprites|UNWASPAB_ATTL.ANI
-				Length: 2
-			2:
-				Filename: sprites|UNWASPAB_ATL.ANI
-				Length: 2
-			3:
-				Filename: sprites|UNWASPAB_ATBL.ANI
-				Length: 2
-			4:
-				Filename: sprites|UNWASPAB_ATB.ANI
-				Length: 2
-			5:
-				Filename: sprites|UNWASPAB_ATBR.ANI
-				Length: 2
-			6:
-				Filename: sprites|UNWASPAB_ATR.ANI
-				Length: 2
-			7:
-				Filename: sprites|UNWASPAB_ATTR.ANI
-				Length: 2
+		Filename: bits/wasps_medium.png
+		Start: 8
 		Length: 2
 		Facings: 8
 		Tick: 107
 	move:
-		Combine:
-			0:
-				Filename: sprites|UNWASPAB_WAT.ANI
-				Length: 3
-			1:
-				Filename: sprites|UNWASPAB_WATL.ANI
-				Length: 3
-			2:
-				Filename: sprites|UNWASPAB_WAL.ANI
-				Length: 3
-			3:
-				Filename: sprites|UNWASPAB_WABL.ANI
-				Length: 3
-			4:
-				Filename: sprites|UNWASPAB_WAB.ANI
-				Length: 3
-			5:
-				Filename: sprites|UNWASPAB_WABR.ANI
-				Length: 3
-			6:
-				Filename: sprites|UNWASPAB_WAR.ANI
-				Length: 3
-			7:
-				Filename: sprites|UNWASPAB_WATR.ANI
-				Length: 3
+		Filename: bits/wasps_medium.png
+		Start: 24
 		Length: 3
 		Tick: 55
 		Facings: 8
 		ZOffset: 1600
 	die:
-		Filename: sprites|UNWASPAB_DEAD.ANI
+		Filename: bits/wasps_medium.png
+		Start: 48
 		Length: 2
 		Tick: 9000
 		ZOffset: -5000
@@ -185,92 +63,31 @@ wasps_medium:
 		Filename: bits/icons.png
 		Start: 21
 	paralysis:
-		Filename: sprites|PARALYSIS.ANI
+		Filename: bits/PARALYSIS.png
 		Tick: 50
 		Length: 4
 		ZOffset: 1700
 
 wasps_heavy:
 	idle:
-		Combine:
-			0:
-				Filename: sprites|UNWASSOB_STT.ANI
-			1:
-				Filename: sprites|UNWASSOB_STTL.ANI
-			2:
-				Filename: sprites|UNWASSOB_STL.ANI
-			3:
-				Filename: sprites|UNWASSOB_STBL.ANI
-			4:
-				Filename: sprites|UNWASSOB_STB.ANI
-			5:
-				Filename: sprites|UNWASSOB_STBR.ANI
-			6:
-				Filename: sprites|UNWASSOB_STR.ANI
-			7:
-				Filename: sprites|UNWASSOB_STTR.ANI
+		Filename: bits/wasps_heavy.png
 		Facings: 8
 	shoot:
-		Combine:
-			0:
-				Filename: sprites|UNWASSOB_ATT.ANI
-				Length: 2
-			1:
-				Filename: sprites|UNWASSOB_ATTL.ANI
-				Length: 2
-			2:
-				Filename: sprites|UNWASSOB_ATL.ANI
-				Length: 2
-			3:
-				Filename: sprites|UNWASSOB_ATBL.ANI
-				Length: 2
-			4:
-				Filename: sprites|UNWASSOB_ATB.ANI
-				Length: 2
-			5:
-				Filename: sprites|UNWASSOB_ATBR.ANI
-				Length: 2
-			6:
-				Filename: sprites|UNWASSOB_ATR.ANI
-				Length: 2
-			7:
-				Filename: sprites|UNWASSOB_ATTR.ANI
-				Length: 2
+		Filename: bits/wasps_heavy.png
+		Start: 8
 		Length: 2
 		Facings: 8
 		Tick: 100
 	move:
-		Combine:
-			0:
-				Filename: sprites|UNWASSOB_WAT.ANI
-				Length: 3
-			1:
-				Filename: sprites|UNWASSOB_WATL.ANI
-				Length: 3
-			2:
-				Filename: sprites|UNWASSOB_WAL.ANI
-				Length: 3
-			3:
-				Filename: sprites|UNWASSOB_WABL.ANI
-				Length: 3
-			4:
-				Filename: sprites|UNWASSOB_WAB.ANI
-				Length: 3
-			5:
-				Filename: sprites|UNWASSOB_WABR.ANI
-				Length: 3
-			6:
-				Filename: sprites|UNWASSOB_WAR.ANI
-				Length: 3
-			7:
-				Filename: sprites|UNWASSOB_WATR.ANI
-				Length: 3
+		Filename: bits/wasps_heavy.png
+		Start: 24
 		Length: 3
 		Tick: 55
 		Facings: 8
 		ZOffset: 1600
 	die:
-		Filename: sprites|UNWASSOB_DEAD.ANI
+		Filename: bits/wasps_heavy.png
+		Start: 48
 		Length: 2
 		Tick: 9000
 		ZOffset: -5000
@@ -281,7 +98,7 @@ wasps_heavy:
 		Filename: bits/icons.png
 		Start: 23
 	paralysis:
-		Filename: sprites|PARALYSIS.ANI
+		Filename: bits/PARALYSIS.png
 		Tick: 50
 		Length: 4
 		ZOffset: 1700

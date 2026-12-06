@@ -1,80 +1,95 @@
 popcorn:
 	idle:
-		Filename: sprites|OBWHIPPL_NORMAL.ANI
+		Filename: bits/popcorn.png
 	scratched-idle:
-		Filename: sprites|OBWHIPPL_DAMAGEA.ANI
+		Filename: bits/popcorn.png
+		Start: 1
 	damaged-idle:
-		Filename: sprites|OBWHIPPL_DAMAGEB.ANI
+		Filename: bits/popcorn.png
+		Start: 2
 	critical-idle:
-		Filename: sprites|OBWHIPPL_DAMAGEC.ANI
+		Filename: bits/popcorn.png
+		Start: 3
 	grow:
-		Filename: sprites|OBWHIPPL_GROW.ANI
+		Filename: bits/popcorn.png
+		Start: 4
 		Length: 5
 		Tick: 1000
 	shoot:
-		Filename: sprites|OBWHIPPL_ATTACK.ANI
+		Filename: bits/popcorn.png
+		Start: 9
 		Length: 6
 		Tick: 100
 	die:
-		Filename: sprites|OBWHIPPL_DEAD.ANI
+		Filename: bits/popcorn.png
+		Start: 15
 		Length: 2
 		Tick: 9000
 		ZOffset: -5000
 
 venus:
 	idle:
-		Filename: sprites|OBVENUSNORMAL.ANI
+		Filename: bits/VenusFlytrap.png
+		Start: 5
 	scratched-idle:
 		Filename: bits/VenusFlytrap.png
-		Start: 9
+		Start: 10
 	damaged-idle:
 		Filename: bits/VenusFlytrap.png
-		Start: 10
+		Start: 15
 	critical-idle:
 		Filename: bits/VenusFlytrap.png
-		Start: 11
+		Start: 16
 	grow:
 		Filename: bits/VenusFlytrap.png
 		Start: 0
 		Length: 5
 		Tick: 1000
 	shoot:
-		Filename: sprites|OBVENUSCLOSE.ANI
+		Filename: bits/VenusFlytrap.png
+		Start: 6
 		Length: 4
 		Tick: 100
 	scratched-shoot:
 		Filename: bits/VenusFlytrap.png
-		Start: 5
+		Start: 11
 		Length: 4
 		Tick: 100
 	die:
 		Filename: bits/VenusFlytrap.png
-		Start: 12
+		Start: 17
 		Length: 2
 		Tick: 9000
 		ZOffset: -5000
 
 puff:
 	idle:
-		Filename: sprites|OBPUFFBL_NORMAL.ANI
+		Filename: bits/puff.png
 	scuffed-idle:
-		Filename: sprites|OBPUFFBL_DAMAGEA.ANI
+		Filename: bits/puff.png
+		Start: 1
 	scratched-idle:
-		Filename: sprites|OBPUFFBL_DAMAGEB.ANI
+		Filename: bits/puff.png
+		Start: 2
 	damaged-idle:
-		Filename: sprites|OBPUFFBL_DAMAGEC.ANI
+		Filename: bits/puff.png
+		Start: 3
 	critical-idle:
-		Filename: sprites|OBPUFFBL_DAMAGED.ANI
+		Filename: bits/puff.png
+		Start: 4
 	grow:
-		Filename: sprites|OBPUFFBL_GROW.ANI
+		Filename: bits/puff.png
+		Start: 5
 		Length: 4
 		Tick: 1000
 	shoot:
-		Filename: sprites|OBPUFFBL_SPAWN.ANI
+		Filename: bits/puff.png
+		Start: 9
 		Length: 6
 		Tick: 80
 	die:
-		Filename: sprites|OBPUFFBL_DEAD.ANI
+		Filename: bits/puff.png
+		Start: 15
 		Length: 2
 		Tick: 9000
 		ZOffset: -5000
@@ -134,19 +149,23 @@ mushroom:
 
 thorn:
 	idle:
-		Filename: sprites|OBTHORNB_NORMAL.ANI
+		Filename: bits/thorn_OBTHORNB.png
 	damaged-idle:
-		Filename: sprites|OBTHORNB_DAMAGEA.ANI
+		Filename: bits/thorn_OBTHORNB.png
+		Start: 1
 	critical-idle:
-		Filename: sprites|OBTHORNB_DAMAGEB.ANI
+		Filename: bits/thorn_OBTHORNB.png
+		Start: 2
 	grow:
-		Filename: sprites|OBTHORNB_GROW.ANI
+		Filename: bits/thorn_OBTHORNB.png
+		Start: 3
 		Length: 5
 		Tick: 1000
 	shoot:
-		Filename: sprites|OBTHORNB_NORMAL.ANI
+		Filename: bits/thorn_OBTHORNB.png
 	die:
-		Filename: sprites|OBTHORNB_DEAD.ANI
+		Filename: bits/thorn_OBTHORNB.png
+		Start: 8
 		Length: 2
 		Tick: 9000
 		ZOffset: -5000
@@ -180,94 +199,109 @@ gumnut:
 
 freckle:
 	idle:
-		Filename: sprites|FRECKLE_NORMAL.ANI
+		Filename: bits/freckle.png
 	damaged-idle:
-		Filename: sprites|FRECKLE_DAMAGEA.ANI
+		Filename: bits/freckle.png
+		Start: 1
 	critical-idle:
-		Filename: sprites|FRECKLE_DAMAGEB.ANI
+		Filename: bits/freckle.png
+		Start: 2
 	grow:
-		Filename: sprites|FRECKLE_GROW.ANI
+		Filename: bits/freckle.png
+		Start: 3
 		Length: 5
 		Tick: 1000
 	shoot:
-		Filename: sprites|FRECKLE_NORMAL.ANI
+		Filename: bits/freckle.png
 	die:
-		Filename: sprites|FRECKLE_DEAD.ANI
+		Filename: bits/freckle.png
+		Start: 8
 		Length: 2
 		Tick: 9000
 		ZOffset: -5000
 
 lolly_blue:
 	idle:
-		Filename: sprites|OBLOLLYB_NORMAL.ANI
+		Filename: bits/lolly_blue.png
 	grow:
-		Filename: sprites|OBLOLLYB_GROW.ANI
+		Filename: bits/lolly_blue.png
+		Start: 1
 		Length: 4
 		Tick: 1000
 	shoot:
-		Filename: sprites|OBLOLLYB_NORMAL.ANI
+		Filename: bits/lolly_blue.png
 	die:
-		Filename: sprites|OBLOLLYB_DEAD.ANI
+		Filename: bits/lolly_blue.png
+		Start: 5
 		Length: 3
 		Tick: 9000
 		ZOffset: -5000
 
 lolly_orange:
 	idle:
-		Filename: sprites|OBLOLLYO_NORMAL.ANI
+		Filename: bits/lolly_orange.png
 	grow:
-		Filename: sprites|OBLOLLYO_GROW.ANI
+		Filename: bits/lolly_orange.png
+		Start: 1
 		Length: 4
 		Tick: 1000
 	shoot:
-		Filename: sprites|OBLOLLYO_NORMAL.ANI
+		Filename: bits/lolly_orange.png
 	die:
-		Filename: sprites|OBLOLLYO_DEAD.ANI
+		Filename: bits/lolly_orange.png
+		Start: 5
 		Length: 3
 		Tick: 9000
 		ZOffset: -5000
 
 lolly_white:
 	idle:
-		Filename: sprites|OBLOLLYP_NORMAL.ANI
+		Filename: bits/lolly_white.png
 	grow:
-		Filename: sprites|OBLOLLYP_GROW.ANI
+		Filename: bits/lolly_white.png
+		Start: 1
 		Length: 4
 		Tick: 1000
 	shoot:
-		Filename: sprites|OBLOLLYP_NORMAL.ANI
+		Filename: bits/lolly_white.png
 	die:
-		Filename: sprites|OBLOLLYP_DEAD.ANI
+		Filename: bits/lolly_white.png
+		Start: 5
 		Length: 3
 		Tick: 9000
 		ZOffset: -5000
 
 lolly_red:
 	idle:
-		Filename: sprites|OBLOLLYS_NORMAL.ANI
+		Filename: bits/lolly_red.png
 	grow:
-		Filename: sprites|OBLOLLYS_GROW.ANI
+		Filename: bits/lolly_red.png
+		Start: 1
 		Length: 4
 		Tick: 1000
 	shoot:
-		Filename: sprites|OBLOLLYS_NORMAL.ANI
+		Filename: bits/lolly_red.png
 	die:
-		Filename: sprites|OBLOLLYS_DEAD.ANI
+		Filename: bits/lolly_red.png
+		Start: 5
 		Length: 3
 		Tick: 9000
 		ZOffset: -5000
 
 anthole_candy:
 	idle:
-		Filename: sprites|ANTHOLE_NORMAL.ANI
+		Filename: bits/antholes.png
+		Start: 27
 		ZOffset: -6000
 	close:
-		Filename: sprites|ANTHOLE_CLOSE.ANI
+		Filename: bits/antholes.png
+		Start: 28
 		Length: 3
 		Tick: 500
 		ZOffset: -6000
 	open:
-		Filename: sprites|ANTHOLE_OPEN.ANI
+		Filename: bits/antholes.png
+		Start: 24
 		Length: 3
 		Tick: 500
 		ZOffset: -6000

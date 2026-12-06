@@ -69,7 +69,7 @@ ants_colony:
 	AttackTurreted:
 		Turrets: primary, secondary
 	WithLoopedAttackSound:
-		Report: sounds|TURRETMACHINEGUN.SDF
+		Report: sa|bits/sounds/TURRETMACHINEGUN.wav
 		Delay: 6
 	Colony:
 		SpawnsActor: defeated_ants_colony
@@ -165,7 +165,7 @@ ants_colony_turret:
 	AttackTurreted:
 		Turrets: primary
 	WithLoopedAttackSound:
-		Report: sounds|TURRETMACHINEGUN.SDF
+		Report: sa|bits/sounds/TURRETMACHINEGUN.wav
 		Delay: 6
 	Colony:
 		SpawnsActor: defeated_ants_turret

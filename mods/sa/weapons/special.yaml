@@ -4,7 +4,7 @@ slapfighter:
 	ReloadDelay: 40
 	Burst: 2
 	BurstDelays: 5
-	Report: sounds|SLAPFIGHTFIRE.SDF
+	Report: sa|bits/sounds/SLAPFIGHTFIRE.wav
 	Projectile: Missile
 		LockOnProbability: 100 #Homing probability
 		MinimumLaunchSpeed: 50
@@ -26,7 +26,7 @@ slapfighter:
 	Warhead@Effect: CreateEffect
 		Image: explosions
 		Explosions: big_explosion_1
-		ImpactSounds: sounds|SLAPFIGHTHIT.SDF
+		ImpactSounds: sa|bits/sounds/SLAPFIGHTHIT.wav
 		ValidTargets: Ground, Air, Paralyzed, Water, Colony
 
 spacefigher:
@@ -46,7 +46,7 @@ spacefigher:
 	Warhead@Effect: CreateEffect
 		Image: explosions
 		Explosions: small_explosion
-		ImpactSounds: sounds|RIC1.SDF, sounds|RIC2.SDF, sounds|RIC3.SDF, sounds|RIC4.SDF
+		ImpactSounds: sa|bits/sounds/RIC1.wav, sa|bits/sounds/RIC2.wav, sa|bits/sounds/RIC3.wav, sa|bits/sounds/RIC4.wav
 		ValidTargets: Ground, Air, Paralyzed, Water, Colony, Colony
 
 electricity:
@@ -71,5 +71,5 @@ electricity:
 	Warhead@Effect: CreateEffect
 		Image: explosions
 		Explosions: small_explosion
-		ImpactSounds: sounds|RIC1.SDF, sounds|RIC2.SDF, sounds|RIC3.SDF, sounds|RIC4.SDF
+		ImpactSounds: sa|bits/sounds/RIC1.wav, sa|bits/sounds/RIC2.wav, sa|bits/sounds/RIC3.wav, sa|bits/sounds/RIC4.wav
 		ValidTargets: Ground, Air, Paralyzed, Water, Colony, Colony

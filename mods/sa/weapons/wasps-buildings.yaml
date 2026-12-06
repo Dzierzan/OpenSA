@@ -15,5 +15,5 @@ wasps_colony:
 	Warhead@Effect: CreateEffect
 		Image: explosions
 		Explosions: small_explosion
-		ImpactSounds: sounds|RIC1.SDF, sounds|RIC2.SDF, sounds|RIC3.SDF, sounds|RIC4.SDF
+		ImpactSounds: sa|bits/sounds/RIC1.wav, sa|bits/sounds/RIC2.wav, sa|bits/sounds/RIC3.wav, sa|bits/sounds/RIC4.wav
 		ValidTargets: Ground, Air, Paralyzed, Water, Colony

@@ -1,96 +1,18 @@
 ants_colony:
 	idle-overlay:
-		Filename: sprites|STCLYANB_COLONY.ANI
+		Filename: bits/ants_colony.png
 		ZOffset: 2500
 	idle:
-		Filename: sprites|STCLYANX_COLONYBASE.ANI
+		Filename: bits/ants_colony.png
+		Start: 1
 		ZOffset: -100
 	turret:
-		Combine:
-			0:
-				Filename: sprites|STCLYANB_WNORMALT.ANI
-			1:
-				Filename: sprites|STCLYANB_WNORMALT2.ANI
-			2:
-				Filename: sprites|STCLYANB_WNORMALTL.ANI
-			3:
-				Filename: sprites|STCLYANB_WNORMALTL2.ANI
-			4:
-				Filename: sprites|STCLYANB_WNORMALL.ANI
-			5:
-				Filename: sprites|STCLYANB_WNORMALL2.ANI
-			6:
-				Filename: sprites|STCLYANB_WNORMALBL.ANI
-			7:
-				Filename: sprites|STCLYANB_WNORMALBL2.ANI
-			8:
-				Filename: sprites|STCLYANB_WNORMALB.ANI
-			9:
-				Filename: sprites|STCLYANB_WNORMALB2.ANI
-			10:
-				Filename: sprites|STCLYANB_WNORMALBR.ANI
-			11:
-				Filename: sprites|STCLYANB_WNORMALBR2.ANI
-			12:
-				Filename: sprites|STCLYANB_WNORMALR.ANI
-			13:
-				Filename: sprites|STCLYANB_WNORMALR2.ANI
-			14:
-				Filename: sprites|STCLYANB_WNORMALTR.ANI
-			15:
-				Filename: sprites|STCLYANB_WNORMALTR2.ANI
+		Filename: bits/ants_colony_turret.png
 		Facings: 16
 		ZOffset: 2600
 	shoot:
-		Combine:
-			0:
-				Filename: sprites|STCLYANB_WFIRET.ANI
-				Length: 2
-			1:
-				Filename: sprites|STCLYANB_WFIRET2.ANI
-				Length: 2
-			2:
-				Filename: sprites|STCLYANB_WFIRETL.ANI
-				Length: 2
-			3:
-				Filename: sprites|STCLYANB_WFIRETL2.ANI
-				Length: 2
-			4:
-				Filename: sprites|STCLYANB_WFIREL.ANI
-				Length: 2
-			5:
-				Filename: sprites|STCLYANB_WFIREL2.ANI
-				Length: 2
-			6:
-				Filename: sprites|STCLYANB_WFIREBL.ANI
-				Length: 2
-			7:
-				Filename: sprites|STCLYANB_WFIREBL2.ANI
-				Length: 2
-			8:
-				Filename: sprites|STCLYANB_WFIREB.ANI
-				Length: 2
-			9:
-				Filename: sprites|STCLYANB_WFIREB2.ANI
-				Length: 2
-			10:
-				Filename: sprites|STCLYANB_WFIREBR.ANI
-				Length: 2
-			11:
-				Filename: sprites|STCLYANB_WFIREBR2.ANI
-				Length: 2
-			12:
-				Filename: sprites|STCLYANB_WFIRER.ANI
-				Length: 2
-			13:
-				Filename: sprites|STCLYANB_WFIRER2.ANI
-				Length: 2
-			14:
-				Filename: sprites|STCLYANB_WFIRETR.ANI
-				Length: 2
-			15:
-				Filename: sprites|STCLYANB_WFIRETR2.ANI
-				Length: 2
+		Filename: bits/ants_colony_turret.png
+		Start: 16
 		Length: 2
 		Facings: 16
 		Tick: 80
@@ -106,91 +28,12 @@ ants_colony_turret:
 		Start: 1
 		ZOffset: -100
 	turret:
-		Combine:
-			0:
-				Filename: sprites|STCLYANB_WNORMALT.ANI
-			1:
-				Filename: sprites|STCLYANB_WNORMALT2.ANI
-			2:
-				Filename: sprites|STCLYANB_WNORMALTL.ANI
-			3:
-				Filename: sprites|STCLYANB_WNORMALTL2.ANI
-			4:
-				Filename: sprites|STCLYANB_WNORMALL.ANI
-			5:
-				Filename: sprites|STCLYANB_WNORMALL2.ANI
-			6:
-				Filename: sprites|STCLYANB_WNORMALBL.ANI
-			7:
-				Filename: sprites|STCLYANB_WNORMALBL2.ANI
-			8:
-				Filename: sprites|STCLYANB_WNORMALB.ANI
-			9:
-				Filename: sprites|STCLYANB_WNORMALB2.ANI
-			10:
-				Filename: sprites|STCLYANB_WNORMALBR.ANI
-			11:
-				Filename: sprites|STCLYANB_WNORMALBR2.ANI
-			12:
-				Filename: sprites|STCLYANB_WNORMALR.ANI
-			13:
-				Filename: sprites|STCLYANB_WNORMALR2.ANI
-			14:
-				Filename: sprites|STCLYANB_WNORMALTR.ANI
-			15:
-				Filename: sprites|STCLYANB_WNORMALTR2.ANI
+		Filename: bits/ants_colony_turret.png
 		Facings: 16
 		ZOffset: 1256
 	shoot:
-		Combine:
-			0:
-				Filename: sprites|STCLYANB_WFIRET.ANI
-				Length: 2
-			1:
-				Filename: sprites|STCLYANB_WFIRET2.ANI
-				Length: 2
-			2:
-				Filename: sprites|STCLYANB_WFIRETL.ANI
-				Length: 2
-			3:
-				Filename: sprites|STCLYANB_WFIRETL2.ANI
-				Length: 2
-			4:
-				Filename: sprites|STCLYANB_WFIREL.ANI
-				Length: 2
-			5:
-				Filename: sprites|STCLYANB_WFIREL2.ANI
-				Length: 2
-			6:
-				Filename: sprites|STCLYANB_WFIREBL.ANI
-				Length: 2
-			7:
-				Filename: sprites|STCLYANB_WFIREBL2.ANI
-				Length: 2
-			8:
-				Filename: sprites|STCLYANB_WFIREB.ANI
-				Length: 2
-			9:
-				Filename: sprites|STCLYANB_WFIREB2.ANI
-				Length: 2
-			10:
-				Filename: sprites|STCLYANB_WFIREBR.ANI
-				Length: 2
-			11:
-				Filename: sprites|STCLYANB_WFIREBR2.ANI
-				Length: 2
-			12:
-				Filename: sprites|STCLYANB_WFIRER.ANI
-				Length: 2
-			13:
-				Filename: sprites|STCLYANB_WFIRER2.ANI
-				Length: 2
-			14:
-				Filename: sprites|STCLYANB_WFIRETR.ANI
-				Length: 2
-			15:
-				Filename: sprites|STCLYANB_WFIRETR2.ANI
-				Length: 2
+		Filename: bits/ants_colony_turret.png
+		Start: 16
 		Length: 2
 		Facings: 16
 		Tick: 80

@@ -28,7 +28,7 @@ ants_grenadier_pirate:
 	Warhead@Effect: CreateEffect
 		Image: explosions
 		Explosions: medium_explosion
-		ImpactSounds: sounds|EXPLOSION1.SDF
+		ImpactSounds: sa|bits/sounds/EXPLOSION1.wav
 		ValidTargets: Ground, Air, Paralyzed, Water, Colony
 
 dragonfly_left:
@@ -47,7 +47,7 @@ dragonfly_left:
 	Warhead@Effect: CreateEffect
 		Image: explosions
 		Explosions: big_explosion_1
-		ImpactSounds: sounds|BRAKEBOMBEXPLODE.SDF
+		ImpactSounds: sa|bits/sounds/BRAKEBOMBEXPLODE.wav
 		ValidTargets: Ground, Air, Paralyzed, Water, Colony
 
 dragonfly_right:
@@ -85,7 +85,7 @@ fly:
 fly1:
 	ValidTargets: Ground, Paralyzed, Water, Air, Colony
 	Range: 5c0
-	Report: sounds|BOUNCE.SDF
+	Report: sa|bits/sounds/BOUNCE.wav
 	Projectile: Bullet
 		Speed: 100
 		LaunchAngle: 200
@@ -101,7 +101,7 @@ fly1:
 fly2:
 	ValidTargets: Ground, Paralyzed, Water, Air, Colony
 	Range: 5c0
-	Report: sounds|BOUNCE.SDF
+	Report: sa|bits/sounds/BOUNCE.wav
 	Projectile: Bullet
 		Speed: 100
 		LaunchAngle: 200
@@ -114,7 +114,7 @@ fly2:
 	Warhead@Effect: CreateEffect
 		Image: explosions
 		Explosions: big_explosion_1
-		ImpactSounds: sounds|BOUNCEBOMBEXPLODE.SDF
+		ImpactSounds: sa|bits/sounds/BOUNCEBOMBEXPLODE.wav
 		ValidTargets: Ground, Air, Paralyzed, Water, Colony
 
 explode:
@@ -125,7 +125,7 @@ explode:
 	Warhead@Effect: CreateEffect
 		Image: explosions
 		Explosions: big_explosion_1
-		ImpactSounds: sounds|BOUNCEBOMBEXPLODE.SDF
+		ImpactSounds: sa|bits/sounds/BOUNCEBOMBEXPLODE.wav
 		ValidTargets: Ground, Air, Paralyzed, Water, Colony
 
 moth:
@@ -147,7 +147,7 @@ moth:
 	Warhead@Effect: CreateEffect
 		Image: explosions
 		Explosions: shrapnel_explosion
-		ImpactSounds: sounds|EXPLOSION1.SDF
+		ImpactSounds: sa|bits/sounds/EXPLOSION1.wav
 		ValidTargets: Ground, Air, Paralyzed, Water, Colony
 
 moth_discharge:
@@ -175,7 +175,7 @@ flying_machine:
 		LaunchAngle: 125, 200
 		Inaccuracy: 3000
 		BounceCount: 2
-		BounceSound: sounds|BOUNCE_Z.SDF
+		BounceSound: sa|bits/sounds/BOUNCE_Z.wav
 		InvalidBounceTerrain: Water
 		Image: projectiles
 		Sequences: gobstopper
@@ -187,7 +187,7 @@ flying_machine:
 	Warhead@Effect: CreateEffect
 		Image: explosions
 		Explosions: medium_explosion
-		ImpactSounds: sounds|GOBSTOPPEREXPLODE.SDF
+		ImpactSounds: sa|bits/sounds/GOBSTOPPEREXPLODE.wav
 		ValidTargets: Ground, Air, Paralyzed, Water, Colony
 
 flying_machine_discharge:

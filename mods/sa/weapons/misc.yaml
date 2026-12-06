@@ -3,7 +3,7 @@ dieBuilding:
 		Image: explosions
 		Explosions: colony_explosion
 		ExplosionPalette: OpenSA
-		ImpactSounds: sounds|COLONYEXPLODE.SDF
+		ImpactSounds: sa|bits/sounds/COLONYEXPLODE.wav
 
 dieTurret:
 	Warhead@Effect: CreateEffect
@@ -20,7 +20,7 @@ colony_bit:
 		Sequences: colonybit
 		TrailImage: smoke_trail
 	Warhead@Effect: CreateEffect
-		ImpactSounds: sounds|COLONYPICKUPLAND.SDF
+		ImpactSounds: sa|bits/sounds/COLONYPICKUPLAND.wav
 	Warhead@ColonyBit: SpawnColonyBit
 
 green_colony_bit:

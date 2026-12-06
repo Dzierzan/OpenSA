@@ -15,13 +15,13 @@ wasps_light:
 	Warhead@Effect: CreateEffect
 		Image: explosions
 		Explosions: small_explosion
-		ImpactSounds: sounds|RIC1.SDF, sounds|RIC2.SDF, sounds|RIC3.SDF, sounds|RIC4.SDF
+		ImpactSounds: sa|bits/sounds/RIC1.wav, sa|bits/sounds/RIC2.wav, sa|bits/sounds/RIC3.wav, sa|bits/sounds/RIC4.wav
 		ValidTargets: Ground, Air, Paralyzed, Water, Colony
 
 wasps_medium:
 	ReloadDelay: 45
 	Range: 15c0
-	Report: sounds|ARROW.SDF
+	Report: sa|bits/sounds/ARROW.wav
 	InvalidTargets: Colony, wasp, Plant
 	Projectile: Bullet
 		Speed: 562
@@ -37,7 +37,7 @@ wasps_medium:
 	Warhead@Effect: CreateEffect
 		Image: explosions
 		Explosions: paralyze_explosion
-		ImpactSounds: sounds|PARALYSIS.SDF
+		ImpactSounds: sa|bits/sounds/PARALYSIS.wav
 		ValidTargets: Ground, Air, Paralyzed, Water, Colony, Plant
 	Warhead@Paralyze: GrantExternalCondition
 		Range: 2c0

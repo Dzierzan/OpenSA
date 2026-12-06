@@ -1,96 +1,18 @@
 wasps_colony:
 	idle-overlay:
-		Filename: sprites|STCLYWAB_COLONY.ANI
+		Filename: bits/wasps_colony.png
 		ZOffset: 2500
 	idle:
-		Filename: sprites|STCLYWAB_COLONYBASE.ANI
+		Filename: bits/wasps_colony.png
+		Start: 1
 		ZOffset: -100
 	turret:
-		Combine:
-			0:
-				Filename: sprites|STCLYWAY_WNORMALT.ANI
-			1:
-				Filename: sprites|STCLYWAY_WNORMALT2.ANI
-			2:
-				Filename: sprites|STCLYWAY_WNORMALTL.ANI
-			3:
-				Filename: sprites|STCLYWAY_WNORMALTL2.ANI
-			4:
-				Filename: sprites|STCLYWAY_WNORMALL.ANI
-			5:
-				Filename: sprites|STCLYWAY_WNORMALL2.ANI
-			6:
-				Filename: sprites|STCLYWAY_WNORMALBL.ANI
-			7:
-				Filename: sprites|STCLYWAY_WNORMALBL2.ANI
-			8:
-				Filename: sprites|STCLYWAY_WNORMALB.ANI
-			9:
-				Filename: sprites|STCLYWAY_WNORMALB2.ANI
-			10:
-				Filename: sprites|STCLYWAY_WNORMALBR.ANI
-			11:
-				Filename: sprites|STCLYWAY_WNORMALBR2.ANI
-			12:
-				Filename: sprites|STCLYWAY_WNORMALR.ANI
-			13:
-				Filename: sprites|STCLYWAY_WNORMALR2.ANI
-			14:
-				Filename: sprites|STCLYWAY_WNORMALTR.ANI
-			15:
-				Filename: sprites|STCLYWAY_WNORMALTR2.ANI
+		Filename: bits/wasps_colony_turret.png
 		Facings: 16
 		ZOffset: 2600
 	shoot:
-		Combine:
-			0:
-				Filename: sprites|STCLYWAY_WFIRET.ANI
-				Length: 2
-			1:
-				Filename: sprites|STCLYWAY_WFIRET2.ANI
-				Length: 2
-			2:
-				Filename: sprites|STCLYWAY_WFIRETL.ANI
-				Length: 2
-			3:
-				Filename: sprites|STCLYWAY_WFIRETL2.ANI
-				Length: 2
-			4:
-				Filename: sprites|STCLYWAY_WFIREL.ANI
-				Length: 2
-			5:
-				Filename: sprites|STCLYWAY_WFIREL2.ANI
-				Length: 2
-			6:
-				Filename: sprites|STCLYWAY_WFIREBL.ANI
-				Length: 2
-			7:
-				Filename: sprites|STCLYWAY_WFIREBL2.ANI
-				Length: 2
-			8:
-				Filename: sprites|STCLYWAY_WFIREB.ANI
-				Length: 2
-			9:
-				Filename: sprites|STCLYWAY_WFIREB2.ANI
-				Length: 2
-			10:
-				Filename: sprites|STCLYWAY_WFIREBR.ANI
-				Length: 2
-			11:
-				Filename: sprites|STCLYWAY_WFIREBR2.ANI
-				Length: 2
-			12:
-				Filename: sprites|STCLYWAY_WFIRER.ANI
-				Length: 2
-			13:
-				Filename: sprites|STCLYWAY_WFIRER2.ANI
-				Length: 2
-			14:
-				Filename: sprites|STCLYWAY_WFIRETR.ANI
-				Length: 2
-			15:
-				Filename: sprites|STCLYWAY_WFIRETR2.ANI
-				Length: 2
+		Filename: bits/wasps_colony_turret.png
+		Start: 16
 		Length: 2
 		Facings: 16
 		Tick: 80
@@ -106,91 +28,12 @@ wasps_colony_turret:
 		Start: 1
 		ZOffset: -100
 	turret:
-		Combine:
-			0:
-				Filename: sprites|STCLYWAY_WNORMALT.ANI
-			1:
-				Filename: sprites|STCLYWAY_WNORMALT2.ANI
-			2:
-				Filename: sprites|STCLYWAY_WNORMALTL.ANI
-			3:
-				Filename: sprites|STCLYWAY_WNORMALTL2.ANI
-			4:
-				Filename: sprites|STCLYWAY_WNORMALL.ANI
-			5:
-				Filename: sprites|STCLYWAY_WNORMALL2.ANI
-			6:
-				Filename: sprites|STCLYWAY_WNORMALBL.ANI
-			7:
-				Filename: sprites|STCLYWAY_WNORMALBL2.ANI
-			8:
-				Filename: sprites|STCLYWAY_WNORMALB.ANI
-			9:
-				Filename: sprites|STCLYWAY_WNORMALB2.ANI
-			10:
-				Filename: sprites|STCLYWAY_WNORMALBR.ANI
-			11:
-				Filename: sprites|STCLYWAY_WNORMALBR2.ANI
-			12:
-				Filename: sprites|STCLYWAY_WNORMALR.ANI
-			13:
-				Filename: sprites|STCLYWAY_WNORMALR2.ANI
-			14:
-				Filename: sprites|STCLYWAY_WNORMALTR.ANI
-			15:
-				Filename: sprites|STCLYWAY_WNORMALTR2.ANI
+		Filename: bits/wasps_colony_turret.png
 		Facings: 16
 		ZOffset: 1256
 	shoot:
-		Combine:
-			0:
-				Filename: sprites|STCLYWAY_WFIRET.ANI
-				Length: 2
-			1:
-				Filename: sprites|STCLYWAY_WFIRET2.ANI
-				Length: 2
-			2:
-				Filename: sprites|STCLYWAY_WFIRETL.ANI
-				Length: 2
-			3:
-				Filename: sprites|STCLYWAY_WFIRETL2.ANI
-				Length: 2
-			4:
-				Filename: sprites|STCLYWAY_WFIREL.ANI
-				Length: 2
-			5:
-				Filename: sprites|STCLYWAY_WFIREL2.ANI
-				Length: 2
-			6:
-				Filename: sprites|STCLYWAY_WFIREBL.ANI
-				Length: 2
-			7:
-				Filename: sprites|STCLYWAY_WFIREBL2.ANI
-				Length: 2
-			8:
-				Filename: sprites|STCLYWAY_WFIREB.ANI
-				Length: 2
-			9:
-				Filename: sprites|STCLYWAY_WFIREB2.ANI
-				Length: 2
-			10:
-				Filename: sprites|STCLYWAY_WFIREBR.ANI
-				Length: 2
-			11:
-				Filename: sprites|STCLYWAY_WFIREBR2.ANI
-				Length: 2
-			12:
-				Filename: sprites|STCLYWAY_WFIRER.ANI
-				Length: 2
-			13:
-				Filename: sprites|STCLYWAY_WFIRER2.ANI
-				Length: 2
-			14:
-				Filename: sprites|STCLYWAY_WFIRETR.ANI
-				Length: 2
-			15:
-				Filename: sprites|STCLYWAY_WFIRETR2.ANI
-				Length: 2
+		Filename: bits/wasps_colony_turret.png
+		Start: 16
 		Length: 2
 		Facings: 16
 		Tick: 80

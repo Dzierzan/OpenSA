@@ -1,83 +1,22 @@
 beetles_light:
 	idle:
-		Combine:
-			0:
-				Filename: sprites|UNBETLBB_STT.ANI
-			1:
-				Filename: sprites|UNBETLBB_STTL.ANI
-			2:
-				Filename: sprites|UNBETLBB_STL.ANI
-			3:
-				Filename: sprites|UNBETLBB_STBL.ANI
-			4:
-				Filename: sprites|UNBETLBB_STB.ANI
-			5:
-				Filename: sprites|UNBETLBB_STBR.ANI
-			6:
-				Filename: sprites|UNBETLBB_STR.ANI
-			7:
-				Filename: sprites|UNBETLBB_STTR.ANI
+		Filename: bits/beetles_light.png
 		Facings: 8
 	shoot:
-		Combine:
-			0:
-				Filename: sprites|UNBETLBB_ATT.ANI
-				Length: 2
-			1:
-				Filename: sprites|UNBETLBB_ATTL.ANI
-				Length: 2
-			2:
-				Filename: sprites|UNBETLBB_ATL.ANI
-				Length: 2
-			3:
-				Filename: sprites|UNBETLBB_ATBL.ANI
-				Length: 2
-			4:
-				Filename: sprites|UNBETLBB_ATB.ANI
-				Length: 2
-			5:
-				Filename: sprites|UNBETLBB_ATBR.ANI
-				Length: 2
-			6:
-				Filename: sprites|UNBETLBB_ATR.ANI
-				Length: 2
-			7:
-				Filename: sprites|UNBETLBB_ATTR.ANI
-				Length: 2
+		Filename: bits/beetles_light.png
+		Start: 8
 		Length: 2
 		Facings: 8
 		Tick: 107
 	move:
-		Combine:
-			0:
-				Filename: sprites|UNBETLBB_WAT.ANI
-				Length: 3
-			1:
-				Filename: sprites|UNBETLBB_WATL.ANI
-				Length: 3
-			2:
-				Filename: sprites|UNBETLBB_WAL.ANI
-				Length: 3
-			3:
-				Filename: sprites|UNBETLBB_WABL.ANI
-				Length: 3
-			4:
-				Filename: sprites|UNBETLBB_WAB.ANI
-				Length: 3
-			5:
-				Filename: sprites|UNBETLBB_WABR.ANI
-				Length: 3
-			6:
-				Filename: sprites|UNBETLBB_WAR.ANI
-				Length: 3
-			7:
-				Filename: sprites|UNBETLBB_WATR.ANI
-				Length: 3
+		Filename: bits/beetles_light.png
+		Start: 24
 		Length: 3
 		Tick: 80
 		Facings: 8
 	die:
-		Filename: sprites|UNBETLBB_DEAD.ANI
+		Filename: bits/beetles_light.png
+		Start: 48
 		Length: 2
 		Tick: 9000
 		ZOffset: -5000
@@ -88,91 +27,30 @@ beetles_light:
 		Filename: bits/icons.png
 		Start: 7
 	paralysis:
-		Filename: sprites|PARALYSIS.ANI
+		Filename: bits/PARALYSIS.png
 		Tick: 50
 		Length: 4
 		ZOffset: 1700
 
 beetles_medium:
 	idle:
-		Combine:
-			0:
-				Filename: sprites|UNBETSHB_STT.ANI
-			1:
-				Filename: sprites|UNBETSHB_STTL.ANI
-			2:
-				Filename: sprites|UNBETSHB_STL.ANI
-			3:
-				Filename: sprites|UNBETSHB_STBL.ANI
-			4:
-				Filename: sprites|UNBETSHB_STB.ANI
-			5:
-				Filename: sprites|UNBETSHB_STBR.ANI
-			6:
-				Filename: sprites|UNBETSHB_STR.ANI
-			7:
-				Filename: sprites|UNBETSHB_STTR.ANI
+		Filename: bits/beetles_medium.png
 		Facings: 8
 	shoot:
-		Combine:
-			0:
-				Filename: sprites|UNBETSHB_ATT.ANI
-				Length: 2
-			1:
-				Filename: sprites|UNBETSHB_ATTL.ANI
-				Length: 2
-			2:
-				Filename: sprites|UNBETSHB_ATL.ANI
-				Length: 2
-			3:
-				Filename: sprites|UNBETSHB_ATBL.ANI
-				Length: 2
-			4:
-				Filename: sprites|UNBETSHB_ATB.ANI
-				Length: 2
-			5:
-				Filename: sprites|UNBETSHB_ATBR.ANI
-				Length: 2
-			6:
-				Filename: sprites|UNBETSHB_ATR.ANI
-				Length: 2
-			7:
-				Filename: sprites|UNBETSHB_ATTR.ANI
-				Length: 2
+		Filename: bits/beetles_medium.png
+		Start: 8
 		Length: 2
 		Facings: 8
 		Tick: 133
 	move:
-		Combine:
-			0:
-				Filename: sprites|UNBETSHB_WAT.ANI
-				Length: 3
-			1:
-				Filename: sprites|UNBETSHB_WATL.ANI
-				Length: 3
-			2:
-				Filename: sprites|UNBETSHB_WAL.ANI
-				Length: 3
-			3:
-				Filename: sprites|UNBETSHB_WABL.ANI
-				Length: 3
-			4:
-				Filename: sprites|UNBETSHB_WAB.ANI
-				Length: 3
-			5:
-				Filename: sprites|UNBETSHB_WABR.ANI
-				Length: 3
-			6:
-				Filename: sprites|UNBETSHB_WAR.ANI
-				Length: 3
-			7:
-				Filename: sprites|UNBETSHB_WATR.ANI
-				Length: 3
+		Filename: bits/beetles_medium.png
+		Start: 24
 		Length: 3
 		Tick: 80
 		Facings: 8
 	die:
-		Filename: sprites|UNBETSHB_DEAD.ANI
+		Filename: bits/beetles_medium.png
+		Start: 48
 		Length: 2
 		Tick: 9000
 		ZOffset: -5000
@@ -183,91 +61,30 @@ beetles_medium:
 		Filename: bits/icons.png
 		Start: 9
 	paralysis:
-		Filename: sprites|PARALYSIS.ANI
+		Filename: bits/PARALYSIS.png
 		Tick: 50
 		Length: 4
 		ZOffset: 1700
 
 beetles_heavy:
 	idle:
-		Combine:
-			0:
-				Filename: sprites|UNBETCAB_STT.ANI
-			1:
-				Filename: sprites|UNBETCAB_STTL.ANI
-			2:
-				Filename: sprites|UNBETCAB_STL.ANI
-			3:
-				Filename: sprites|UNBETCAB_STBL.ANI
-			4:
-				Filename: sprites|UNBETCAB_STB.ANI
-			5:
-				Filename: sprites|UNBETCAB_STBR.ANI
-			6:
-				Filename: sprites|UNBETCAB_STR.ANI
-			7:
-				Filename: sprites|UNBETCAB_STTR.ANI
+		Filename: bits/beetles_heavy.png
 		Facings: 8
 	shoot:
-		Combine:
-			0:
-				Filename: sprites|UNBETCAB_ATT.ANI
-				Length: 2
-			1:
-				Filename: sprites|UNBETCAB_ATTL.ANI
-				Length: 2
-			2:
-				Filename: sprites|UNBETCAB_ATL.ANI
-				Length: 2
-			3:
-				Filename: sprites|UNBETCAB_ATBL.ANI
-				Length: 2
-			4:
-				Filename: sprites|UNBETCAB_ATB.ANI
-				Length: 2
-			5:
-				Filename: sprites|UNBETCAB_ATBR.ANI
-				Length: 2
-			6:
-				Filename: sprites|UNBETCAB_ATR.ANI
-				Length: 2
-			7:
-				Filename: sprites|UNBETCAB_ATTR.ANI
-				Length: 2
+		Filename: bits/beetles_heavy.png
+		Start: 8
 		Length: 2
 		Facings: 8
 		Tick: 80
 	move:
-		Combine:
-			0:
-				Filename: sprites|UNBETCAB_WAT.ANI
-				Length: 3
-			1:
-				Filename: sprites|UNBETCAB_WATL.ANI
-				Length: 3
-			2:
-				Filename: sprites|UNBETCAB_WAL.ANI
-				Length: 3
-			3:
-				Filename: sprites|UNBETCAB_WABL.ANI
-				Length: 3
-			4:
-				Filename: sprites|UNBETCAB_WAB.ANI
-				Length: 3
-			5:
-				Filename: sprites|UNBETCAB_WABR.ANI
-				Length: 3
-			6:
-				Filename: sprites|UNBETCAB_WAR.ANI
-				Length: 3
-			7:
-				Filename: sprites|UNBETCAB_WATR.ANI
-				Length: 3
+		Filename: bits/beetles_heavy.png
+		Start: 24
 		Length: 3
 		Tick: 80
 		Facings: 8
 	die:
-		Filename: sprites|UNBETCAB_DEAD.ANI
+		Filename: bits/beetles_heavy.png
+		Start: 48
 		Length: 2
 		Tick: 9000
 		ZOffset: -5000
@@ -278,7 +95,7 @@ beetles_heavy:
 		Filename: bits/icons.png
 		Start: 11
 	paralysis:
-		Filename: sprites|PARALYSIS.ANI
+		Filename: bits/PARALYSIS.png
 		Tick: 50
 		Length: 4
 		ZOffset: 1700

@@ -1,112 +1,18 @@
 spiders_colony:
 	idle-overlay:
-		Filename: sprites|STCLYSPB_COLONY.ANI
+		Filename: bits/spiders_colony.png
 		ZOffset: 2500
 	idle:
-		Filename: sprites|STCLYSPX_COLONYBASE.ANI
+		Filename: bits/spiders_colony.png
+		Start: 1
 		ZOffset: -100
 	turret:
-		Combine:
-			0:
-				Filename: sprites|STCLYSPB_WNORMALT.ANI
-			1:
-				Filename: bits/STCLYSPB.png
-				Start: 0
-			2:
-				Filename: sprites|STCLYSPB_WNORMALTL.ANI
-			3:
-				Filename: bits/STCLYSPB.png
-				Start: 1
-			4:
-				Filename: sprites|STCLYSPB_WNORMALL.ANI
-			5:
-				Filename: bits/STCLYSPB.png
-				Start: 2
-			6:
-				Filename: sprites|STCLYSPB_WNORMALBL.ANI
-			7:
-				Filename: bits/STCLYSPB.png
-				Start: 3
-			8:
-				Filename: sprites|STCLYSPB_WNORMALB.ANI
-			9:
-				Filename: bits/STCLYSPB.png
-				Start: 4
-			10:
-				Filename: sprites|STCLYSPB_WNORMALBR.ANI
-			11:
-				Filename: bits/STCLYSPB.png
-				Start: 5
-			12:
-				Filename: sprites|STCLYSPB_WNORMALR.ANI
-			13:
-				Filename: bits/STCLYSPB.png
-				Start: 6
-			14:
-				Filename: sprites|STCLYSPB_WNORMALTR.ANI
-			15:
-				Filename: bits/STCLYSPB.png
-				Start: 7
+		Filename: bits/spiders_colony_turret.png
 		Facings: 16
 		ZOffset: 2600
 	shoot:
-		Combine:
-			0:
-				Filename: sprites|STCLYSPB_WFIRET.ANI
-				Length: 2
-			1:
-				Filename: bits/STCLYSPB.png
-				Start: 8
-				Length: 2
-			2:
-				Filename: sprites|STCLYSPB_WFIRETL.ANI
-				Length: 2
-			3:
-				Filename: bits/STCLYSPB.png
-				Start: 10
-				Length: 2
-			4:
-				Filename: sprites|STCLYSPB_WFIREL.ANI
-				Length: 2
-			5:
-				Filename: bits/STCLYSPB.png
-				Start: 12
-				Length: 2
-			6:
-				Filename: sprites|STCLYSPB_WFIREBL.ANI
-				Length: 2
-			7:
-				Filename: bits/STCLYSPB.png
-				Start: 14
-				Length: 2
-			8:
-				Filename: sprites|STCLYSPB_WFIREB.ANI
-				Length: 2
-			9:
-				Filename: bits/STCLYSPB.png
-				Start: 16
-				Length: 2
-			10:
-				Filename: sprites|STCLYSPB_WFIREBR.ANI
-				Length: 2
-			11:
-				Filename: bits/STCLYSPB.png
-				Start: 18
-				Length: 2
-			12:
-				Filename: sprites|STCLYSPB_WFIRER.ANI
-				Length: 2
-			13:
-				Filename: bits/STCLYSPB.png
-				Start: 20
-				Length: 2
-			14:
-				Filename: sprites|STCLYSPB_WFIRETR.ANI
-				Length: 2
-			15:
-				Filename: bits/STCLYSPB.png
-				Start: 22
-				Length: 2
+		Filename: bits/spiders_colony_turret.png
+		Start: 16
 		Length: 2
 		Facings: 16
 		Tick: 80
@@ -122,107 +28,12 @@ spiders_colony_turret:
 		Start: 1
 		ZOffset: -100
 	turret:
-		Combine:
-			0:
-				Filename: sprites|STCLYSPB_WNORMALT.ANI
-			1:
-				Filename: bits/STCLYSPB.png
-				Start: 0
-			2:
-				Filename: sprites|STCLYSPB_WNORMALTL.ANI
-			3:
-				Filename: bits/STCLYSPB.png
-				Start: 1
-			4:
-				Filename: sprites|STCLYSPB_WNORMALL.ANI
-			5:
-				Filename: bits/STCLYSPB.png
-				Start: 2
-			6:
-				Filename: sprites|STCLYSPB_WNORMALBL.ANI
-			7:
-				Filename: bits/STCLYSPB.png
-				Start: 3
-			8:
-				Filename: sprites|STCLYSPB_WNORMALB.ANI
-			9:
-				Filename: bits/STCLYSPB.png
-				Start: 4
-			10:
-				Filename: sprites|STCLYSPB_WNORMALBR.ANI
-			11:
-				Filename: bits/STCLYSPB.png
-				Start: 5
-			12:
-				Filename: sprites|STCLYSPB_WNORMALR.ANI
-			13:
-				Filename: bits/STCLYSPB.png
-				Start: 6
-			14:
-				Filename: sprites|STCLYSPB_WNORMALTR.ANI
-			15:
-				Filename: bits/STCLYSPB.png
-				Start: 7
+		Filename: bits/spiders_colony_turret.png
 		Facings: 16
 		ZOffset: 1256
 	shoot:
-		Combine:
-			0:
-				Filename: sprites|STCLYSPB_WFIRET.ANI
-				Length: 2
-			1:
-				Filename: bits/STCLYSPB.png
-				Start: 8
-				Length: 2
-			2:
-				Filename: sprites|STCLYSPB_WFIRETL.ANI
-				Length: 2
-			3:
-				Filename: bits/STCLYSPB.png
-				Start: 10
-				Length: 2
-			4:
-				Filename: sprites|STCLYSPB_WFIREL.ANI
-				Length: 2
-			5:
-				Filename: bits/STCLYSPB.png
-				Start: 12
-				Length: 2
-			6:
-				Filename: sprites|STCLYSPB_WFIREBL.ANI
-				Length: 2
-			7:
-				Filename: bits/STCLYSPB.png
-				Start: 14
-				Length: 2
-			8:
-				Filename: sprites|STCLYSPB_WFIREB.ANI
-				Length: 2
-			9:
-				Filename: bits/STCLYSPB.png
-				Start: 16
-				Length: 2
-			10:
-				Filename: sprites|STCLYSPB_WFIREBR.ANI
-				Length: 2
-			11:
-				Filename: bits/STCLYSPB.png
-				Start: 18
-				Length: 2
-			12:
-				Filename: sprites|STCLYSPB_WFIRER.ANI
-				Length: 2
-			13:
-				Filename: bits/STCLYSPB.png
-				Start: 20
-				Length: 2
-			14:
-				Filename: sprites|STCLYSPB_WFIRETR.ANI
-				Length: 2
-			15:
-				Filename: bits/STCLYSPB.png
-				Start: 22
-				Length: 2
+		Filename: bits/spiders_colony_turret.png
+		Start: 16
 		Length: 2
 		Facings: 16
 		Tick: 80

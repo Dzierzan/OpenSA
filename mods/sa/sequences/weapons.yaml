@@ -1,6 +1,6 @@
 projectiles:
 	grenade:
-		Filename: WEAPON_GRENADE.ANI
+		Filename: bits/grenade.png
 		Length: 2
 		ZOffset: 6000
 	bazooka:
@@ -10,7 +10,7 @@ projectiles:
 		InterpolatedFacings: 64
 		ZOffset: 6000
 	cannon:
-		Filename: WEAPON_CANNON.ANI
+		Filename: bits/cannon.png
 		ZOffset: 6000
 	missile:
 		Filename: bits/missile.png
@@ -19,16 +19,16 @@ projectiles:
 		InterpolatedFacings: 64
 		ZOffset: 6000
 	small_bullet:
-		Filename: WEAPON_SMALL.ANI
+		Filename: bits/small_bullet.png
 		ZOffset: 6000
 	medium_bullet:
-		Filename: WEAPON_MEDIUM.ANI
+		Filename: bits/medium_bullet.png
 		ZOffset: 6000
 	gun_bullet:
-		Filename: WEAPON_GUN.ANI
+		Filename: bits/gun_bullet.png
 		ZOffset: 6000
 	star:
-		Filename: WEAPON_STAR.ANI
+		Filename: bits/star.png
 		Length: 2
 		Tick: 50
 		ZOffset: 6000
@@ -57,7 +57,7 @@ projectiles:
 		InterpolatedFacings: 64
 		ZOffset: 6000
 	freckles:
-		Filename: WEAPON_FRECKLE.ANI
+		Filename: bits/freckles.png
 		Length: 1
 		ZOffset: 6000
 	popcorn:
@@ -73,11 +73,11 @@ projectiles:
 		InterpolatedFacings: 64
 		ZOffset: 6000
 	puff:
-		Filename: WEAPON_PUFFBALL.ANI
+		Filename: bits/puff_projectile.png
 		Length: 1
 		ZOffset: 6000
 	gobstopper:
-		Filename: WEAPON_GOBSTOPPER.ANI
+		Filename: bits/gobstopper.png
 		Length: 5
 		Tick: 60
 		ZOffset: 6000
@@ -96,7 +96,7 @@ projectiles:
 		InterpolatedFacings: 8
 		ZOffset: 6000
 	bouncebomb:
-		Filename: WEAPON_BOUNCEBOMB.ANI
+		Filename: bits/bouncebomb.png
 		Length: 6
 		Tick: 60
 		ZOffset: 6000
@@ -107,7 +107,7 @@ projectiles:
 		ZOffset: 6000
 		BlendMode: Additive
 	colonybit:
-		Filename: COLONYBIT.ANI
+		Filename: bits/colonybit.png
 		Length: 4
 		Tick: 60
 		ZOffset: 6000
@@ -125,7 +125,7 @@ projectiles:
 
 smoke_trail:
 	idle:
-		Filename: SMOKEPUFF.ANI
+		Filename: bits/smoke_trail.png
 		ZOffset: 6000
 		Length: 7
 

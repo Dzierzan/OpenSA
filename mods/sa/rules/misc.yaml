@@ -174,13 +174,13 @@ EditorPlayer:
 	ScreenMap:
 	ActorMap:
 	MusicPlaylistBuilder:
-		Extension: SDF
-		Shellmap: sounds_MENU|STARTBACKGROUND
+		Extension: wav
+		Shellmap: sa|bits/sounds/STARTBACKGROUND
 		Tilesets:
-			NORMAL: sounds|FROGS
-			DESERT: sounds|WIND
-			SWAMP: sounds|CRICKETS
-			CANDY: sounds|DREAMSCAPE
+			NORMAL: sa|bits/sounds/FROGS
+			DESERT: sa|bits/sounds/WIND
+			SWAMP: sa|bits/sounds/CRICKETS
+			CANDY: sa|bits/sounds/DREAMSCAPE
 	MusicPlaylist:
 	TerrainGeometryOverlay:
 	CustomTerrainRenderer:

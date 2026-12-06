@@ -1,191 +1,69 @@
 ant_bull_pirate:
 	idle:
-		Combine:
-			0:
-				Filename: sprites|UNANTSOX_STT.ANI
-			1:
-				Filename: sprites|UNANTSOX_STTL.ANI
-			2:
-				Filename: sprites|UNANTSOX_STL.ANI
-			3:
-				Filename: sprites|UNANTSOX_STBL.ANI
-			4:
-				Filename: sprites|UNANTSOX_STB.ANI
-			5:
-				Filename: sprites|UNANTSOX_STBR.ANI
-			6:
-				Filename: sprites|UNANTSOX_STR.ANI
-			7:
-				Filename: sprites|UNANTSOX_STTR.ANI
+		Filename: bits/ant_bull_pirate.png
 		Facings: 8
 		ZOffset: 100
 	shoot:
-		Combine:
-			0:
-				Filename: sprites|UNANTSOX_ATT.ANI
-				Length: 2
-			1:
-				Filename: sprites|UNANTSOX_ATTL.ANI
-				Length: 2
-			2:
-				Filename: sprites|UNANTSOX_ATL.ANI
-				Length: 2
-			3:
-				Filename: sprites|UNANTSOX_ATBL.ANI
-				Length: 2
-			4:
-				Filename: sprites|UNANTSOX_ATB.ANI
-				Length: 2
-			5:
-				Filename: sprites|UNANTSOX_ATBR.ANI
-				Length: 2
-			6:
-				Filename: sprites|UNANTSOX_ATR.ANI
-				Length: 2
-			7:
-				Filename: sprites|UNANTSOX_ATTR.ANI
-				Length: 2
+		Filename: bits/ant_bull_pirate.png
+		Start: 8
 		Length: 2
 		Facings: 8
 		Tick: 213
 		ZOffset: 100
 	move:
-		Combine:
-			0:
-				Filename: sprites|UNANTSOX_WAT.ANI
-				Length: 3
-			1:
-				Filename: sprites|UNANTSOX_WATL.ANI
-				Length: 3
-			2:
-				Filename: sprites|UNANTSOX_WAL.ANI
-				Length: 3
-			3:
-				Filename: sprites|UNANTSOX_WABL.ANI
-				Length: 3
-			4:
-				Filename: sprites|UNANTSOX_WAB.ANI
-				Length: 3
-			5:
-				Filename: sprites|UNANTSOX_WABR.ANI
-				Length: 3
-			6:
-				Filename: sprites|UNANTSOX_WAR.ANI
-				Length: 3
-			7:
-				Filename: sprites|UNANTSOX_WATR.ANI
-				Length: 3
+		Filename: bits/ant_bull_pirate.png
+		Start: 24
 		Length: 3
 		Tick: 80
 		Facings: 8
 		ZOffset: 100
 	die:
-		Filename: sprites|UNANTSOX_DEAD.ANI
+		Filename: bits/ant_bull_pirate.png
+		Start: 48
 		Length: 2
 		Tick: 9000
 		ZOffset: -5000
 	icon:
-		Filename: sprites|COLONYANTA00.ANI
+		Filename: bits/empty.png
 	icon-clicked:
-		Filename: sprites|COLONYANTA01.ANI
+		Filename: bits/empty.png
 	paralysis:
-		Filename: sprites|PARALYSIS.ANI
+		Filename: bits/PARALYSIS.png
 		Tick: 50
 		Length: 4
 		ZOffset: 1000
 
 ants_grenadier_pirate:
 	idle:
-		Combine:
-			0:
-				Filename: sprites|UNANTRGX_STT.ANI
-			1:
-				Filename: sprites|UNANTRGX_STTL.ANI
-			2:
-				Filename: sprites|UNANTRGX_STL.ANI
-			3:
-				Filename: sprites|UNANTRGX_STBL.ANI
-			4:
-				Filename: sprites|UNANTRGX_STB.ANI
-			5:
-				Filename: sprites|UNANTRGX_STBR.ANI
-			6:
-				Filename: sprites|UNANTRGX_STR.ANI
-			7:
-				Filename: sprites|UNANTRGX_STTR.ANI
+		Filename: bits/ants_grenadier_pirate.png
 		Facings: 8
 		ZOffset: 1000
 	shoot:
-		Combine:
-			0:
-				Filename: sprites|UNANTRGX_ATT.ANI
-				Length: 2
-			1:
-				Filename: sprites|UNANTRGX_ATTL.ANI
-				Length: 2
-			2:
-				Filename: sprites|UNANTRGX_ATL.ANI
-				Length: 2
-			3:
-				Filename: sprites|UNANTRGX_ATBL.ANI
-				Length: 2
-			4:
-				Filename: sprites|UNANTRGX_ATB.ANI
-				Length: 2
-			5:
-				Filename: sprites|UNANTRGX_ATBR.ANI
-				Length: 2
-			6:
-				Filename: sprites|UNANTRGX_ATR.ANI
-				Length: 2
-			7:
-				Filename: sprites|UNANTRGX_ATTR.ANI
-				Length: 2
+		Filename: bits/ants_grenadier_pirate.png
+		Start: 8
 		Length: 2
 		Facings: 8
 		Tick: 347
 		ZOffset: 100
 	move:
-		Combine:
-			0:
-				Filename: sprites|UNANTRGX_WAT.ANI
-				Length: 3
-			1:
-				Filename: sprites|UNANTRGX_WATL.ANI
-				Length: 3
-			2:
-				Filename: sprites|UNANTRGX_WAL.ANI
-				Length: 3
-			3:
-				Filename: sprites|UNANTRGX_WABL.ANI
-				Length: 3
-			4:
-				Filename: sprites|UNANTRGX_WAB.ANI
-				Length: 3
-			5:
-				Filename: sprites|UNANTRGX_WABR.ANI
-				Length: 3
-			6:
-				Filename: sprites|UNANTRGX_WAR.ANI
-				Length: 3
-			7:
-				Filename: sprites|UNANTRGX_WATR.ANI
-				Length: 3
+		Filename: bits/ants_grenadier_pirate.png
+		Start: 24
 		Length: 3
 		Tick: 80
 		Facings: 8
 		ZOffset: 100
 	die:
-		Filename: sprites|UNANTRGX_DEAD.ANI
+		Filename: bits/ants_grenadier_pirate.png
+		Start: 48
 		Length: 2
 		Tick: 9000
 		ZOffset: -5000
 	icon:
-		Filename: sprites|COLONYANTB00.ANI
+		Filename: bits/empty.png
 	icon-clicked:
-		Filename: sprites|COLONYANTB01.ANI
+		Filename: bits/empty.png
 	paralysis:
-		Filename: sprites|PARALYSIS.ANI
+		Filename: bits/PARALYSIS.png
 		Tick: 50
 		Length: 4
 		ZOffset: 1000
@@ -217,402 +95,139 @@ ants_bazooka_pirate:
 		Tick: 9000
 		ZOffset: -5000
 	icon:
-		Filename: sprites|COLONYANTC00.ANI
+		Filename: bits/empty.png
 	icon-clicked:
-		Filename: sprites|COLONYANTC01.ANI
+		Filename: bits/empty.png
 	paralysis:
-		Filename: sprites|PARALYSIS.ANI
+		Filename: bits/PARALYSIS.png
 		Tick: 50
 		Length: 4
 		ZOffset: 1000
 
 moth:
 	idle:
-		Combine:
-			0:
-				Filename: sprites|UNDEMOTH_WAT.ANI
-				Length: 3
-			1:
-				Filename: sprites|UNDEMOTH_WATL.ANI
-				Length: 3
-			2:
-				Filename: sprites|UNDEMOTH_WAL.ANI
-				Length: 3
-			3:
-				Filename: sprites|UNDEMOTH_WABL.ANI
-				Length: 3
-			4:
-				Filename: sprites|UNDEMOTH_WAB.ANI
-				Length: 3
-			5:
-				Filename: sprites|UNDEMOTH_WABR.ANI
-				Length: 3
-			6:
-				Filename: sprites|UNDEMOTH_WAR.ANI
-				Length: 3
-			7:
-				Filename: sprites|UNDEMOTH_WATR.ANI
-				Length: 3
+		Filename: bits/moth.png
 		Length: 3
 		Tick: 80
 		Facings: 8
 		ZOffset: 3000
 	shoot:
-		Combine:
-			0:
-				Filename: sprites|UNDEMOTH_WAT.ANI
-				Length: 3
-			1:
-				Filename: sprites|UNDEMOTH_WATL.ANI
-				Length: 3
-			2:
-				Filename: sprites|UNDEMOTH_WAL.ANI
-				Length: 3
-			3:
-				Filename: sprites|UNDEMOTH_WABL.ANI
-				Length: 3
-			4:
-				Filename: sprites|UNDEMOTH_WAB.ANI
-				Length: 3
-			5:
-				Filename: sprites|UNDEMOTH_WABR.ANI
-				Length: 3
-			6:
-				Filename: sprites|UNDEMOTH_WAR.ANI
-				Length: 3
-			7:
-				Filename: sprites|UNDEMOTH_WATR.ANI
-				Length: 3
+		Filename: bits/moth.png
 		Length: 3
 		Facings: 8
 		Tick: 80
 		ZOffset: 3000
 	move:
-		Combine:
-			0:
-				Filename: sprites|UNDEMOTH_WAT.ANI
-				Length: 3
-			1:
-				Filename: sprites|UNDEMOTH_WATL.ANI
-				Length: 3
-			2:
-				Filename: sprites|UNDEMOTH_WAL.ANI
-				Length: 3
-			3:
-				Filename: sprites|UNDEMOTH_WABL.ANI
-				Length: 3
-			4:
-				Filename: sprites|UNDEMOTH_WAB.ANI
-				Length: 3
-			5:
-				Filename: sprites|UNDEMOTH_WABR.ANI
-				Length: 3
-			6:
-				Filename: sprites|UNDEMOTH_WAR.ANI
-				Length: 3
-			7:
-				Filename: sprites|UNDEMOTH_WATR.ANI
-				Length: 3
+		Filename: bits/moth.png
 		Length: 3
 		Tick: 80
 		Facings: 8
 		ZOffset: 3000
 	die:
-		Filename: sprites|UNDEMOTH_DEAD.ANI
+		Filename: bits/moth.png
+		Start: 24
 		Length: 2
 		Tick: 9000
 		ZOffset: -5000
 	paralysis:
-		Filename: sprites|PARALYSIS.ANI
+		Filename: bits/PARALYSIS.png
 		Tick: 50
 		Length: 4
 		ZOffset: 3500
 
 dragonfly:
-	idle: #Fixed sprites
-		Filename: bits/dragonfly.png
-		#Combine: #Legacy sprites
-		#	sprites|UNDRABOB_WAT.ANI:
-		#		Length: 3
-		#	sprites|UNDRABOB_WATL.ANI:
-		#		Length: 3
-		#	sprites|UNDRABOB_WAL.ANI:
-		#		Length: 3
-		#	sprites|UNDRABOB_WABL.ANI:
-		#		Length: 3
-		#	sprites|UNDRABOB_WAB.ANI:
-		#		Length: 3
-		#	sprites|UNDRABOB_WABR.ANI:
-		#		Length: 3
-		#	sprites|UNDRABOB_WAR.ANI:
-		#		Length: 3
-		#	sprites|UNDRABOB_WATR.ANI:
-		#		Length: 3
-		Length: 3
-		Tick: 80
-		Facings: 8
-		ZOffset: 3000
-	shoot: #Fixed sprites
-		Filename: bits/dragonfly.png
-		#Combine: #Legacy sprites
-		#	sprites|UNDRABOB_WAT.ANI:
-		#		Length: 3
-		#	sprites|UNDRABOB_WATL.ANI:
-		#		Length: 3
-		#	sprites|UNDRABOB_WAL.ANI:
-		#		Length: 3
-		#	sprites|UNDRABOB_WABL.ANI:
-		#		Length: 3
-		#	sprites|UNDRABOB_WAB.ANI:
-		#		Length: 3
-		#	sprites|UNDRABOB_WABR.ANI:
-		#		Length: 3
-		#	sprites|UNDRABOB_WAR.ANI:
-		#		Length: 3
-		#	sprites|UNDRABOB_WATR.ANI:
-		#		Length: 3
-		Length: 3
-		Facings: 8
-		Tick: 80
-		ZOffset: 3000
-	move: #Fixed sprites
-		Filename: bits/dragonfly.png
-		#Combine: #Legacy sprites
-		#	sprites|UNDRABOB_WAT.ANI:
-		#		Length: 3
-		#	sprites|UNDRABOB_WATL.ANI:
-		#		Length: 3
-		#	sprites|UNDRABOB_WAL.ANI:
-		#		Length: 3
-		#	sprites|UNDRABOB_WABL.ANI:
-		#		Length: 3
-		#	sprites|UNDRABOB_WAB.ANI:
-		#		Length: 3
-		#	sprites|UNDRABOB_WABR.ANI:
-		#		Length: 3
-		#	sprites|UNDRABOB_WAR.ANI:
-		#		Length: 3
-		#	sprites|UNDRABOB_WATR.ANI:
-		#		Length: 3
-		Length: 3
-		Tick: 80
-		Facings: 8
-		ZOffset: 3000
-	die:
-		Filename: sprites|UNDRABOB_DEAD.ANI
-		Length: 2
-		Tick: 9000
-		ZOffset: -5000
-	paralysis:
-		Filename: sprites|PARALYSIS.ANI
-		Tick: 50
-		Length: 4
-		ZOffset: 3500
-	name:
-		Filename: sprites|NAMENEUTRALDRAGONFLY.ANI
-	portrait:
-		Filename: sprites|COLONYNEUTRALDRAGONFLY3D.ANI
-
-fly:
 	idle:
-		Combine:
-			0:
-				Filename: sprites|UNFLYBIG_WAT.ANI
-				Length: 3
-			1:
-				Filename: sprites|UNFLYBIG_WATL.ANI
-				Length: 3
-			2:
-				Filename: sprites|UNFLYBIG_WAL.ANI
-				Length: 3
-			3:
-				Filename: sprites|UNFLYBIG_WABL.ANI
-				Length: 3
-			4:
-				Filename: sprites|UNFLYBIG_WAB.ANI
-				Length: 3
-			5:
-				Filename: sprites|UNFLYBIG_WABR.ANI
-				Length: 3
-			6:
-				Filename: sprites|UNFLYBIG_WAR.ANI
-				Length: 3
-			7:
-				Filename: sprites|UNFLYBIG_WATR.ANI
-				Length: 3
+		Filename: bits/dragonfly.png
 		Length: 3
 		Tick: 80
 		Facings: 8
 		ZOffset: 3000
 	shoot:
-		Combine:
-			0:
-				Filename: sprites|UNFLYBIG_WAT.ANI
-				Length: 3
-			1:
-				Filename: sprites|UNFLYBIG_WATL.ANI
-				Length: 3
-			2:
-				Filename: sprites|UNFLYBIG_WAL.ANI
-				Length: 3
-			3:
-				Filename: sprites|UNFLYBIG_WABL.ANI
-				Length: 3
-			4:
-				Filename: sprites|UNFLYBIG_WAB.ANI
-				Length: 3
-			5:
-				Filename: sprites|UNFLYBIG_WABR.ANI
-				Length: 3
-			6:
-				Filename: sprites|UNFLYBIG_WAR.ANI
-				Length: 3
-			7:
-				Filename: sprites|UNFLYBIG_WATR.ANI
-				Length: 3
+		Filename: bits/dragonfly.png
 		Length: 3
 		Facings: 8
 		Tick: 80
 		ZOffset: 3000
 	move:
-		Combine:
-			0:
-				Filename: sprites|UNFLYBIG_WAT.ANI
-				Length: 3
-			1:
-				Filename: sprites|UNFLYBIG_WATL.ANI
-				Length: 3
-			2:
-				Filename: sprites|UNFLYBIG_WAL.ANI
-				Length: 3
-			3:
-				Filename: sprites|UNFLYBIG_WABL.ANI
-				Length: 3
-			4:
-				Filename: sprites|UNFLYBIG_WAB.ANI
-				Length: 3
-			5:
-				Filename: sprites|UNFLYBIG_WABR.ANI
-				Length: 3
-			6:
-				Filename: sprites|UNFLYBIG_WAR.ANI
-				Length: 3
-			7:
-				Filename: sprites|UNFLYBIG_WATR.ANI
-				Length: 3
+		Filename: bits/dragonfly.png
 		Length: 3
 		Tick: 80
 		Facings: 8
 		ZOffset: 3000
 	die:
-		Filename: sprites|UNFLYBIG_DEAD.ANI
+		Filename: bits/dragonfly.png
+		Start: 24
 		Length: 2
 		Tick: 9000
 		ZOffset: -5000
 	paralysis:
-		Filename: sprites|PARALYSIS.ANI
+		Filename: bits/PARALYSIS.png
+		Tick: 50
+		Length: 4
+		ZOffset: 3500
+	name:
+		Filename: bits/empty.png
+	portrait:
+		Filename: bits/empty.png
+
+fly:
+	idle:
+		Filename: bits/fly.png
+		Length: 3
+		Tick: 80
+		Facings: 8
+		ZOffset: 3000
+	shoot:
+		Filename: bits/fly.png
+		Length: 3
+		Facings: 8
+		Tick: 80
+		ZOffset: 3000
+	move:
+		Filename: bits/fly.png
+		Length: 3
+		Tick: 80
+		Facings: 8
+		ZOffset: 3000
+	die:
+		Filename: bits/fly.png
+		Start: 24
+		Length: 2
+		Tick: 9000
+		ZOffset: -5000
+	paralysis:
+		Filename: bits/PARALYSIS.png
 		Tick: 50
 		Length: 4
 		ZOffset: 3500
 
 flying_machine:
 	idle:
-		Combine:
-			0:
-				Filename: sprites|UNFLYMCH_WAT.ANI
-				Length: 3
-			1:
-				Filename: sprites|UNFLYMCH_WATL.ANI
-				Length: 3
-			2:
-				Filename: sprites|UNFLYMCH_WAL.ANI
-				Length: 3
-			3:
-				Filename: sprites|UNFLYMCH_WABL.ANI
-				Length: 3
-			4:
-				Filename: sprites|UNFLYMCH_WAB.ANI
-				Length: 3
-			5:
-				Filename: sprites|UNFLYMCH_WABR.ANI
-				Length: 3
-			6:
-				Filename: sprites|UNFLYMCH_WAR.ANI
-				Length: 3
-			7:
-				Filename: sprites|UNFLYMCH_WATR.ANI
-				Length: 3
+		Filename: bits/flying_machine.png
 		Length: 3
 		Tick: 80
 		Facings: 8
 		ZOffset: 3000
 	shoot:
-		Combine:
-			0:
-				Filename: sprites|UNFLYMCH_WAT.ANI
-				Length: 3
-			1:
-				Filename: sprites|UNFLYMCH_WATL.ANI
-				Length: 3
-			2:
-				Filename: sprites|UNFLYMCH_WAL.ANI
-				Length: 3
-			3:
-				Filename: sprites|UNFLYMCH_WABL.ANI
-				Length: 3
-			4:
-				Filename: sprites|UNFLYMCH_WAB.ANI
-				Length: 3
-			5:
-				Filename: sprites|UNFLYMCH_WABR.ANI
-				Length: 3
-			6:
-				Filename: sprites|UNFLYMCH_WAR.ANI
-				Length: 3
-			7:
-				Filename: sprites|UNFLYMCH_WATR.ANI
-				Length: 3
+		Filename: bits/flying_machine.png
 		Length: 3
 		Facings: 8
 		Tick: 80
 		ZOffset: 3000
 	move:
-		Combine:
-			0:
-				Filename: sprites|UNFLYMCH_WAT.ANI
-				Length: 3
-			1:
-				Filename: sprites|UNFLYMCH_WATL.ANI
-				Length: 3
-			2:
-				Filename: sprites|UNFLYMCH_WAL.ANI
-				Length: 3
-			3:
-				Filename: sprites|UNFLYMCH_WABL.ANI
-				Length: 3
-			4:
-				Filename: sprites|UNFLYMCH_WAB.ANI
-				Length: 3
-			5:
-				Filename: sprites|UNFLYMCH_WABR.ANI
-				Length: 3
-			6:
-				Filename: sprites|UNFLYMCH_WAR.ANI
-				Length: 3
-			7:
-				Filename: sprites|UNFLYMCH_WATR.ANI
-				Length: 3
+		Filename: bits/flying_machine.png
 		Length: 3
 		Tick: 80
 		Facings: 8
 		ZOffset: 3000
 	die:
-		Filename: sprites|UNFLYMCH_DEAD.ANI
+		Filename: bits/flying_machine.png
+		Start: 24
 		Length: 2
 		Tick: 9000
 		ZOffset: -5000
 	paralysis:
-		Filename: sprites|PARALYSIS.ANI
+		Filename: bits/PARALYSIS.png
 		Tick: 50
 		Length: 4
 		ZOffset: 3500

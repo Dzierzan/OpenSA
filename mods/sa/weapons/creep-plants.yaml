@@ -17,7 +17,7 @@ popcorn:
 
 popcorn_sound:
 	Inherits: popcorn
-	StartBurstReport: sounds|WHIPFIRE.SDF
+	StartBurstReport: sa|bits/sounds/WHIPFIRE.wav
 
 venus:
 	ValidTargets: Ground, Paralyzed, Water
@@ -45,7 +45,7 @@ spike:
 		Damage: 900
 		ValidTargets: Ground, Paralyzed, Water, Air, Colony
 	Warhead@Effect: CreateEffect
-		ImpactSounds: sounds|SNIPERHIT.SDF
+		ImpactSounds: sa|bits/sounds/SNIPERHIT.wav
 		ValidTargets: Ground, Paralyzed, Water, Air, Colony
 
 gumnut:
@@ -72,14 +72,14 @@ gumnut:
 	Warhead@Effect: CreateEffect
 		Image: explosions
 		Explosions: big_explosion_1
-		ImpactSounds: sounds|EXPLOSION2.SDF
+		ImpactSounds: sa|bits/sounds/EXPLOSION2.wav
 		ValidTargets: Ground, Air, Paralyzed, Water, Colony
 
 puff:
 	ValidTargets: Ground, Paralyzed, Water, Air, Colony
 	ReloadDelay: 20
 	Range: 5c0
-	Report: sounds|PUFFBALLSPAWN.SDF
+	Report: sa|bits/sounds/PUFFBALLSPAWN.wav
 	Projectile: Bullet
 		Speed: 170, 220
 		Blockable: false
@@ -95,7 +95,7 @@ puff:
 	Warhead@Effect: CreateEffect
 		Image: explosions
 		Explosions: shrapnel_explosion
-		ImpactSounds: sounds|EXPLOSION1.SDF
+		ImpactSounds: sa|bits/sounds/EXPLOSION1.wav
 		ValidTargets: Ground, Paralyzed, Water, Air, Colony
 
 puff_normal_seed:
@@ -185,7 +185,7 @@ freckles:
 	Warhead@Effect: CreateEffect
 		Image: explosions
 		Explosions: medium_explosion
-		ImpactSounds: sounds|EXPLOSION1.SDF
+		ImpactSounds: sa|bits/sounds/EXPLOSION1.wav
 		ValidTargets: Ground, Paralyzed, Water, Air, Colony
 
 death_lolly:
@@ -199,5 +199,5 @@ death_lolly:
 	Warhead@Effect: CreateEffect
 		Image: explosions
 		Explosions: big_explosion_1
-		ImpactSounds: sounds|EXPLOSION1.SDF
+		ImpactSounds: sa|bits/sounds/EXPLOSION1.wav
 		ValidTargets: Ground, Paralyzed, Water, Air, Colony

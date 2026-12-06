@@ -30,7 +30,7 @@ Description: Copy and paste indicator for map editor.
 
 **cursors.png**
 Author: Dzierzan, Gate 5 Creations
-Source: Exported cursors, some of them are made by Dzierzan.
+Source: Exported cursors, some of them are made by Dzierzan. The last three frames are the original cursors (normal, small normal, select).
 Description: Cursors.
 
 **gas.png**
@@ -93,10 +93,10 @@ Author: Dzierzan, Gate 5 Creations
 Source: Self-made based on Spider Colony.
 Description: Custom turret.
 
-**STCLYSPB.png**
+**spiders_colony_turret.png**
 Author: Dzierzan, Gate 5 Creations
-Source: Self-made based on Spider Colony.
-Description: Additional facings for Spider Turret.
+Source: Swarm Assault, additional facings self-made based on Spider Colony.
+Description: Spider Colony turret with 16 facings (original and additional facings alternate).
 
 **thorn.png**
 Author: Dzierzan, Gate 5 Creations
@@ -106,7 +106,7 @@ Description: Additional facings.
 **VenusFlytrap.png**
 Author: Dzierzan, Gate 5 Creations
 Source: Self-made based on unused Venus Flytrap plant.
-Description: Full spritesheet for Venus Flytrap plant.
+Description: Full spritesheet for Venus Flytrap plant, including the original idle and attack animations.
 
 **WaspsColonyTurret.png**
 Author: Dzierzan, Gate 5 Creations
@@ -151,7 +151,7 @@ Description: Production clock animation.
 **antholes.png**
 Author: MikillRosen (sayedmamdouh), Gate 5 Creations
 Source: Swarm Assault
-Description: Recolored Ant Holes so they fit every tileset.
+Description: Recolored Ant Holes so they fit every tileset. The last row is the original Candy ant hole.
 
 **ship.png**
 Author: Daniel Cook, Dzierzan
@@ -176,7 +176,7 @@ Description: Firepower booster.
 **dragonfly.png**
 Author: Gate 5 Creations
 Source: Swarm Assault
-Description: Updated artwork to fill gaps.
+Description: Updated artwork to fill gaps, followed by the original death animation.
 
 **ScorpionsColonyTurretSmall.png**
 Author: Dzierzan, Gate 5 Creations
@@ -187,3 +187,18 @@ Description: Custom tower.
 Author: Dzierzan, Gate 5 Creations
 Source: Self-made based on original colony bits.
 Description: Custom colony bits.
+
+**colonybits.png**
+Author: Gate 5 Creations
+Source: Swarm Assault
+Description: Colony bits left behind by destroyed colonies, one row per bit.
+
+**grenade.png, cannon.png, small_bullet.png, medium_bullet.png, gun_bullet.png, star.png, freckles.png, puff_projectile.png, gobstopper.png, bouncebomb.png, colonybit.png**
+Author: Gate 5 Creations
+Source: Swarm Assault
+Description: Weapon projectiles, one sheet per projectile sequence.
+
+**Other sprites, OpenSA.png, sounds/ and tilesets/**
+Author: Gate 5 Creations
+Source: Swarm Assault
+Description: Sprites, palette, sounds and tiles exported from the original game files (one sheet per actor, named after its sequence image).
