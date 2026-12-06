@@ -10,6 +10,7 @@
 #endregion
 
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using OpenRA.FileSystem;
 using OpenRA.Graphics;
@@ -20,6 +21,7 @@ namespace OpenRA.Mods.OpenSA.LoadScreens
 {
 	public abstract class RandomSheetLoadScreen : BlankLoadScreen
 	{
+		Stopwatch lastUpdate;
 		int totalCount = -1;
 
 		protected Dictionary<string, string> Info { get; private set; }
@@ -38,8 +40,13 @@ namespace OpenRA.Mods.OpenSA.LoadScreens
 
 		public override void Display()
 		{
-			if (Game.Renderer == null)
+			// Limit load screens to at most 5 FPS: rendering a frame waits for vsync,
+			// and the engine calls Display() for every sprite frame it loads
+			if (Game.Renderer == null || (lastUpdate != null && lastUpdate.Elapsed.TotalSeconds < 0.2))
 				return;
+
+			// Start the timer on the first render
+			lastUpdate ??= Stopwatch.StartNew();
 
 			// Check for window DPI changes
 			// We can't trust notifications to be working during initialization, so must do this manually
@@ -79,6 +86,7 @@ namespace OpenRA.Mods.OpenSA.LoadScreens
 
 				totalCount = Game.CosmeticRandom.TotalCount;
 
+				sheet?.Dispose();
 				using (var stream = fileSystem.Open(file.Trim()))
 				{
 					sheet = new Sheet(SheetType.BGRA, stream);
@@ -89,6 +97,8 @@ namespace OpenRA.Mods.OpenSA.LoadScreens
 			Game.Renderer.BeginUI();
 			DisplayInner(Game.Renderer, sheet, density);
 			Game.Renderer.EndFrame(new NullInputHandler());
+
+			lastUpdate.Restart();
 		}
 
 		protected static Sprite CreateSprite(Sheet s, int density, Rectangle rect)
