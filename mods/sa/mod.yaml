@@ -43,6 +43,7 @@ Rules:
 	sa|rules/creep-units.yaml
 	sa|rules/creep-plants.yaml
 	sa|rules/decorations.yaml
+	sa|rules/map-generators.yaml
 
 Sequences:
 	sa|sequences/misc.yaml

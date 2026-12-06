@@ -342,6 +342,12 @@ EditorWorld:
 		Image: editor-overlay
 		Sequence: copy
 	MarkerLayerOverlay:
+	EditorResourceLayer:
+	TilingPathTool:
+		DefaultStart: Water
+		DefaultInner: Water
+		DefaultEnd: Water
+	Inherits@MapGenerators: ^MapGenerators
 
 colony_bit1:
 	Inherits: ^CoreVisibleActor
