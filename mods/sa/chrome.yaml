@@ -62,6 +62,15 @@ minimap-overlay:
 		bottom-left: 239, 7, 7, 7
 		bottom-right: 247, 7, 7, 7
 
+gameover-emblems:
+	Inherits: ^Chrome
+	Regions:
+		ants: 312, 29, 82, 82
+		beetles: 228, 29, 82, 82
+		wasps: 312, 111, 82, 82
+		scorpions: 230, 194, 82, 82
+		spiders: 229, 111, 82, 82
+
 radar-ants:
 	Inherits: ^Chrome
 	Regions:
