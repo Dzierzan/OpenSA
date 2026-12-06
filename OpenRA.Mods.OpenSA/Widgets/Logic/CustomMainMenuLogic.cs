@@ -12,7 +12,6 @@
 using System;
 using System.Linq;
 using OpenRA.Mods.Common;
-using OpenRA.Mods.Common.FileSystem;
 using OpenRA.Mods.Common.Widgets;
 using OpenRA.Mods.Common.Widgets.Logic;
 using OpenRA.Network;
@@ -65,14 +64,6 @@ namespace OpenRA.Mods.OpenSA.Widgets.Logic
 			mainMenu.Get<ButtonWidget>("SINGLEPLAYER_BUTTON").OnClick = () => SwitchMenu(MenuType.Singleplayer);
 
 			mainMenu.Get<ButtonWidget>("MULTIPLAYER_BUTTON").OnClick = OpenMultiplayerPanel;
-
-			var contentButton = mainMenu.GetOrNull<ButtonWidget>("CONTENT_BUTTON");
-			if (contentButton != null)
-			{
-				var contentInstaller = modData.FileSystemLoader as IFileSystemExternalContent;
-				contentButton.Disabled = contentInstaller == null;
-				contentButton.OnClick = () => contentInstaller?.ManageContent(modData);
-			}
 
 			mainMenu.Get<ButtonWidget>("SETTINGS_BUTTON").OnClick = () =>
 			{

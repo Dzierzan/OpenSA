@@ -196,7 +196,7 @@ namespace OpenRA.Mods.OpenSA.UtilityCommands
 				labels.Add($"{Path.GetFileName(parts[0])}[{index}]");
 			}
 
-			// Same alignment rules as --combine-sa-sprites: keep the most common half-pixel alignment.
+			// Keep the most common half-pixel alignment.
 			var fracX = topLeft.GroupBy(t => Frac(t.X)).OrderByDescending(g => g.Count()).ThenBy(g => g.Key).First().Key;
 			var fracY = topLeft.GroupBy(t => Frac(t.Y)).OrderByDescending(g => g.Count()).ThenBy(g => g.Key).First().Key;
 			var aligned = topLeft.Select(t => new Vector2(MathF.Floor(t.X - fracX) + fracX, MathF.Floor(t.Y - fracY) + fracY)).ToArray();
