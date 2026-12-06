@@ -40,6 +40,7 @@ namespace OpenRA.Mods.OpenSA.Traits.Player
 	public class ColonyConquestVictoryConditions : ITick, INotifyWinStateChanged, INotifyTimeLimit, IWorldLoaded
 	{
 		readonly ColonyConquestVictoryConditionsInfo info;
+		readonly OpenRA.Player owner;
 		readonly MissionObjectives missionObjectives;
 		readonly bool shortGame;
 
@@ -50,6 +51,7 @@ namespace OpenRA.Mods.OpenSA.Traits.Player
 		public ColonyConquestVictoryConditions(Actor self, ColonyConquestVictoryConditionsInfo info)
 		{
 			this.info = info;
+			owner = self.Owner;
 			missionObjectives = self.Trait<MissionObjectives>();
 			shortGame = self.Owner.World.WorldActor.Trait<MapOptions>().ShortGame;
 		}
@@ -57,7 +59,7 @@ namespace OpenRA.Mods.OpenSA.Traits.Player
 		void IWorldLoaded.WorldLoaded(OpenRA.World world, WorldRenderer wr)
 		{
 			// Players, NonCombatants, and IsAlliedWith are all fixed once the game starts, so we can cache the result.
-			enemies ??= world.Players.Where(p => !p.NonCombatant && !p.IsAlliedWith(world.LocalPlayer)).ToArray();
+			enemies ??= world.Players.Where(p => !p.NonCombatant && !p.IsAlliedWith(owner)).ToArray();
 		}
 
 		void ITick.Tick(Actor self)
