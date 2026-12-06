@@ -1,6 +1,6 @@
 # About
 
-This repository contains a recreated Swarm Assault game in OpenRA engine. The goal of this project is to bring modern controls and quality life improvements to Swarm Assault game released in 1999 while still being faithful as much as possible to the original source material. Although the project does not hesitate to add new content which enriches the overall gameplay.
+This repository contains a remake of Swarm Assault game created in OpenRA engine. The goal of this project is to bring modern controls and quality life improvements to Swarm Assault game released in 1999 while still being faithful as much as possible to the original source material. Although the project does not hesitate to add new content which enriches the overall gameplay.
 
 # Current status
 
@@ -8,7 +8,7 @@ At the moment the project is highly complete, all required features are there an
 
 # Swarm Assault vs OpenSA
 
-Since OpenSA project is based on the OpenRA Mod SDK, it carries on a lot of quality life improvements. Here are the key features:
+Since OpenSA project is based on the OpenRA engine, it carries on a lot of quality life improvements. Here are the key features:
 
 - open source,
 - multiplayer,
@@ -19,7 +19,8 @@ Since OpenSA project is based on the OpenRA Mod SDK, it carries on a lot of qual
 - units controlled by player are less likely to wander than units controlled by AI,
 - advanced map editor with the ability of creating own missions with objectives,
 - ability of adding own units to the game,
-- there's no random map generator in OpenSA, however the project is able to convert legacy maps to ORA format, so nothing is lost.
+- random map generator,
+- ability to convert legacy maps to ORA format.
 
 # How to compile/play
 
@@ -31,7 +32,7 @@ Otherwise, go to releases and get the latest stable version.
 
 # Swarm Assault assets status
 
-This project does not include any libre assets. It still requires original Swarm Assault. The game itself hasn't been sold for more than 20 years, the developers are unreachable and the last publisher Mountain King Studios confirmed they do not possess the IP nor they have any contact to the original developers. It's safe to assume the game is abandonware. For this reason, when you launch OpenSA for the first time, the assets will be downloaded and only assets. No exe files, so the original game cannot be run.
+The game itself hasn't been sold for more than 25 years, the developers are unreachable and the last publisher Mountain King Studios confirmed they do not possess the IP nor they have any contact to the original developers. It's safe to assume the game is abandonware. For this reason assets are included in the repository. However the exe file is not provided, thus the original game cannot be run.
 
 # Legal disclaimers
 
