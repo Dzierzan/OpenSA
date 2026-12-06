@@ -40,6 +40,55 @@
 							wasps_colony: 1
 						Plants: 140
 						MinimumPlantSpacing: 2
+						PlantTerrainWeights:
+							plant_flower:
+								Clear: 4
+								Rock: 1
+							plant_broad_leaf_grass:
+								Clear: 4
+								Rock: 1
+							plant_brown_mushroom:
+								Rock: 4
+								Vegetation: 1
+							plant_toad_stool:
+								Vegetation: 4
+								Rock: 1
+							plant_clover:
+								Clear: 4
+								Rock: 1
+							plant_moon_mushroom:
+								Clear: 4
+								Rock: 1
+							plant_cherry_flower:
+								Rock: 4
+								Vegetation: 1
+							plant_moon_flower:
+								Vegetation: 4
+								Rock: 1
+							plant_desert_grass:
+								Clear: 4
+								Rock: 1
+							plant_serata:
+								Clear: 4
+								Rock: 1
+							plant_desert_flower:
+								Rock: 4
+								Vegetation: 1
+							plant_gumnut:
+								Vegetation: 4
+								Rock: 1
+							plant_smarty:
+								Clear: 4
+								Rock: 1
+							plant_jelly_bean:
+								Clear: 4
+								Rock: 1
+							plant_jaffa:
+								Rock: 4
+								Vegetation: 1
+							plant_choc_chip:
+								Vegetation: 4
+								Rock: 1
 						LandTile: 32
 						WaterSegmentType: Water
 						RockSegmentType: Rock

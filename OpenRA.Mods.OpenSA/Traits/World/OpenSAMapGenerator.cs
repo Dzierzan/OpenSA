@@ -98,6 +98,10 @@ namespace OpenRA.Mods.OpenSA.Traits.World
 			[FieldLoader.Require]
 			public readonly int MinimumPlantSpacing = default;
 
+			// Plant actor -> terrain type -> weight, multiplied with the brush weight. Unlisted plants grow anywhere.
+			[FieldLoader.LoadUsing(nameof(PlantTerrainWeightsLoader))]
+			public readonly IReadOnlyDictionary<string, IReadOnlyDictionary<string, int>> PlantTerrainWeights = default;
+
 			[FieldLoader.Require]
 			public readonly ushort LandTile = default;
 			[FieldLoader.Require]
@@ -119,6 +123,10 @@ namespace OpenRA.Mods.OpenSA.Traits.World
 			public readonly IReadOnlyList<MultiBrush> VegetationBrushes;
 			[FieldLoader.Ignore]
 			public readonly IReadOnlyList<MultiBrush> PlantBrushes;
+
+			// Plant brush weights per terrain index.
+			[FieldLoader.Ignore]
+			public readonly IReadOnlyList<int[]> PlantWeightsByTerrain;
 
 			[FieldLoader.Ignore]
 			public readonly IReadOnlySet<byte> PlayableTerrain;
@@ -159,6 +167,30 @@ namespace OpenRA.Mods.OpenSA.Traits.World
 				ZoneableTerrain = ParseTerrainIndexes("ZoneableTerrain");
 
 				Validate(map, terrainInfo);
+
+				var plantInfos = terrainInfo.MultiBrushCollections[my.NodeWithKey("PlantBrushes").Value.Value];
+				PlantWeightsByTerrain = terrainInfo.TerrainTypes
+					.Select(terrainType => PlantBrushes
+						.Select((brush, i) => PlantWeight(brush, plantInfos[i], terrainType.Type))
+						.ToArray())
+					.ToArray();
+			}
+
+			int PlantWeight(MultiBrush brush, MultiBrushInfo info, string terrainType)
+			{
+				// Brushes that are not a single listed plant keep their tileset weight everywhere.
+				if (info.Actors.Length != 1 || !PlantTerrainWeights.TryGetValue(info.Actors[0].Type, out var terrainWeights))
+					return brush.Weight;
+
+				terrainWeights.TryGetValue(terrainType, out var terrainWeight);
+				try
+				{
+					return checked(brush.Weight * terrainWeight);
+				}
+				catch (OverflowException)
+				{
+					throw new MapGenerationException($"PlantTerrainWeights.{info.Actors[0].Type}.{terrainType} is too large");
+				}
 			}
 
 			static object MirrorLoader(MiniYaml my)
@@ -178,6 +210,21 @@ namespace OpenRA.Mods.OpenSA.Traits.World
 					else
 						throw new YamlException($"Invalid colony weight `{subMy.Value}`");
 				});
+			}
+
+			static object PlantTerrainWeightsLoader(MiniYaml my)
+			{
+				var node = my.NodeWithKeyOrDefault("PlantTerrainWeights");
+				if (node == null)
+					return new Dictionary<string, IReadOnlyDictionary<string, int>>();
+
+				return node.Value.ToDictionary(actorMy => (IReadOnlyDictionary<string, int>)actorMy.ToDictionary(terrainMy =>
+				{
+					if (Exts.TryParseInt32Invariant(terrainMy.Value, out var f))
+						return f;
+					else
+						throw new YamlException($"Invalid plant terrain weight `{terrainMy.Value}`");
+				}));
 			}
 
 			void Validate(Map map, ITemplatedTerrainInfo terrainInfo)
@@ -218,6 +265,20 @@ namespace OpenRA.Mods.OpenSA.Traits.World
 						throw new MapGenerationException("ColonyWeights.* must be >= 0");
 					if (!map.Rules.Actors.ContainsKey(actor))
 						throw new MapGenerationException($"ColonyWeights references unknown actor `{actor}`");
+				}
+
+				foreach (var (actor, terrainWeights) in PlantTerrainWeights)
+				{
+					if (!map.Rules.Actors.ContainsKey(actor))
+						throw new MapGenerationException($"PlantTerrainWeights references unknown actor `{actor}`");
+
+					foreach (var (terrainType, weight) in terrainWeights)
+					{
+						if (weight < 0)
+							throw new MapGenerationException("PlantTerrainWeights.*.* must be >= 0");
+						if (!terrainInfo.TerrainTypes.Any(t => t.Type == terrainType))
+							throw new MapGenerationException($"PlantTerrainWeights.{actor} references unknown terrain type `{terrainType}`");
+					}
 				}
 
 				if (!terrainInfo.Templates.TryGetValue(LandTile, out var landTemplate) || !landTemplate.Contains(0))
@@ -411,7 +472,7 @@ namespace OpenRA.Mods.OpenSA.Traits.World
 
 					var plantCount = (int)((long)playableArea * param.Plants / PlantsMax / symmetryCount);
 					var plantMask = ScatterPlants(terraformer, map, plantRandom, plantable, plantCount, param.MinimumPlantSpacing);
-					terraformer.PaintActors(plantTilingRandom, plantMask, param.PlantBrushes);
+					PaintPlants(terraformer, map, param, plantTilingRandom, plantMask);
 				}
 			}
 
@@ -462,6 +523,30 @@ namespace OpenRA.Mods.OpenSA.Traits.World
 		/// Pick up to count random cells (and their symmetry projections) from zoneable, so that
 		/// no two picked cells are closer than spacing. Returns the picked cells as a mask.
 		/// </summary>
+		// Pick a plant for each masked cell, weighted by the terrain under it. Cells where no plant fits stay empty.
+		static void PaintPlants(
+			Terraformer terraformer,
+			Map map,
+			Parameters param,
+			MersenneTwister random,
+			CellLayer<bool> mask)
+		{
+			var terrainInfo = map.Rules.TerrainInfo;
+			foreach (var mpos in map.AllCells.MapCoords)
+			{
+				if (!mask[mpos])
+					continue;
+
+				var weights = param.PlantWeightsByTerrain[terrainInfo.GetTerrainIndex(map.Tiles[mpos])];
+				if (!weights.Any(w => w > 0))
+					continue;
+
+				var brush = param.PlantBrushes[random.PickWeighted(weights)];
+				if (brush.HasActors)
+					brush.Paint(map, terraformer.ActorPlans, mpos.ToCPos(map) - brush.FirstCell, null, MultiBrush.Replaceability.Actor, random);
+			}
+		}
+
 		static CellLayer<bool> ScatterPlants(
 			Terraformer terraformer,
 			Map map,
