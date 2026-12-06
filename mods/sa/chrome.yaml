@@ -74,17 +74,17 @@ gameover-emblems:
 radar-ants:
 	Inherits: ^Chrome
 	Regions:
-		insignia: 312, 30, 82, 82
+		insignia: 312, 29, 82, 82
 
 radar-beetles:
 	Inherits: ^Chrome
 	Regions:
-		insignia: 230, 30, 82, 82
+		insignia: 228, 29, 82, 82
 
 radar-wasps:
 	Inherits: ^Chrome
 	Regions:
-		insignia: 312, 112, 82, 82
+		insignia: 312, 111, 82, 82
 
 radar-scorpions:
 	Inherits: ^Chrome
@@ -94,7 +94,7 @@ radar-scorpions:
 radar-spiders:
 	Inherits: ^Chrome
 	Regions:
-		insignia: 230, 112, 82, 82
+		insignia: 229, 111, 82, 82
 
 power-icons:
 	Inherits: ^Glyphs
