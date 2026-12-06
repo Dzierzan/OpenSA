@@ -1,82 +1,24 @@
 ants_light:
-	#idle: #Original sprites
-	#	Combine:
-	#		sprites|UNANTSOB_STT.ANI:
-	#		sprites|UNANTSOB_STTL.ANI:
-	#		sprites|UNANTSOB_STL.ANI:
-	#		sprites|UNANTSOB_STBL.ANI:
-	#		sprites|UNANTSOB_STB.ANI:
-	#		sprites|UNANTSOB_STBR.ANI:
-	#		sprites|UNANTSOB_STR.ANI:
-	#		sprites|UNANTSOB_STTR.ANI:
-	#	Facings: 8
-	#	ZOffset: 100
 	idle: #Upscaled/fixed sprites
 		Filename: bits/antblue.png
 		Facings: 8
 		ZOffset: 100
 	shoot:
-		Combine:
-			0:
-				Filename: sprites|UNANTSOB_ATT.ANI
-				Length: 2
-			1:
-				Filename: sprites|UNANTSOB_ATTL.ANI
-				Length: 2
-			2:
-				Filename: sprites|UNANTSOB_ATL.ANI
-				Length: 2
-			3:
-				Filename: sprites|UNANTSOB_ATBL.ANI
-				Length: 2
-			4:
-				Filename: sprites|UNANTSOB_ATB.ANI
-				Length: 2
-			5:
-				Filename: sprites|UNANTSOB_ATBR.ANI
-				Length: 2
-			6:
-				Filename: sprites|UNANTSOB_ATR.ANI
-				Length: 2
-			7:
-				Filename: sprites|UNANTSOB_ATTR.ANI
-				Length: 2
+		Filename: bits/ants_light.png
 		Length: 2
 		Facings: 8
 		Tick: 213
 		ZOffset: 100
 	move:
-		Combine:
-			0:
-				Filename: sprites|UNANTSOB_WAT.ANI
-				Length: 3
-			1:
-				Filename: sprites|UNANTSOB_WATL.ANI
-				Length: 3
-			2:
-				Filename: sprites|UNANTSOB_WAL.ANI
-				Length: 3
-			3:
-				Filename: sprites|UNANTSOB_WABL.ANI
-				Length: 3
-			4:
-				Filename: sprites|UNANTSOB_WAB.ANI
-				Length: 3
-			5:
-				Filename: sprites|UNANTSOB_WABR.ANI
-				Length: 3
-			6:
-				Filename: sprites|UNANTSOB_WAR.ANI
-				Length: 3
-			7:
-				Filename: sprites|UNANTSOB_WATR.ANI
-				Length: 3
+		Filename: bits/ants_light.png
+		Start: 16
 		Length: 3
 		Tick: 80
 		Facings: 8
 		ZOffset: 100
 	die:
-		Filename: sprites|UNANTSOB_DEAD.ANI
+		Filename: bits/ants_light.png
+		Start: 40
 		Length: 2
 		Tick: 9000
 		ZOffset: -5000
@@ -87,94 +29,33 @@ ants_light:
 		Filename: bits/icons.png
 		Start: 1
 	paralysis:
-		Filename: sprites|PARALYSIS.ANI
+		Filename: bits/PARALYSIS.png
 		Tick: 50
 		Length: 4
 		ZOffset: 1700
 
 ants_medium:
 	idle:
-		Combine:
-			0:
-				Filename: sprites|UNANTRGB_STT.ANI
-			1:
-				Filename: sprites|UNANTRGB_STTL.ANI
-			2:
-				Filename: sprites|UNANTRGB_STL.ANI
-			3:
-				Filename: sprites|UNANTRGB_STBL.ANI
-			4:
-				Filename: sprites|UNANTRGB_STB.ANI
-			5:
-				Filename: sprites|UNANTRGB_STBR.ANI
-			6:
-				Filename: sprites|UNANTRGB_STR.ANI
-			7:
-				Filename: sprites|UNANTRGB_STTR.ANI
+		Filename: bits/ants_medium.png
 		Facings: 8
 		ZOffset: 100
 	shoot:
-		Combine:
-			0:
-				Filename: sprites|UNANTRGB_ATT.ANI
-				Length: 2
-			1:
-				Filename: sprites|UNANTRGB_ATTL.ANI
-				Length: 2
-			2:
-				Filename: sprites|UNANTRGB_ATL.ANI
-				Length: 2
-			3:
-				Filename: sprites|UNANTRGB_ATBL.ANI
-				Length: 2
-			4:
-				Filename: sprites|UNANTRGB_ATB.ANI
-				Length: 2
-			5:
-				Filename: sprites|UNANTRGB_ATBR.ANI
-				Length: 2
-			6:
-				Filename: sprites|UNANTRGB_ATR.ANI
-				Length: 2
-			7:
-				Filename: sprites|UNANTRGB_ATTR.ANI
-				Length: 2
+		Filename: bits/ants_medium.png
+		Start: 8
 		Length: 2
 		Facings: 8
 		Tick: 347
 		ZOffset: 100
 	move:
-		Combine:
-			0:
-				Filename: sprites|UNANTRGB_WAT.ANI
-				Length: 3
-			1:
-				Filename: sprites|UNANTRGB_WATL.ANI
-				Length: 3
-			2:
-				Filename: sprites|UNANTRGB_WAL.ANI
-				Length: 3
-			3:
-				Filename: sprites|UNANTRGB_WABL.ANI
-				Length: 3
-			4:
-				Filename: sprites|UNANTRGB_WAB.ANI
-				Length: 3
-			5:
-				Filename: sprites|UNANTRGB_WABR.ANI
-				Length: 3
-			6:
-				Filename: sprites|UNANTRGB_WAR.ANI
-				Length: 3
-			7:
-				Filename: sprites|UNANTRGB_WATR.ANI
-				Length: 3
+		Filename: bits/ants_medium.png
+		Start: 24
 		Length: 3
 		Tick: 80
 		Facings: 8
 		ZOffset: 100
 	die:
-		Filename: sprites|UNANTRGB_DEAD.ANI
+		Filename: bits/ants_medium.png
+		Start: 48
 		Length: 2
 		Tick: 9000
 		ZOffset: -5000
@@ -185,94 +66,33 @@ ants_medium:
 		Filename: bits/icons.png
 		Start: 3
 	paralysis:
-		Filename: sprites|PARALYSIS.ANI
+		Filename: bits/PARALYSIS.png
 		Tick: 50
 		Length: 4
 		ZOffset: 1700
 
 ants_heavy:
 	idle:
-		Combine:
-			0:
-				Filename: sprites|UNANTBZB_STT.ANI
-			1:
-				Filename: sprites|UNANTBZB_STTL.ANI
-			2:
-				Filename: sprites|UNANTBZB_STL.ANI
-			3:
-				Filename: sprites|UNANTBZB_STBL.ANI
-			4:
-				Filename: sprites|UNANTBZB_STB.ANI
-			5:
-				Filename: sprites|UNANTBZB_STBR.ANI
-			6:
-				Filename: sprites|UNANTBZB_STR.ANI
-			7:
-				Filename: sprites|UNANTBZB_STTR.ANI
+		Filename: bits/ants_heavy.png
 		Facings: 8
 		ZOffset: 100
 	shoot:
-		Combine:
-			0:
-				Filename: sprites|UNANTBZB_ATT.ANI
-				Length: 2
-			1:
-				Filename: sprites|UNANTBZB_ATTL.ANI
-				Length: 2
-			2:
-				Filename: sprites|UNANTBZB_ATL.ANI
-				Length: 2
-			3:
-				Filename: sprites|UNANTBZB_ATBL.ANI
-				Length: 2
-			4:
-				Filename: sprites|UNANTBZB_ATB.ANI
-				Length: 2
-			5:
-				Filename: sprites|UNANTBZB_ATBR.ANI
-				Length: 2
-			6:
-				Filename: sprites|UNANTBZB_ATR.ANI
-				Length: 2
-			7:
-				Filename: sprites|UNANTBZB_ATTR.ANI
-				Length: 2
+		Filename: bits/ants_heavy.png
+		Start: 8
 		Length: 2
 		Facings: 8
 		Tick: 267
 		ZOffset: 100
 	move:
-		Combine:
-			0:
-				Filename: sprites|UNANTBZB_WAT.ANI
-				Length: 3
-			1:
-				Filename: sprites|UNANTBZB_WATL.ANI
-				Length: 3
-			2:
-				Filename: sprites|UNANTBZB_WAL.ANI
-				Length: 3
-			3:
-				Filename: sprites|UNANTBZB_WABL.ANI
-				Length: 3
-			4:
-				Filename: sprites|UNANTBZB_WAB.ANI
-				Length: 3
-			5:
-				Filename: sprites|UNANTBZB_WABR.ANI
-				Length: 3
-			6:
-				Filename: sprites|UNANTBZB_WAR.ANI
-				Length: 3
-			7:
-				Filename: sprites|UNANTBZB_WATR.ANI
-				Length: 3
+		Filename: bits/ants_heavy.png
+		Start: 24
 		Length: 3
 		Tick: 80
 		Facings: 8
 		ZOffset: 100
 	die:
-		Filename: sprites|UNANTBZB_DEAD.ANI
+		Filename: bits/ants_heavy.png
+		Start: 48
 		Length: 2
 		Tick: 9000
 		ZOffset: -5000
@@ -283,7 +103,7 @@ ants_heavy:
 		Filename: bits/icons.png
 		Start: 5
 	paralysis:
-		Filename: sprites|PARALYSIS.ANI
+		Filename: bits/PARALYSIS.png
 		Tick: 50
 		Length: 4
 		ZOffset: 1700

@@ -1,83 +1,22 @@
 spiders_light:
 	idle:
-		Combine:
-			0:
-				Filename: sprites|UNSPIBWB_STT.ANI
-			1:
-				Filename: sprites|UNSPIBWB_STTL.ANI
-			2:
-				Filename: sprites|UNSPIBWB_STL.ANI
-			3:
-				Filename: sprites|UNSPIBWB_STBL.ANI
-			4:
-				Filename: sprites|UNSPIBWB_STB.ANI
-			5:
-				Filename: sprites|UNSPIBWB_STBR.ANI
-			6:
-				Filename: sprites|UNSPIBWB_STR.ANI
-			7:
-				Filename: sprites|UNSPIBWB_STTR.ANI
+		Filename: bits/spiders_light.png
 		Facings: 8
 	shoot:
-		Combine:
-			0:
-				Filename: sprites|UNSPIBWB_ATT.ANI
-				Length: 2
-			1:
-				Filename: sprites|UNSPIBWB_ATTL.ANI
-				Length: 2
-			2:
-				Filename: sprites|UNSPIBWB_ATL.ANI
-				Length: 2
-			3:
-				Filename: sprites|UNSPIBWB_ATBL.ANI
-				Length: 2
-			4:
-				Filename: sprites|UNSPIBWB_ATB.ANI
-				Length: 2
-			5:
-				Filename: sprites|UNSPIBWB_ATBR.ANI
-				Length: 2
-			6:
-				Filename: sprites|UNSPIBWB_ATR.ANI
-				Length: 2
-			7:
-				Filename: sprites|UNSPIBWB_ATTR.ANI
-				Length: 2
+		Filename: bits/spiders_light.png
+		Start: 8
 		Length: 2
 		Facings: 8
 		Tick: 213
 	move:
-		Combine:
-			0:
-				Filename: sprites|UNSPIBWB_WAT.ANI
-				Length: 3
-			1:
-				Filename: sprites|UNSPIBWB_WATL.ANI
-				Length: 3
-			2:
-				Filename: sprites|UNSPIBWB_WAL.ANI
-				Length: 3
-			3:
-				Filename: sprites|UNSPIBWB_WABL.ANI
-				Length: 3
-			4:
-				Filename: sprites|UNSPIBWB_WAB.ANI
-				Length: 3
-			5:
-				Filename: sprites|UNSPIBWB_WABR.ANI
-				Length: 3
-			6:
-				Filename: sprites|UNSPIBWB_WAR.ANI
-				Length: 3
-			7:
-				Filename: sprites|UNSPIBWB_WATR.ANI
-				Length: 3
+		Filename: bits/spiders_light.png
+		Start: 24
 		Length: 3
 		Tick: 80
 		Facings: 8
 	die:
-		Filename: sprites|UNSPIBWB_DEAD.ANI
+		Filename: bits/spiders_light.png
+		Start: 48
 		Length: 2
 		Tick: 9000
 		ZOffset: -5000
@@ -88,91 +27,30 @@ spiders_light:
 		Filename: bits/icons.png
 		Start: 13
 	paralysis:
-		Filename: sprites|PARALYSIS.ANI
+		Filename: bits/PARALYSIS.png
 		Tick: 50
 		Length: 4
 		ZOffset: 1700
 
 spiders_medium:
 	idle:
-		Combine:
-			0:
-				Filename: sprites|UNSPISNB_STT.ANI
-			1:
-				Filename: sprites|UNSPISNB_STTL.ANI
-			2:
-				Filename: sprites|UNSPISNB_STL.ANI
-			3:
-				Filename: sprites|UNSPISNB_STBL.ANI
-			4:
-				Filename: sprites|UNSPISNB_STB.ANI
-			5:
-				Filename: sprites|UNSPISNB_STBR.ANI
-			6:
-				Filename: sprites|UNSPISNB_STR.ANI
-			7:
-				Filename: sprites|UNSPISNB_STTR.ANI
+		Filename: bits/spiders_medium.png
 		Facings: 8
 	shoot:
-		Combine:
-			0:
-				Filename: sprites|UNSPISNB_ATT.ANI
-				Length: 2
-			1:
-				Filename: sprites|UNSPISNB_ATTL.ANI
-				Length: 2
-			2:
-				Filename: sprites|UNSPISNB_ATL.ANI
-				Length: 2
-			3:
-				Filename: sprites|UNSPISNB_ATBL.ANI
-				Length: 2
-			4:
-				Filename: sprites|UNSPISNB_ATB.ANI
-				Length: 2
-			5:
-				Filename: sprites|UNSPISNB_ATBR.ANI
-				Length: 2
-			6:
-				Filename: sprites|UNSPISNB_ATR.ANI
-				Length: 2
-			7:
-				Filename: sprites|UNSPISNB_ATTR.ANI
-				Length: 2
+		Filename: bits/spiders_medium.png
+		Start: 8
 		Length: 2
 		Facings: 8
 		Tick: 80
 	move:
-		Combine:
-			0:
-				Filename: sprites|UNSPISNB_WAT.ANI
-				Length: 3
-			1:
-				Filename: sprites|UNSPISNB_WATL.ANI
-				Length: 3
-			2:
-				Filename: sprites|UNSPISNB_WAL.ANI
-				Length: 3
-			3:
-				Filename: sprites|UNSPISNB_WABL.ANI
-				Length: 3
-			4:
-				Filename: sprites|UNSPISNB_WAB.ANI
-				Length: 3
-			5:
-				Filename: sprites|UNSPISNB_WABR.ANI
-				Length: 3
-			6:
-				Filename: sprites|UNSPISNB_WAR.ANI
-				Length: 3
-			7:
-				Filename: sprites|UNSPISNB_WATR.ANI
-				Length: 3
+		Filename: bits/spiders_medium.png
+		Start: 24
 		Length: 3
 		Tick: 80
 		Facings: 8
 	die:
-		Filename: sprites|UNSPISNB_DEAD.ANI
+		Filename: bits/spiders_medium.png
+		Start: 48
 		Length: 2
 		Tick: 9000
 		ZOffset: -5000
@@ -183,91 +61,30 @@ spiders_medium:
 		Filename: bits/icons.png
 		Start: 15
 	paralysis:
-		Filename: sprites|PARALYSIS.ANI
+		Filename: bits/PARALYSIS.png
 		Tick: 50
 		Length: 4
 		ZOffset: 1700
 
 spiders_heavy:
 	idle:
-		Combine:
-			0:
-				Filename: sprites|UNSPIRKB_STT.ANI
-			1:
-				Filename: sprites|UNSPIRKB_STTL.ANI
-			2:
-				Filename: sprites|UNSPIRKB_STL.ANI
-			3:
-				Filename: sprites|UNSPIRKB_STBL.ANI
-			4:
-				Filename: sprites|UNSPIRKB_STB.ANI
-			5:
-				Filename: sprites|UNSPIRKB_STBR.ANI
-			6:
-				Filename: sprites|UNSPIRKB_STR.ANI
-			7:
-				Filename: sprites|UNSPIRKB_STTR.ANI
+		Filename: bits/spiders_heavy.png
 		Facings: 8
 	shoot:
-		Combine:
-			0:
-				Filename: sprites|UNSPIRKB_ATT.ANI
-				Length: 2
-			1:
-				Filename: sprites|UNSPIRKB_ATTL.ANI
-				Length: 2
-			2:
-				Filename: sprites|UNSPIRKB_ATL.ANI
-				Length: 2
-			3:
-				Filename: sprites|UNSPIRKB_ATBL.ANI
-				Length: 2
-			4:
-				Filename: sprites|UNSPIRKB_ATB.ANI
-				Length: 2
-			5:
-				Filename: sprites|UNSPIRKB_ATBR.ANI
-				Length: 2
-			6:
-				Filename: sprites|UNSPIRKB_ATR.ANI
-				Length: 2
-			7:
-				Filename: sprites|UNSPIRKB_ATTR.ANI
-				Length: 2
+		Filename: bits/spiders_heavy.png
+		Start: 8
 		Length: 2
 		Facings: 8
 		Tick: 107
 	move:
-		Combine:
-			0:
-				Filename: sprites|UNSPIRKB_WAT.ANI
-				Length: 3
-			1:
-				Filename: sprites|UNSPIRKB_WATL.ANI
-				Length: 3
-			2:
-				Filename: sprites|UNSPIRKB_WAL.ANI
-				Length: 3
-			3:
-				Filename: sprites|UNSPIRKB_WABL.ANI
-				Length: 3
-			4:
-				Filename: sprites|UNSPIRKB_WAB.ANI
-				Length: 3
-			5:
-				Filename: sprites|UNSPIRKB_WABR.ANI
-				Length: 3
-			6:
-				Filename: sprites|UNSPIRKB_WAR.ANI
-				Length: 3
-			7:
-				Filename: sprites|UNSPIRKB_WATR.ANI
-				Length: 3
+		Filename: bits/spiders_heavy.png
+		Start: 24
 		Length: 3
 		Tick: 80
 		Facings: 8
 	die:
-		Filename: sprites|UNSPIRKB_DEAD.ANI
+		Filename: bits/spiders_heavy.png
+		Start: 48
 		Length: 2
 		Tick: 9000
 		ZOffset: -5000
@@ -278,7 +95,7 @@ spiders_heavy:
 		Filename: bits/icons.png
 		Start: 17
 	paralysis:
-		Filename: sprites|PARALYSIS.ANI
+		Filename: bits/PARALYSIS.png
 		Tick: 50
 		Length: 4
 		ZOffset: 1700

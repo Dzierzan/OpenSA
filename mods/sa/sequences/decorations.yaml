@@ -1,239 +1,239 @@
 plant_brown_mushroom_1:
 	idle:
-		Filename: sprites|OBBROWNM00.ANI
+		Filename: bits/plant_brown_mushroom_1.png
 		ZOffset: -500
 
 plant_brown_mushroom_2:
 	idle:
-		Filename: sprites|OBBROWNM01.ANI
+		Filename: bits/plant_brown_mushroom_2.png
 		ZOffset: -500
 
 plant_brown_mushroom_3:
 	idle:
-		Filename: sprites|OBBROWNM02.ANI
+		Filename: bits/plant_brown_mushroom_3.png
 		ZOffset: -500
 
 plant_cherry_flower_1:
 	idle:
-		Filename: sprites|OBCHERFL00.ANI
+		Filename: bits/plant_cherry_flower_1.png
 		ZOffset: -2000
 
 plant_cherry_flower_2:
 	idle:
-		Filename: sprites|OBCHERFL01.ANI
+		Filename: bits/plant_cherry_flower_2.png
 		ZOffset: -2000
 
 plant_cherry_flower_3:
 	idle:
-		Filename: sprites|OBCHERFL02.ANI
+		Filename: bits/plant_cherry_flower_3.png
 		ZOffset: -2000
 
 plant_choc_chip_1:
 	idle:
-		Filename: sprites|OBCHOCCH00.ANI
+		Filename: bits/plant_choc_chip_1.png
 		ZOffset: -2000
 
 plant_choc_chip_2:
 	idle:
-		Filename: sprites|OBCHOCCH01.ANI
+		Filename: bits/plant_choc_chip_2.png
 		ZOffset: -2000
 
 plant_choc_chip_3:
 	idle:
-		Filename: sprites|OBCHOCCH02.ANI
+		Filename: bits/plant_choc_chip_3.png
 		ZOffset: -2000
 
 plant_clover_1:
 	idle:
-		Filename: sprites|OBCLOVER00.ANI
+		Filename: bits/plant_clover_1.png
 		ZOffset: -500
 
 plant_clover_2:
 	idle:
-		Filename: sprites|OBCLOVER01.ANI
+		Filename: bits/plant_clover_2.png
 		ZOffset: -500
 
 plant_clover_3:
 	idle:
-		Filename: sprites|OBCLOVER02.ANI
+		Filename: bits/plant_clover_3.png
 		ZOffset: -500
 
 plant_desert_flower_1:
 	idle:
-		Filename: sprites|OBDESTFL00.ANI
+		Filename: bits/plant_desert_flower_1.png
 		ZOffset: -2000
 
 plant_desert_flower_2:
 	idle:
-		Filename: sprites|OBDESTFL01.ANI
+		Filename: bits/plant_desert_flower_2.png
 		ZOffset: -2000
 
 plant_desert_flower_3:
 	idle:
-		Filename: sprites|OBDESTFL02.ANI
+		Filename: bits/plant_desert_flower_3.png
 		ZOffset: -2000
 
 plant_flower_1:
 	idle:
-		Filename: sprites|OBFLOWER00.ANI
+		Filename: bits/plant_flower_1.png
 		ZOffset: -2000
 
 plant_flower_2:
 	idle:
-		Filename: sprites|OBFLOWER01.ANI
+		Filename: bits/plant_flower_2.png
 		ZOffset: -2000
 
 plant_flower_3:
 	idle:
-		Filename: sprites|OBFLOWER02.ANI
+		Filename: bits/plant_flower_3.png
 		ZOffset: -2000
 
 plant_broad_leaf_grass_1:
 	idle:
-		Filename: sprites|OBGRASSB00.ANI
+		Filename: bits/plant_broad_leaf_grass_1.png
 		ZOffset: -500
 
 plant_broad_leaf_grass_2:
 	idle:
-		Filename: sprites|OBGRASSB01.ANI
+		Filename: bits/plant_broad_leaf_grass_2.png
 		ZOffset: -500
 
 plant_broad_leaf_grass_3:
 	idle:
-		Filename: sprites|OBGRASSB02.ANI
+		Filename: bits/plant_broad_leaf_grass_3.png
 		ZOffset: -500
 
 plant_desert_grass_1:
 	idle:
-		Filename: sprites|OBGRASSD00.ANI
+		Filename: bits/plant_desert_grass_1.png
 		ZOffset: -500
 
 plant_desert_grass_2:
 	idle:
-		Filename: sprites|OBGRASSD01.ANI
+		Filename: bits/plant_desert_grass_2.png
 		ZOffset: -500
 
 plant_desert_grass_3:
 	idle:
-		Filename: sprites|OBGRASSD02.ANI
+		Filename: bits/plant_desert_grass_3.png
 		ZOffset: -500
 
 plant_gumnut_1:
 	idle:
-		Filename: sprites|OBGUMNUT00.ANI
+		Filename: bits/plant_gumnut_1.png
 		ZOffset: -500
 
 plant_gumnut_2:
 	idle:
-		Filename: sprites|OBGUMNUT01.ANI
+		Filename: bits/plant_gumnut_2.png
 		ZOffset: -500
 
 plant_gumnut_3:
 	idle:
-		Filename: sprites|OBGUMNUT02.ANI
+		Filename: bits/plant_gumnut_3.png
 		ZOffset: -500
 
 plant_jaffa_1:
 	idle:
-		Filename: sprites|OBJAFFA00.ANI
+		Filename: bits/plant_jaffa_1.png
 		ZOffset: -500
 
 plant_jaffa_2:
 	idle:
-		Filename: sprites|OBJAFFA01.ANI
+		Filename: bits/plant_jaffa_2.png
 		ZOffset: -500
 
 plant_jaffa_3:
 	idle:
-		Filename: sprites|OBJAFFA02.ANI
+		Filename: bits/plant_jaffa_3.png
 		ZOffset: -500
 
 plant_jelly_bean_1:
 	idle:
-		Filename: sprites|OBJELLYB00.ANI
+		Filename: bits/plant_jelly_bean_1.png
 		ZOffset: -500
 
 plant_jelly_bean_2:
 	idle:
-		Filename: sprites|OBJELLYB01.ANI
+		Filename: bits/plant_jelly_bean_2.png
 		ZOffset: -500
 
 plant_jelly_bean_3:
 	idle:
-		Filename: sprites|OBJELLYB02.ANI
+		Filename: bits/plant_jelly_bean_3.png
 		ZOffset: -500
 
 plant_moon_flower_1:
 	idle:
-		Filename: sprites|OBMOONFL00.ANI
+		Filename: bits/plant_moon_flower_1.png
 		ZOffset: -2000
 
 plant_moon_flower_2:
 	idle:
-		Filename: sprites|OBMOONFL01.ANI
+		Filename: bits/plant_moon_flower_2.png
 		ZOffset: -2000
 
 plant_moon_flower_3:
 	idle:
-		Filename: sprites|OBMOONFL02.ANI
+		Filename: bits/plant_moon_flower_3.png
 		ZOffset: -2000
 
 plant_moon_mushroom_1:
 	idle:
-		Filename: sprites|OBMUSHWH00.ANI
+		Filename: bits/plant_moon_mushroom_1.png
 		ZOffset: -500
 
 plant_moon_mushroom_2:
 	idle:
-		Filename: sprites|OBMUSHWH01.ANI
+		Filename: bits/plant_moon_mushroom_2.png
 		ZOffset: -500
 
 plant_moon_mushroom_3:
 	idle:
-		Filename: sprites|OBMUSHWH02.ANI
+		Filename: bits/plant_moon_mushroom_3.png
 		ZOffset: -500
 
 plant_serata_1:
 	idle:
-		Filename: sprites|OBSERATA00.ANI
+		Filename: bits/plant_serata_1.png
 		ZOffset: -500
 
 plant_serata_2:
 	idle:
-		Filename: sprites|OBSERATA01.ANI
+		Filename: bits/plant_serata_2.png
 		ZOffset: -500
 
 plant_serata_3:
 	idle:
-		Filename: sprites|OBSERATA02.ANI
+		Filename: bits/plant_serata_3.png
 		ZOffset: -500
 
 plant_smarty_1:
 	idle:
-		Filename: sprites|OBSMARTY00.ANI
+		Filename: bits/plant_smarty_1.png
 		ZOffset: -2000
 
 plant_smarty_2:
 	idle:
-		Filename: sprites|OBSMARTY01.ANI
+		Filename: bits/plant_smarty_2.png
 		ZOffset: -2000
 
 plant_smarty_3:
 	idle:
-		Filename: sprites|OBSMARTY02.ANI
+		Filename: bits/plant_smarty_3.png
 		ZOffset: -2000
 
 plant_toad_stool_1:
 	idle:
-		Filename: sprites|OBTOADST00.ANI
+		Filename: bits/plant_toad_stool_1.png
 		ZOffset: -500
 
 plant_toad_stool_2:
 	idle:
-		Filename: sprites|OBTOADST01.ANI
+		Filename: bits/plant_toad_stool_2.png
 		ZOffset: -500
 
 plant_toad_stool_3:
 	idle:
-		Filename: sprites|OBTOADST02.ANI
+		Filename: bits/plant_toad_stool_3.png
 		ZOffset: -500

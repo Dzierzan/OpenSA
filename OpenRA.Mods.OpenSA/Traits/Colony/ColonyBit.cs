@@ -23,8 +23,8 @@ namespace OpenRA.Mods.OpenSA.Traits.Colony
 		public readonly int MinLifetime = 500;
 		public readonly int MaxLifetime = 1000;
 		public readonly string CrushClass = "colony_bit";
-		public readonly string PickupSound = "sounds|COLONYPICKUP.SDF";
-		public readonly string TimeoutSound = "sounds|COLONYPICKUPTIMEOUT.SDF";
+		public readonly string PickupSound = "sa|bits/sounds/COLONYPICKUP.wav";
+		public readonly string TimeoutSound = "sa|bits/sounds/COLONYPICKUPTIMEOUT.wav";
 
 		public override object Create(ActorInitializer init)
 		{

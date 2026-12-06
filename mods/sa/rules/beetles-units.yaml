@@ -15,7 +15,7 @@ beetles_light:
 		Weapon: beetles_light
 		PauseOnCondition: paralyzed
 	WithLoopedAttackSound:
-		Report: sounds|MINIGUN.SDF
+		Report: sa|bits/sounds/MINIGUN.wav
 		Delay: 6
 	AutoTarget:
 		ScanRadius: 6

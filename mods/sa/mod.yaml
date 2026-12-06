@@ -5,35 +5,15 @@ Metadata:
 	Website: https://www.moddb.com/mods/opensa
 	WebIcon32: https://raw.githubusercontent.com/Dzierzan/OpenSA/master/packaging/artwork/icon_32x32.png
 
-PackageFormats: SdfPackage, DdfPackage
-
-FileSystem: ContentInstallerFileSystem
-	SystemPackages:
+FileSystem: DefaultFileSystem
+	Packages:
 		^EngineDir
 		$sa: sa
 		^EngineDir|mods/common: common
-		~^SupportDir|Content/sa/: content
 		sa|uibits
-	ContentPackages:
-		content|Sounds/Game.SDF: sounds
-		content|Sounds/Start.SDF: sounds_MENU
-		# Start.DDF is mounted without a name before Game.DDF, so that Game.DDF wins for duplicate file names.
-		content|Sprites/Start.DDF
-		content|Sprites/Game.DDF: sprites
-		# Below are mod-provided (system) packages that need to be loaded after the content packages so they can override content assets.
 		sa|bits
 		sa|bits/sounds
 		sa|bits/videos
-	RequiredContentFiles:
-		content|Sprites/Game.ANI
-		content|Sprites/Game.DDF
-		content|Sprites/Game.MIN
-		content|Sounds/Game.SDF
-		content|Sprites/Start.ANI
-		content|Sprites/Start.DDF
-		content|Sprites/Start.MIN
-		content|Sounds/Start.SDF
-	ContentInstallerMod: sacontent
 
 MapFolders:
 	sa|maps: System
@@ -173,8 +153,8 @@ ChromeLayout:
 	common|chrome/text-notifications.yaml
 
 AssetBrowser:
-	AudioExtensions: .wav, .SDF
-	SpriteExtensions: .png, .ANI
+	AudioExtensions: .wav
+	SpriteExtensions: .png
 	VideoExtensions: .vqa
 
 WebServices:
@@ -268,9 +248,9 @@ MapGrid:
 
 SupportsMapsFrom: sa
 
-SoundFormats: Sdf, Wav
+SoundFormats: Wav
 
-SpriteFormats: Ani, Ddf, PngSheet
+SpriteFormats: PngSheet
 
 VideoFormats: Vqa
 

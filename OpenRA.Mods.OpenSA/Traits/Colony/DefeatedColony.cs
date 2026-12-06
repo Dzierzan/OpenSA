@@ -36,8 +36,8 @@ namespace OpenRA.Mods.OpenSA.Traits.Colony
 		[WeaponReference]
 		public readonly string Explode = "dieBuilding";
 
-		public readonly string CaptureSound = "sounds|POWERUP.SDF";
-		public readonly string ColonyExplosionSound = "sounds|COLONYEXPLODE.SDF";
+		public readonly string CaptureSound = "sa|bits/sounds/POWERUP.wav";
+		public readonly string ColonyExplosionSound = "sa|bits/sounds/COLONYEXPLODE.wav";
 
 		[ActorReference(typeof(ColonyInfo))]
 		public readonly string SpawnsActor = "Colony";

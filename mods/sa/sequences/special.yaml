@@ -29,7 +29,7 @@ slapfighter:
 		Filename: bits/icons.png
 		Start: 31
 	paralysis:
-		Filename: sprites|PARALYSIS.ANI
+		Filename: bits/PARALYSIS.png
 		Tick: 50
 		Length: 4
 		ZOffset: 1700
@@ -63,7 +63,7 @@ spacefighter:
 		Filename: bits/icons.png
 		Start: 33
 	paralysis:
-		Filename: sprites|PARALYSIS.ANI
+		Filename: bits/PARALYSIS.png
 		Tick: 50
 		Length: 4
 		ZOffset: 1700

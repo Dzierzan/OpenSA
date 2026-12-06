@@ -1,7 +1,7 @@
 ^Palettes:
-	PaletteFromDdf@OpenSA:
+	PaletteFromPng@OpenSA:
 		Name: OpenSA
-		Filename: OpenSA.PAL
+		Filename: bits/OpenSA.png
 		CursorPalette: true
 	OverlayPlayerColorPalette@player-blue:
 		BasePalette: OpenSA
@@ -15,18 +15,18 @@
 		BasePalette: OpenSA
 		AllowModifiers: false
 		RemapIndex: 8, 9, 22, 28, 29, 30, 31, 32, 47, 49, 50, 51, 95, 105, 110, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 147, 236, 241
-	PaletteFromDdf@chrome:
+	PaletteFromPng@chrome:
 		Name: chrome
-		Filename: OpenSA.PAL
-	PaletteFromDdf@terrain:
+		Filename: bits/OpenSA.png
+	PaletteFromPng@terrain:
 		Name: terrain
-		Filename: OpenSA.PAL
-	PaletteFromDdf@moveflash:
+		Filename: bits/OpenSA.png
+	PaletteFromPng@moveflash:
 		Name: moveflash
-		Filename: OpenSA.PAL
-	PaletteFromDdf@effect:
+		Filename: bits/OpenSA.png
+	PaletteFromPng@effect:
 		Name: effect
-		Filename: OpenSA.PAL
+		Filename: bits/OpenSA.png
 	PaletteFromPng@shroud:
 		Name: shroud
 		Filename: bits/palette.png

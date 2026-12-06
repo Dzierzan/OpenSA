@@ -2,7 +2,7 @@ spiders_colony:
 	ValidTargets: Ground, Paralyzed, Water, Air, Colony
 	Range: 13c0
 	ReloadDelay: 25
-	Report: sounds|SNIPERFIRE.SDF
+	Report: sa|bits/sounds/SNIPERFIRE.wav
 	Projectile: InstantHit
 		Inaccuracy: 0c256
 	Warhead@Damage: SpreadDamage

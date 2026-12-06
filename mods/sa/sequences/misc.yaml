@@ -42,28 +42,31 @@ moveflsh:
 
 colony_bit1:
 	idle:
-		Filename: sprites|COLONYPICKUPA.ANI
+		Filename: bits/colonybits.png
 		Tick: 100
 		Length: 7
 		ZOffset: -900
 
 colony_bit2:
 	idle:
-		Filename: sprites|COLONYPICKUPB.ANI
+		Filename: bits/colonybits.png
+		Start: 8
 		Tick: 100
 		Length: 7
 		ZOffset: -900
 
 colony_bit3:
 	idle:
-		Filename: sprites|COLONYPICKUPC.ANI
+		Filename: bits/colonybits.png
+		Start: 16
 		Tick: 100
 		Length: 7
 		ZOffset: -900
 
 colony_bit4:
 	idle:
-		Filename: sprites|COLONYPICKUPD.ANI
+		Filename: bits/colonybits.png
+		Start: 24
 		Tick: 100
 		Length: 7
 		ZOffset: -900
@@ -141,27 +144,7 @@ green_colony_bit_small4:
 
 pips:
 	groups:
-		Combine:
-			0:
-				Filename: sprites|NUMBER1.ANI
-			1:
-				Filename: sprites|NUMBER2.ANI
-			2:
-				Filename: sprites|NUMBER3.ANI
-			3:
-				Filename: sprites|NUMBER4.ANI
-			4:
-				Filename: sprites|NUMBER5.ANI
-			5:
-				Filename: sprites|NUMBER6.ANI
-			6:
-				Filename: sprites|NUMBER7.ANI
-			7:
-				Filename: sprites|NUMBER8.ANI
-			8:
-				Filename: sprites|NUMBER9.ANI
-			9:
-				Filename: sprites|NUMBER0.ANI
+		Filename: bits/pips.png
 		Length: 10
 
 rallypoint:

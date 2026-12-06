@@ -2,7 +2,7 @@ beetles_colony:
 	ValidTargets: Ground, Paralyzed, Water, Air, Colony
 	ReloadDelay: 30
 	Range: 12c0
-	Report: sounds|CANNON.SDF
+	Report: sa|bits/sounds/CANNON.wav
 	Projectile: Bullet
 		Speed: 562
 		Inaccuracy: 1000
@@ -15,5 +15,5 @@ beetles_colony:
 	Warhead@Effect: CreateEffect
 		Image: explosions
 		Explosions: big_explosion_2
-		ImpactSounds: sounds|EXPLOSION2.SDF
+		ImpactSounds: sa|bits/sounds/EXPLOSION2.wav
 		ValidTargets: Ground, Air, Paralyzed, Water, Colony

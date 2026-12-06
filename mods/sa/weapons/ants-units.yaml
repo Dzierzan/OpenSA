@@ -30,14 +30,14 @@ ants_medium:
 	Warhead@Effect: CreateEffect
 		Image: explosions
 		Explosions: medium_explosion
-		ImpactSounds: sounds|EXPLOSION1.SDF
+		ImpactSounds: sa|bits/sounds/EXPLOSION1.wav
 		ValidTargets: Ground, Air, Paralyzed, Water, Colony
 
 ants_heavy:
 	ValidTargets: Ground, Paralyzed, Water, Air, Colony
 	Range: 9c0
 	ReloadDelay: 55
-	Report: sounds|ROCKETLAUNCH.SDF
+	Report: sa|bits/sounds/ROCKETLAUNCH.wav
 	Projectile: Bullet
 		Speed: 350
 		Blockable: false
@@ -52,5 +52,5 @@ ants_heavy:
 	Warhead@Effect: CreateEffect
 		Image: explosions
 		Explosions: big_explosion_2
-		ImpactSounds: sounds|EXPLOSION3.SDF
+		ImpactSounds: sa|bits/sounds/EXPLOSION3.wav
 		ValidTargets: Ground, Air, Paralyzed, Water, Colony

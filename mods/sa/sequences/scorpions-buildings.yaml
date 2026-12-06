@@ -1,80 +1,19 @@
 scorpions_colony:
 	idle-overlay:
-		Filename: sprites|STCLYSCB_COLONY.ANI
+		Filename: bits/scorpions_colony.png
 		ZOffset: 2500
 	idle:
-		Filename: sprites|STCLYSCB_COLONYBASE.ANI
+		Filename: bits/scorpions_colony.png
+		Start: 1
 		ZOffset: -100
 	turret:
-		Combine:
-			0:
-				Filename: sprites|STCLYSCR_WNORMALT.ANI
-			1:
-				Filename: sprites|STCLYSCR_WNORMALT2.ANI
-			2:
-				Filename: sprites|STCLYSCR_WNORMALTL.ANI
-			3:
-				Filename: sprites|STCLYSCR_WNORMALTL2.ANI
-			4:
-				Filename: sprites|STCLYSCR_WNORMALL.ANI
-			5:
-				Filename: sprites|STCLYSCR_WNORMALL2.ANI
-			6:
-				Filename: sprites|STCLYSCR_WNORMALBL.ANI
-			7:
-				Filename: sprites|STCLYSCR_WNORMALBL2.ANI
-			8:
-				Filename: sprites|STCLYSCR_WNORMALB.ANI
-			9:
-				Filename: sprites|STCLYSCR_WNORMALB2.ANI
-			10:
-				Filename: sprites|STCLYSCR_WNORMALBR.ANI
-			11:
-				Filename: sprites|STCLYSCR_WNORMALBR2.ANI
-			12:
-				Filename: sprites|STCLYSCR_WNORMALR.ANI
-			13:
-				Filename: sprites|STCLYSCR_WNORMALR2.ANI
-			14:
-				Filename: sprites|STCLYSCR_WNORMALTR.ANI
-			15:
-				Filename: sprites|STCLYSCR_WNORMALTR2.ANI
+		Filename: bits/scorpions_colony_turret.png
 		Facings: 16
 		ZOffset: 2600
 	shoot:
-		Combine:
-			0:
-				Filename: sprites|STCLYSCR_WFIRET.ANI
-			1:
-				Filename: sprites|STCLYSCR_WFIRET2.ANI
-			2:
-				Filename: sprites|STCLYSCR_WFIRETL.ANI
-			3:
-				Filename: sprites|STCLYSCR_WFIRETL2.ANI
-			4:
-				Filename: sprites|STCLYSCR_WFIREL.ANI
-			5:
-				Filename: sprites|STCLYSCR_WFIREL2.ANI
-			6:
-				Filename: sprites|STCLYSCR_WFIREBL.ANI
-			7:
-				Filename: sprites|STCLYSCR_WFIREBL2.ANI
-			8:
-				Filename: sprites|STCLYSCR_WFIREB.ANI
-			9:
-				Filename: sprites|STCLYSCR_WFIREB2.ANI
-			10:
-				Filename: sprites|STCLYSCR_WFIREBR.ANI
-			11:
-				Filename: sprites|STCLYSCR_WFIREBR2.ANI
-			12:
-				Filename: sprites|STCLYSCR_WFIRER.ANI
-			13:
-				Filename: sprites|STCLYSCR_WFIRER2.ANI
-			14:
-				Filename: sprites|STCLYSCR_WFIRETR.ANI
-			15:
-				Filename: sprites|STCLYSCR_WFIRETR2.ANI
+		Filename: bits/scorpions_colony_turret.png
+		Start: 16
+		Stride: 2
 		Facings: 16
 		Tick: 160
 		ZOffset: 2600
@@ -89,75 +28,13 @@ scorpions_colony_turret:
 		Start: 1
 		ZOffset: -100
 	turret:
-		Combine:
-			0:
-				Filename: sprites|STCLYSCR_WNORMALT.ANI
-			1:
-				Filename: sprites|STCLYSCR_WNORMALT2.ANI
-			2:
-				Filename: sprites|STCLYSCR_WNORMALTL.ANI
-			3:
-				Filename: sprites|STCLYSCR_WNORMALTL2.ANI
-			4:
-				Filename: sprites|STCLYSCR_WNORMALL.ANI
-			5:
-				Filename: sprites|STCLYSCR_WNORMALL2.ANI
-			6:
-				Filename: sprites|STCLYSCR_WNORMALBL.ANI
-			7:
-				Filename: sprites|STCLYSCR_WNORMALBL2.ANI
-			8:
-				Filename: sprites|STCLYSCR_WNORMALB.ANI
-			9:
-				Filename: sprites|STCLYSCR_WNORMALB2.ANI
-			10:
-				Filename: sprites|STCLYSCR_WNORMALBR.ANI
-			11:
-				Filename: sprites|STCLYSCR_WNORMALBR2.ANI
-			12:
-				Filename: sprites|STCLYSCR_WNORMALR.ANI
-			13:
-				Filename: sprites|STCLYSCR_WNORMALR2.ANI
-			14:
-				Filename: sprites|STCLYSCR_WNORMALTR.ANI
-			15:
-				Filename: sprites|STCLYSCR_WNORMALTR2.ANI
+		Filename: bits/scorpions_colony_turret.png
 		Facings: 16
 		ZOffset: 1256
 	shoot:
-		Combine:
-			0:
-				Filename: sprites|STCLYSCR_WFIRET.ANI
-			1:
-				Filename: sprites|STCLYSCR_WFIRET2.ANI
-			2:
-				Filename: sprites|STCLYSCR_WFIRETL.ANI
-			3:
-				Filename: sprites|STCLYSCR_WFIRETL2.ANI
-			4:
-				Filename: sprites|STCLYSCR_WFIREL.ANI
-			5:
-				Filename: sprites|STCLYSCR_WFIREL2.ANI
-			6:
-				Filename: sprites|STCLYSCR_WFIREBL.ANI
-			7:
-				Filename: sprites|STCLYSCR_WFIREBL2.ANI
-			8:
-				Filename: sprites|STCLYSCR_WFIREB.ANI
-			9:
-				Filename: sprites|STCLYSCR_WFIREB2.ANI
-			10:
-				Filename: sprites|STCLYSCR_WFIREBR.ANI
-			11:
-				Filename: sprites|STCLYSCR_WFIREBR2.ANI
-			12:
-				Filename: sprites|STCLYSCR_WFIRER.ANI
-			13:
-				Filename: sprites|STCLYSCR_WFIRER2.ANI
-			14:
-				Filename: sprites|STCLYSCR_WFIRETR.ANI
-			15:
-				Filename: sprites|STCLYSCR_WFIRETR2.ANI
+		Filename: bits/scorpions_colony_turret.png
+		Start: 16
+		Stride: 2
 		Facings: 16
 		Tick: 160
 		ZOffset: 1256

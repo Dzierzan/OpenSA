@@ -18,7 +18,7 @@ namespace OpenRA.Mods.OpenSA.Traits.Colony
 {
 	public class ColonyInfo : TraitInfo
 	{
-		public readonly string LostSound = "sounds|POWERDOWN.SDF";
+		public readonly string LostSound = "sa|bits/sounds/POWERDOWN.wav";
 
 		[ActorReference(typeof(DefeatedColonyInfo))]
 		public readonly string SpawnsActor = "UnclaimedColony";

@@ -10,9 +10,9 @@ Speech:
 	Notifications:
 		UnitReady: empty.wav
 			RateLimit: 10000
-		Building: sounds|PRODUCTIONCHANGE.SDF
+		Building: sa|bits/sounds/PRODUCTIONCHANGE.wav
 			RateLimit: 500
-		CancelledAudio: sounds_MENU|SELECT.SDF
+		CancelledAudio: sa|bits/sounds/SELECT.wav
 		StartGame:
 		GameLoaded:
 		GameSaved:

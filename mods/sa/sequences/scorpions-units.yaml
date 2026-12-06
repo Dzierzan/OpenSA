@@ -1,83 +1,22 @@
 scorpions_light:
 	idle:
-		Combine:
-			0:
-				Filename: sprites|UNSCOSAB_STT.ANI
-			1:
-				Filename: sprites|UNSCOSAB_STTL.ANI
-			2:
-				Filename: sprites|UNSCOSAB_STL.ANI
-			3:
-				Filename: sprites|UNSCOSAB_STBL.ANI
-			4:
-				Filename: sprites|UNSCOSAB_STB.ANI
-			5:
-				Filename: sprites|UNSCOSAB_STBR.ANI
-			6:
-				Filename: sprites|UNSCOSAB_STR.ANI
-			7:
-				Filename: sprites|UNSCOSAB_STTR.ANI
+		Filename: bits/scorpions_light.png
 		Facings: 8
 	shoot:
-		Combine:
-			0:
-				Filename: sprites|UNSCOSAB_ATT.ANI
-				Length: 2
-			1:
-				Filename: sprites|UNSCOSAB_ATTL.ANI
-				Length: 2
-			2:
-				Filename: sprites|UNSCOSAB_ATL.ANI
-				Length: 2
-			3:
-				Filename: sprites|UNSCOSAB_ATBL.ANI
-				Length: 2
-			4:
-				Filename: sprites|UNSCOSAB_ATB.ANI
-				Length: 2
-			5:
-				Filename: sprites|UNSCOSAB_ATBR.ANI
-				Length: 2
-			6:
-				Filename: sprites|UNSCOSAB_ATR.ANI
-				Length: 2
-			7:
-				Filename: sprites|UNSCOSAB_ATTR.ANI
-				Length: 2
+		Filename: bits/scorpions_light.png
+		Start: 8
 		Length: 2
 		Facings: 8
 		Tick: 213
 	move:
-		Combine:
-			0:
-				Filename: sprites|UNSCOSAB_WAT.ANI
-				Length: 3
-			1:
-				Filename: sprites|UNSCOSAB_WATL.ANI
-				Length: 3
-			2:
-				Filename: sprites|UNSCOSAB_WAL.ANI
-				Length: 3
-			3:
-				Filename: sprites|UNSCOSAB_WABL.ANI
-				Length: 3
-			4:
-				Filename: sprites|UNSCOSAB_WAB.ANI
-				Length: 3
-			5:
-				Filename: sprites|UNSCOSAB_WABR.ANI
-				Length: 3
-			6:
-				Filename: sprites|UNSCOSAB_WAR.ANI
-				Length: 3
-			7:
-				Filename: sprites|UNSCOSAB_WATR.ANI
-				Length: 3
+		Filename: bits/scorpions_light.png
+		Start: 24
 		Length: 3
 		Tick: 80
 		Facings: 8
 	die:
-		Filename: sprites|UNSCOSAB_DEAD.ANI
+		Filename: bits/scorpions_light.png
+		Start: 48
 		Length: 2
 		Tick: 9000
 		ZOffset: -5000
@@ -88,91 +27,30 @@ scorpions_light:
 		Filename: bits/icons.png
 		Start: 25
 	paralysis:
-		Filename: sprites|PARALYSIS.ANI
+		Filename: bits/PARALYSIS.png
 		Tick: 50
 		Length: 4
 		ZOffset: 1700
 
 scorpions_medium:
 	idle:
-		Combine:
-			0:
-				Filename: sprites|UNSCOSGB_STT.ANI
-			1:
-				Filename: sprites|UNSCOSGB_STTL.ANI
-			2:
-				Filename: sprites|UNSCOSGB_STL.ANI
-			3:
-				Filename: sprites|UNSCOSGB_STBL.ANI
-			4:
-				Filename: sprites|UNSCOSGB_STB.ANI
-			5:
-				Filename: sprites|UNSCOSGB_STBR.ANI
-			6:
-				Filename: sprites|UNSCOSGB_STR.ANI
-			7:
-				Filename: sprites|UNSCOSGB_STTR.ANI
+		Filename: bits/scorpions_medium.png
 		Facings: 8
 	shoot:
-		Combine:
-			0:
-				Filename: sprites|UNSCOSGB_ATT.ANI
-				Length: 2
-			1:
-				Filename: sprites|UNSCOSGB_ATTL.ANI
-				Length: 2
-			2:
-				Filename: sprites|UNSCOSGB_ATL.ANI
-				Length: 2
-			3:
-				Filename: sprites|UNSCOSGB_ATBL.ANI
-				Length: 2
-			4:
-				Filename: sprites|UNSCOSGB_ATB.ANI
-				Length: 2
-			5:
-				Filename: sprites|UNSCOSGB_ATBR.ANI
-				Length: 2
-			6:
-				Filename: sprites|UNSCOSGB_ATR.ANI
-				Length: 2
-			7:
-				Filename: sprites|UNSCOSGB_ATTR.ANI
-				Length: 2
+		Filename: bits/scorpions_medium.png
+		Start: 8
 		Length: 2
 		Facings: 8
 		Tick: 107
 	move:
-		Combine:
-			0:
-				Filename: sprites|UNSCOSGB_WAT.ANI
-				Length: 3
-			1:
-				Filename: sprites|UNSCOSGB_WATL.ANI
-				Length: 3
-			2:
-				Filename: sprites|UNSCOSGB_WAL.ANI
-				Length: 3
-			3:
-				Filename: sprites|UNSCOSGB_WABL.ANI
-				Length: 3
-			4:
-				Filename: sprites|UNSCOSGB_WAB.ANI
-				Length: 3
-			5:
-				Filename: sprites|UNSCOSGB_WABR.ANI
-				Length: 3
-			6:
-				Filename: sprites|UNSCOSGB_WAR.ANI
-				Length: 3
-			7:
-				Filename: sprites|UNSCOSGB_WATR.ANI
-				Length: 3
+		Filename: bits/scorpions_medium.png
+		Start: 24
 		Length: 3
 		Tick: 80
 		Facings: 8
 	die:
-		Filename: sprites|UNSCOSGB_DEAD.ANI
+		Filename: bits/scorpions_medium.png
+		Start: 48
 		Length: 2
 		Tick: 9000
 		ZOffset: -5000
@@ -183,91 +61,30 @@ scorpions_medium:
 		Filename: bits/icons.png
 		Start: 27
 	paralysis:
-		Filename: sprites|PARALYSIS.ANI
+		Filename: bits/PARALYSIS.png
 		Tick: 50
 		Length: 4
 		ZOffset: 1700
 
 scorpions_heavy:
 	idle:
-		Combine:
-			0:
-				Filename: sprites|UNSCOSTG_STT.ANI
-			1:
-				Filename: sprites|UNSCOSTG_STTL.ANI
-			2:
-				Filename: sprites|UNSCOSTG_STL.ANI
-			3:
-				Filename: sprites|UNSCOSTG_STBL.ANI
-			4:
-				Filename: sprites|UNSCOSTG_STB.ANI
-			5:
-				Filename: sprites|UNSCOSTG_STBR.ANI
-			6:
-				Filename: sprites|UNSCOSTG_STR.ANI
-			7:
-				Filename: sprites|UNSCOSTG_STTR.ANI
+		Filename: bits/scorpions_heavy.png
 		Facings: 8
 	shoot:
-		Combine:
-			0:
-				Filename: sprites|UNSCOSTG_ATT.ANI
-				Length: 2
-			1:
-				Filename: sprites|UNSCOSTG_ATTL.ANI
-				Length: 2
-			2:
-				Filename: sprites|UNSCOSTG_ATL.ANI
-				Length: 2
-			3:
-				Filename: sprites|UNSCOSTG_ATBL.ANI
-				Length: 2
-			4:
-				Filename: sprites|UNSCOSTG_ATB.ANI
-				Length: 2
-			5:
-				Filename: sprites|UNSCOSTG_ATBR.ANI
-				Length: 2
-			6:
-				Filename: sprites|UNSCOSTG_ATR.ANI
-				Length: 2
-			7:
-				Filename: sprites|UNSCOSTG_ATTR.ANI
-				Length: 2
+		Filename: bits/scorpions_heavy.png
+		Start: 8
 		Length: 2
 		Facings: 8
 		Tick: 107
 	move:
-		Combine:
-			0:
-				Filename: sprites|UNSCOSTG_WAT.ANI
-				Length: 3
-			1:
-				Filename: sprites|UNSCOSTG_WATL.ANI
-				Length: 3
-			2:
-				Filename: sprites|UNSCOSTG_WAL.ANI
-				Length: 3
-			3:
-				Filename: sprites|UNSCOSTG_WABL.ANI
-				Length: 3
-			4:
-				Filename: sprites|UNSCOSTG_WAB.ANI
-				Length: 3
-			5:
-				Filename: sprites|UNSCOSTG_WABR.ANI
-				Length: 3
-			6:
-				Filename: sprites|UNSCOSTG_WAR.ANI
-				Length: 3
-			7:
-				Filename: sprites|UNSCOSTG_WATR.ANI
-				Length: 3
+		Filename: bits/scorpions_heavy.png
+		Start: 24
 		Length: 3
 		Tick: 80
 		Facings: 8
 	die:
-		Filename: sprites|UNSCOSTG_DEAD.ANI
+		Filename: bits/scorpions_heavy.png
+		Start: 48
 		Length: 2
 		Tick: 9000
 		ZOffset: -5000
@@ -278,7 +95,7 @@ scorpions_heavy:
 		Filename: bits/icons.png
 		Start: 29
 	paralysis:
-		Filename: sprites|PARALYSIS.ANI
+		Filename: bits/PARALYSIS.png
 		Tick: 50
 		Length: 4
 		ZOffset: 1700

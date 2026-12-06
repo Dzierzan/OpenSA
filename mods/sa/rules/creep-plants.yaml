@@ -188,7 +188,7 @@ freckle:
 	Health:
 		HP: 50000
 	WithLoopedAttackSound:
-		Report: sounds|FRECKLEFIRE.SDF
+		Report: sa|bits/sounds/FRECKLEFIRE.wav
 		Delay: 20
 	AttackVortex@1:
 		Armaments: primary, secondary, tertiary

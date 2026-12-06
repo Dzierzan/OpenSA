@@ -83,7 +83,7 @@
 		MaxRange: 10
 		ResurrectHealth: 25
 		Weapon: colony_bit
-		CaptureSound: sounds|POWERUP.SDF
+		CaptureSound: sa|bits/sounds/POWERUP.wav
 	CustomAppearsOnRadar:
 	RadarColorFromFaction:
 	Targetable:
