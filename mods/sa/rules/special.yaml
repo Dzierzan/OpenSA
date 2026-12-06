@@ -192,6 +192,7 @@ productionbooster:
 		StartIfBelow: 100
 	-Production:
 	-ProductionQueue:
+	-ProductionCompleteSound:
 	-RallyPoint:
 	-CustomAppearsOnRadar:
 
@@ -267,6 +268,7 @@ firepowerbooster:
 		StartIfBelow: 100
 	-Production:
 	-ProductionQueue:
+	-ProductionCompleteSound:
 	-RallyPoint:
 	-CustomAppearsOnRadar:
 

@@ -51,6 +51,8 @@
 		QueuedAudio: Building
 		CancelledAudio: CancelledAudio
 		DisallowPaused: true
+	ProductionCompleteSound:
+		Sound: sa|bits/sounds/PRODUCTIONCOMPLETE.wav
 	RallyPoint:
 		Cursor: move
 		Path: 5,5
