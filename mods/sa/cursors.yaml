@@ -11,6 +11,16 @@ Cursors:
 			X: 0
 			Y: 0
 	bits/cursors.png: OpenSA
+		ingame-default-minimap:
+			Start: 58
+			X: 0
+			Y: 0
+	bits/cursors.png: OpenSA
+		ingame-select-minimap:
+			Start: 59
+			X: 0
+			Y: 0
+	bits/cursors.png: OpenSA
 		default:
 			Start: 58
 			X: 0

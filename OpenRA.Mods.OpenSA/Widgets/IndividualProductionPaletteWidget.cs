@@ -554,13 +554,5 @@ namespace OpenRA.Mods.OpenSA.Widgets
 
 			Game.Renderer.DisableAntialiasingFilter();
 		}
-
-		public override string GetCursor(int2 pos)
-		{
-			var icon = icons.Where(i => i.Key.Contains(pos))
-				.Select(i => i.Value).FirstOrDefault();
-
-			return icon != null ? base.GetCursor(pos) : null;
-		}
 	}
 }

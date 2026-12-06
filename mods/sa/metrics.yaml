@@ -8,5 +8,5 @@ Metrics:
 	WidgetDefaultCursor: default
 	WidgetSelectCursor: select
 	DefaultCursor: default
-	IngameSelectCursor: ingame-select
-	IngameDefaultCursor: ingame-default
+	WorldSelectCursor: ingame-select
+	WorldDefaultCursor: ingame-default

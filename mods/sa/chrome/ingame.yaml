@@ -38,7 +38,7 @@ Container@INGAME_ROOT:
 					Font: Bold
 					Align: Center
 					Contrast: true
-				WorldInteractionController@INTERACTION_CONTROLLER:
+				CustomWorldInteractionController@INTERACTION_CONTROLLER:
 					Width: WINDOW_WIDTH
 					Height: WINDOW_HEIGHT
 				ViewportController:
