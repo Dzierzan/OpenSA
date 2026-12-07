@@ -10,7 +10,6 @@ scorpions_colony:
 		Filename: bits/scorpions_colony_turret.png
 		Facings: 16
 		ZOffset: 2600
-		Offset: -1,0
 	shoot:
 		Filename: bits/scorpions_colony_turret.png
 		Start: 16
@@ -18,7 +17,6 @@ scorpions_colony:
 		Facings: 16
 		Tick: 160
 		ZOffset: 2600
-		Offset: -1,0
 
 scorpions_colony_turret:
 	idle-overlay:
@@ -33,7 +31,6 @@ scorpions_colony_turret:
 		Filename: bits/scorpions_colony_turret.png
 		Facings: 16
 		ZOffset: 1256
-		Offset: -1,0
 	shoot:
 		Filename: bits/scorpions_colony_turret.png
 		Start: 16
@@ -41,7 +38,6 @@ scorpions_colony_turret:
 		Facings: 16
 		Tick: 160
 		ZOffset: 1256
-		Offset: -1,0
 
 scorpions_colony_turret_small:
 	idle-overlay:
@@ -57,11 +53,9 @@ scorpions_colony_turret_small:
 		Start: 2
 		Facings: 16
 		ZOffset: 1256
-		Offset: -1,0
 	shoot:
 		Filename: bits/ScorpionsColonyTurretSmall.png
 		Start: 18
 		Facings: 16
 		Tick: 160
 		ZOffset: 1256
-		Offset: -1,0
