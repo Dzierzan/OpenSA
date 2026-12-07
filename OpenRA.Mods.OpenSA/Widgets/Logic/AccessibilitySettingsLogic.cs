@@ -21,6 +21,7 @@ namespace OpenRA.Mods.OpenSA.Widgets.Logic
 	{
 		public bool PlayMissionStartVideo = true;
 		public bool PlayMissionWinVideo = true;
+		public bool ShowControlStats = true;
 	}
 
 	public class AccessibilitySettingsLogic : ChromeLogic
@@ -40,6 +41,7 @@ namespace OpenRA.Mods.OpenSA.Widgets.Logic
 
 			SettingsUtils.BindCheckboxPref(panel, "MISSION_START_VIDEO_CHECKBOX", accessibilitySettings, nameof(AccessibilitySettings.PlayMissionStartVideo));
 			SettingsUtils.BindCheckboxPref(panel, "MISSION_WIN_VIDEO_CHECKBOX", accessibilitySettings, nameof(AccessibilitySettings.PlayMissionWinVideo));
+			SettingsUtils.BindCheckboxPref(panel, "CONTROL_STATS_CHECKBOX", accessibilitySettings, nameof(AccessibilitySettings.ShowControlStats));
 
 			SettingsUtils.AdjustSettingsScrollPanelLayout(scrollPanel);
 
@@ -53,6 +55,7 @@ namespace OpenRA.Mods.OpenSA.Widgets.Logic
 			{
 				accessibilitySettings.PlayMissionStartVideo = defaults.PlayMissionStartVideo;
 				accessibilitySettings.PlayMissionWinVideo = defaults.PlayMissionWinVideo;
+				accessibilitySettings.ShowControlStats = defaults.ShowControlStats;
 			};
 		}
 	}

@@ -45,3 +45,29 @@ Container@ACCESSIBILITY_PANEL:
 									Height: 20
 									Font: Regular
 									Text: checkbox-mission-win-video
+				Background@INTERFACE_SECTION_HEADER:
+					X: 5
+					Width: PARENT_WIDTH - 24 - 10
+					Height: 13
+					Background: separator
+					ClickThrough: True
+					Children:
+						Label@LABEL:
+							Width: PARENT_WIDTH
+							Height: PARENT_HEIGHT
+							Font: TinyBold
+							Align: Center
+							Text: label-interface-section-header
+				Container@INTERFACE_ROW:
+					Width: PARENT_WIDTH - 24
+					Height: 20
+					Children:
+						Container@CONTROL_STATS_CHECKBOX_CONTAINER:
+							X: 10
+							Width: PARENT_WIDTH / 2 - 20
+							Children:
+								Checkbox@CONTROL_STATS_CHECKBOX:
+									Width: PARENT_WIDTH
+									Height: 20
+									Font: Regular
+									Text: checkbox-control-stats

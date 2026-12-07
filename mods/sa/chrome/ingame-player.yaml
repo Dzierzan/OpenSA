@@ -12,6 +12,89 @@ Container@PLAYER_WIDGETS:
 			CombineWithGroupKeyPrefix: ControlGroupCombineWith
 			JumpToGroupKeyPrefix: ControlGroupJumpTo
 		LogicTicker@SIDEBAR_TICKER:
+		Container@CONTROL_STATS_ROOT:
+			Logic: ControlStatsLogic
+				ProductionBooster: productionbooster
+				FirepowerBooster: firepowerbooster
+				BonusPerBooster: 10
+				MaxBoosters: 10
+				LineHeight: 20
+				IgnoredOwners: Creeps
+			X: 10
+			Y: 10
+			Width: 350
+			Height: 120
+			Children:
+				Label@PRODUCTION_BONUS:
+					Width: PARENT_WIDTH
+					Height: 18
+					Font: Regular
+					Contrast: true
+				Label@FIREPOWER_BONUS:
+					Width: PARENT_WIDTH
+					Height: 18
+					Font: Regular
+					Contrast: true
+				Label@HEADER:
+					Width: PARENT_WIDTH
+					Height: 18
+					Font: Regular
+					Contrast: true
+					Text: label-control-stats-header
+				Container@COLONIES_ROW:
+					X: 12
+					Width: PARENT_WIDTH - 12
+					Height: 18
+					Children:
+						Label@PERCENT:
+							Width: 36
+							Height: PARENT_HEIGHT
+							Font: Regular
+							Align: Right
+							Contrast: true
+						Label@TEXT:
+							X: 40
+							Width: PARENT_WIDTH - 40
+							Height: PARENT_HEIGHT
+							Font: Regular
+							Contrast: true
+							Text: label-control-stats-colonies
+				Container@BOOSTERS_ROW:
+					X: 12
+					Width: PARENT_WIDTH - 12
+					Height: 18
+					Children:
+						Label@PERCENT:
+							Width: 36
+							Height: PARENT_HEIGHT
+							Font: Regular
+							Align: Right
+							Contrast: true
+						Label@TEXT:
+							X: 40
+							Width: PARENT_WIDTH - 40
+							Height: PARENT_HEIGHT
+							Font: Regular
+							Contrast: true
+							Text: label-control-stats-boosters
+				Container@UNITS_ROW:
+					X: 12
+					Width: PARENT_WIDTH - 12
+					Height: 18
+					Children:
+						Label@PERCENT:
+							Width: 36
+							Height: PARENT_HEIGHT
+							Font: Regular
+							Align: Right
+							Contrast: true
+						Label@TEXT:
+							X: 40
+							Width: PARENT_WIDTH - 40
+							Height: PARENT_HEIGHT
+							Font: Regular
+							Contrast: true
+							Text: label-control-stats-units
 		Container@SUPPORT_POWERS:
 			Logic: SupportPowerBinLogic
 			X: 10
