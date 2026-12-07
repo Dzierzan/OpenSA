@@ -229,6 +229,8 @@
 		MaxMoveDelay: 500
 	RequiresSpecificOwners:
 		ValidOwnerNames: Creeps
+	RenderSprites:
+		Palette: OpenSA
 
 ^CoreNeutralTowerCreep:
 	Inherits: ^CoreCreature

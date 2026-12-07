@@ -15,7 +15,6 @@ ant_bull_pirate:
 	Armament:
 		Weapon: ant_bull_pirate
 		PauseOnCondition: paralyzed
-	RenderSprites:
 	PirateAnt:
 	AutoTarget:
 		ScanRadius: 8
@@ -41,7 +40,6 @@ ants_grenadier_pirate:
 		FireDelay: 10
 		LocalOffset: 500,0,555
 		PauseOnCondition: paralyzed
-	RenderSprites:
 	PirateAnt:
 	AutoTarget:
 		ScanRadius: 8
@@ -72,7 +70,6 @@ ants_bazooka_pirate:
 		FireDelay: 9
 		LocalOffset: 550,0,0
 		PauseOnCondition: paralyzed
-	RenderSprites:
 	PirateAnt:
 	AutoTarget:
 		ScanRadius: 8
