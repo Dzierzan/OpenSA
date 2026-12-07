@@ -10,6 +10,7 @@ spiders_colony:
 		Filename: bits/spiders_colony_turret.png
 		Facings: 16
 		ZOffset: 2600
+		Offset: -1,0
 	shoot:
 		Filename: bits/spiders_colony_turret.png
 		Start: 16
@@ -17,6 +18,7 @@ spiders_colony:
 		Facings: 16
 		Tick: 80
 		ZOffset: 2600
+		Offset: -1,0
 
 spiders_colony_turret:
 	idle-overlay:
@@ -31,6 +33,7 @@ spiders_colony_turret:
 		Filename: bits/spiders_colony_turret.png
 		Facings: 16
 		ZOffset: 1256
+		Offset: -1,0
 	shoot:
 		Filename: bits/spiders_colony_turret.png
 		Start: 16
@@ -38,3 +41,4 @@ spiders_colony_turret:
 		Facings: 16
 		Tick: 80
 		ZOffset: 1256
+		Offset: -1,0
