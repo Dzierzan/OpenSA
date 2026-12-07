@@ -45,6 +45,15 @@ namespace OpenRA.Mods.OpenSA.Traits.BotModules
 		[Desc("Strong units never leave in squads smaller than this.")]
 		public readonly int MinSquadSize = 4;
 
+		[Desc("Colonies within this many cells of each other (chained) may gather their units and attack together.")]
+		public readonly int CombineRadius = 24;
+
+		[Desc("Chance in percent that close colonies attack together. Rolled again after each attack.")]
+		public readonly int CombineChance = 45;
+
+		[Desc("Maximum number of colonies that attack together.")]
+		public readonly int MaxCombinedColonies = 4;
+
 		[Desc("Units not produced by a colony (e.g. placed on the map) join the closest own colony within this many cells.",
 			"Otherwise they form squads with other homeless units.")]
 		public readonly int MaxHomeDistance = 20;
@@ -87,6 +96,7 @@ namespace OpenRA.Mods.OpenSA.Traits.BotModules
 			public readonly List<Actor> UnitsAtHome = [];
 			public int SquadSize;
 			public int SquadStrength;
+			public bool Combine;
 		}
 
 		sealed class AssaultSquad
@@ -110,6 +120,10 @@ namespace OpenRA.Mods.OpenSA.Traits.BotModules
 		readonly List<Actor> ownColonies = [];
 		readonly List<Actor> lostHomes = [];
 		readonly Dictionary<ActorInfo, int> unitStrength = [];
+		readonly List<Actor> homeActors = [];
+		readonly List<Actor> groupActors = [];
+		readonly HashSet<Actor> grouped = [];
+		readonly List<Home> group = [];
 		readonly List<AssaultSquad> squads = [];
 		readonly Dictionary<Actor, int> nextFightBackRoll = [];
 		readonly Dictionary<Actor, Actor> fightingBack = [];
@@ -152,6 +166,7 @@ namespace OpenRA.Mods.OpenSA.Traits.BotModules
 		{
 			home.SquadSize = Info.SquadSize + random.Next(Info.SquadSizeRandomBonus + 1);
 			home.SquadStrength = Info.SquadStrength + random.Next(Info.SquadStrengthRandomBonus + 1);
+			home.Combine = random.Next(100) < Info.CombineChance;
 		}
 
 		int StrengthOf(Actor a)
@@ -163,22 +178,6 @@ namespace OpenRA.Mods.OpenSA.Traits.BotModules
 			}
 
 			return strength;
-		}
-
-		bool IsReadyToLeave(Home home)
-		{
-			var count = home.UnitsAtHome.Count;
-			if (count >= home.SquadSize)
-				return true;
-
-			if (Info.SquadStrength <= 0 || count < Info.MinSquadSize)
-				return false;
-
-			var strength = 0;
-			foreach (var a in home.UnitsAtHome)
-				strength += StrengthOf(a);
-
-			return strength >= home.SquadStrength;
 		}
 
 		void INotifyOtherProduction.UnitProducedByOther(Actor self, Actor producer, Actor produced, string productionType, TypeDictionary init)
@@ -305,21 +304,84 @@ namespace OpenRA.Mods.OpenSA.Traits.BotModules
 
 		void CreateSquads()
 		{
-			foreach (var home in homes.Values)
-				CreateSquad(home);
+			// Colonies close to each other form a group. The group's first colony decides whether they attack together this time.
+			homeActors.Clear();
+			homeActors.AddRange(homes.Keys);
+			homeActors.Sort((a, b) => a.ActorID.CompareTo(b.ActorID));
+			grouped.Clear();
 
-			CreateSquad(homeless);
+			var combineRadiusSquared = WDist.FromCells(Info.CombineRadius).LengthSquared;
+			foreach (var first in homeActors)
+			{
+				if (!grouped.Add(first))
+					continue;
+
+				group.Clear();
+				group.Add(homes[first]);
+
+				if (homes[first].Combine)
+				{
+					// Chain colonies: a colony joins when it is close to any colony of the group.
+					groupActors.Clear();
+					groupActors.Add(first);
+					for (var i = 0; i < groupActors.Count && groupActors.Count < Info.MaxCombinedColonies; i++)
+					{
+						foreach (var other in homeActors)
+						{
+							if (groupActors.Count >= Info.MaxCombinedColonies)
+								break;
+
+							if (grouped.Contains(other)
+								|| (other.CenterPosition - groupActors[i].CenterPosition).HorizontalLengthSquared > combineRadiusSquared)
+								continue;
+
+							grouped.Add(other);
+							groupActors.Add(other);
+							group.Add(homes[other]);
+						}
+					}
+				}
+
+				CreateSquad(group);
+			}
+
+			group.Clear();
+			group.Add(homeless);
+			CreateSquad(group);
 		}
 
-		void CreateSquad(Home home)
+		void CreateSquad(List<Home> group)
 		{
-			if (!IsReadyToLeave(home))
+			var count = 0;
+			var squadSize = 0;
+			var strength = 0;
+			var squadStrength = 0;
+			foreach (var home in group)
+			{
+				count += home.UnitsAtHome.Count;
+				squadSize += home.SquadSize;
+				squadStrength += home.SquadStrength;
+				foreach (var a in home.UnitsAtHome)
+					strength += StrengthOf(a);
+			}
+
+			var ready = count >= squadSize
+				|| (Info.SquadStrength > 0 && count >= Info.MinSquadSize && strength >= squadStrength);
+
+			if (!ready)
 				return;
 
 			var squad = new AssaultSquad();
-			squad.Units.UnionWith(home.UnitsAtHome);
-			home.UnitsAtHome.Clear();
-			RollSquadSize(home);
+			foreach (var home in group)
+			{
+				squad.Units.UnionWith(home.UnitsAtHome);
+				home.UnitsAtHome.Clear();
+				RollSquadSize(home);
+			}
+
+			if (group.Count > 1)
+				AIUtils.BotDebug($"{player.PlayerName}: {group.Count} colonies send out a combined squad of {squad.Units.Count} units.");
+
 			squads.Add(squad);
 		}
 
