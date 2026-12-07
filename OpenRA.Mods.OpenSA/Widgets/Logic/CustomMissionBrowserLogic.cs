@@ -66,7 +66,7 @@ namespace OpenRA.Mods.OpenSA.Widgets.Logic
 		readonly ButtonWidget startInfoVideoButton;
 		readonly ButtonWidget stopInfoVideoButton;
 		readonly VideoPlayerWidget videoPlayer;
-		readonly BackgroundWidget fullscreenVideoPlayer;
+		readonly FadingVideoPlayerWidget fullscreenVideoPlayer;
 
 		readonly ScrollPanelWidget missionList;
 		readonly ScrollItemWidget headerTemplate;
@@ -116,7 +116,7 @@ namespace OpenRA.Mods.OpenSA.Widgets.Logic
 
 			videoPlayer = widget.Get<VideoPlayerWidget>("MISSION_VIDEO");
 			widget.Get("MISSION_BIN").IsVisible = () => playingVideo != PlayingVideo.None;
-			fullscreenVideoPlayer = Ui.LoadWidget<BackgroundWidget>("FULLSCREEN_PLAYER", Ui.Root, new WidgetArgs { { "world", world } });
+			fullscreenVideoPlayer = Ui.LoadWidget<FadingVideoPlayerWidget>("FULLSCREEN_PLAYER", Ui.Root, new WidgetArgs { { "world", world } });
 
 			missionDetail = widget.Get("MISSION_DETAIL");
 
@@ -624,10 +624,22 @@ namespace OpenRA.Mods.OpenSA.Widgets.Logic
 			var playStartVideo = modData.GetSettings<AccessibilitySettings>().PlayMissionStartVideo;
 			if (playStartVideo && missionData != null && missionData.StartVideo != null && modData.DefaultFileSystem.Exists(missionData.StartVideo))
 			{
-				var fsPlayer = fullscreenVideoPlayer.Get<VideoPlayerWidget>("PLAYER");
-				fullscreenVideoPlayer.Visible = true;
-				PlayVideo(fsPlayer, missionData.StartVideo, PlayingVideo.GameStart,
-					() => Game.CreateAndStartLocalServer(selectedMap.Uid, orders));
+				// The screen stays black after the fade while the mission loads.
+				void StartMission()
+				{
+					// Stop the menu music first, or it can be heard for a moment while the mission loads.
+					Game.Sound.StopMusic();
+					UnMuteSounds();
+					playingVideo = PlayingVideo.None;
+					Game.CreateAndStartLocalServer(selectedMap.Uid, orders);
+				}
+
+				// Mute only once the video sound has started: it takes the sound volume at that moment.
+				playingVideo = PlayingVideo.GameStart;
+				if (fullscreenVideoPlayer.Play(missionData.StartVideo, StartMission))
+					MuteSounds();
+				else
+					StartMission();
 			}
 			else
 				Game.CreateAndStartLocalServer(selectedMap.Uid, orders);

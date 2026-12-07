@@ -1,7 +1,15 @@
-Background@FMVPLAYER:
+FadingVideoPlayer@MISSION_END_VIDEO:
 	Width: WINDOW_WIDTH
 	Height: WINDOW_HEIGHT
-	Background: dialog5
+	VideoSize: 320, 240
+	AspectRatio: 1.2
+	VideoFadeDuration: 1000
+	BackgroundFadeDuration: 250
+
+ColorBlock@FMVPLAYER:
+	Width: WINDOW_WIDTH
+	Height: WINDOW_HEIGHT
+	Color: 000000
 	Children:
 		VideoPlayer@PLAYER:
 			X: (WINDOW_WIDTH - WIDTH) / 2

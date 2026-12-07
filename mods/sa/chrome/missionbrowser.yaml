@@ -242,16 +242,9 @@ Background@MISSIONBROWSER_PANEL:
 		Container@MISSION_DROPDOWN_PANEL_ROOT:
 		TooltipContainer@TOOLTIP_CONTAINER:
 
-Background@FULLSCREEN_PLAYER:
+FadingVideoPlayer@FULLSCREEN_PLAYER:
 	Width: WINDOW_WIDTH
 	Height: WINDOW_HEIGHT
-	Background: dialog5
-	Visible: False
-	Children:
-		VideoPlayer@PLAYER:
-			X: (WINDOW_WIDTH - WIDTH) / 2
-			Y: (WINDOW_HEIGHT - HEIGHT) / 2
-			Width: 320
-			Height: 240
-			AspectRatio: 1.2
-			DrawOverlay: False
+	VideoSize: 320, 240
+	AspectRatio: 1
+	VideoFadeDuration: 1000

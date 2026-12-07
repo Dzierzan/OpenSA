@@ -113,8 +113,8 @@ namespace OpenRA.Mods.OpenSA.Widgets.Logic
 						var won = world.LocalPlayer.WinState == WinState.Won;
 						var video = won ? missionData.WinVideo : missionData.LossVideo;
 						var playVideo = !won || Game.ModData.GetSettings<AccessibilitySettings>().PlayMissionWinVideo;
-						if (playVideo && !string.IsNullOrEmpty(video))
-							Media.PlayFMVFullscreen(world, video, () => { });
+						if (playVideo && !string.IsNullOrEmpty(video) && Game.ModData.DefaultFileSystem.Exists(video))
+							PlayEndVideo(world, video);
 					}
 				}
 
@@ -133,6 +133,29 @@ namespace OpenRA.Mods.OpenSA.Widgets.Logic
 				else
 					ShowPostGame();
 			};
+		}
+
+		// Like Media.PlayFMVFullscreen, but on a black screen that fades out to the post-game menu.
+		static void PlayEndVideo(World world, string video)
+		{
+			var player = (FadingVideoPlayerWidget)Game.OpenWindow(world, "MISSION_END_VIDEO");
+			var music = Game.Sound.MusicPlaying;
+			if (music)
+				Game.Sound.PauseMusic();
+
+			world.SetPauseState(true);
+
+			void Finish()
+			{
+				if (music)
+					Game.Sound.PlayMusic();
+
+				Ui.CloseWindow();
+				world.SetPauseState(false);
+			}
+
+			if (!player.Play(video, Finish))
+				Finish();
 		}
 	}
 }
