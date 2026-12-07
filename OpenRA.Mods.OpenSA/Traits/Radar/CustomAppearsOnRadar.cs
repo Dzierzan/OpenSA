@@ -85,7 +85,7 @@ namespace OpenRA.Mods.OpenSA.Traits.Radar
 			// Driven by the world clock so every producing colony animates in step.
 			var segment = Math.Max(1, info.SegmentLength);
 			var steps = Math.Max(1, RingCells.Length / segment);
-			var first = (self.World.WorldTick / Math.Max(1, info.StepTicks)) % steps * segment;
+			var first = self.World.WorldTick / Math.Max(1, info.StepTicks) % steps * segment;
 
 			for (var y = 0; y < 6; y++)
 			{
