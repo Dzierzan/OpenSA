@@ -1,4 +1,4 @@
-MapFormat: 11
+MapFormat: 12
 
 RequiresMod: sa
 
@@ -39,12 +39,6 @@ Players:
 		Enemies: Creeps
 
 Actors:
-	Actor0: mpspawn
-		Owner: Neutral
-		Location: 12,9
-	Actor1: mpspawn
-		Owner: Neutral
-		Location: 120,122
 	Actor2: ants_colony
 		Owner: Ants
 		Location: 51,60
@@ -191,32 +185,12 @@ Actors:
 		Location: 25,96
 		Facing: 368
 		Owner: Creeps
-	Actor37: popcorn
-		Location: 17,98
-		Facing: 368
-		Owner: Creeps
 	Actor38: popcorn
 		Location: 23,89
 		Facing: 368
 		Owner: Creeps
 	Actor39: popcorn
 		Location: 11,88
-		Facing: 368
-		Owner: Creeps
-	Actor40: popcorn
-		Location: 94,110
-		Facing: 368
-		Owner: Creeps
-	Actor41: popcorn
-		Location: 100,103
-		Facing: 368
-		Owner: Creeps
-	Actor42: popcorn
-		Location: 103,114
-		Facing: 368
-		Owner: Creeps
-	Actor44: popcorn
-		Location: 86,113
 		Facing: 368
 		Owner: Creeps
 	Actor45: popcorn
@@ -308,24 +282,12 @@ Actors:
 	Actor79: plant_broad_leaf_grass
 		Owner: Neutral
 		Location: 67,64
-	Actor107: plant_broad_leaf_grass
-		Owner: Neutral
-		Location: 18,71
-	Actor108: plant_broad_leaf_grass
-		Owner: Neutral
-		Location: 7,79
-	Actor109: plant_broad_leaf_grass
-		Owner: Neutral
-		Location: 22,83
 	Actor110: plant_broad_leaf_grass
 		Owner: Neutral
 		Location: 25,66
 	Actor111: plant_broad_leaf_grass
 		Owner: Neutral
 		Location: 13,64
-	Actor112: plant_flower
-		Owner: Neutral
-		Location: 14,79
 	Actor113: plant_flower
 		Owner: Neutral
 		Location: 7,98
@@ -359,12 +321,6 @@ Actors:
 	Actor123: plant_flower
 		Owner: Neutral
 		Location: 95,94
-	Actor124: plant_flower
-		Owner: Neutral
-		Location: 117,89
-	Actor125: plant_flower
-		Owner: Neutral
-		Location: 106,93
 	Actor126: plant_flower
 		Owner: Neutral
 		Location: 107,87
@@ -377,9 +333,6 @@ Actors:
 	Actor129: plant_flower
 		Owner: Neutral
 		Location: 111,70
-	Actor130: plant_flower
-		Owner: Neutral
-		Location: 116,81
 	Actor131: plant_flower
 		Owner: Neutral
 		Location: 34,27
@@ -404,18 +357,12 @@ Actors:
 	Actor138: plant_flower
 		Owner: Neutral
 		Location: 52,15
-	Actor139: plant_broad_leaf_grass
-		Owner: Neutral
-		Location: 69,5
 	Actor140: plant_broad_leaf_grass
 		Owner: Neutral
 		Location: 74,11
 	Actor141: plant_broad_leaf_grass
 		Owner: Neutral
 		Location: 64,11
-	Actor142: plant_broad_leaf_grass
-		Owner: Neutral
-		Location: 34,9
 	Actor143: plant_broad_leaf_grass
 		Owner: Neutral
 		Location: 32,16
@@ -428,21 +375,12 @@ Actors:
 	Actor146: plant_broad_leaf_grass
 		Owner: Neutral
 		Location: 27,35
-	Actor147: plant_broad_leaf_grass
-		Owner: Neutral
-		Location: 8,37
 	Actor148: plant_broad_leaf_grass
 		Owner: Neutral
 		Location: 13,42
-	Actor149: plant_broad_leaf_grass
-		Owner: Neutral
-		Location: 5,47
 	Actor150: plant_broad_leaf_grass
 		Owner: Neutral
 		Location: 7,45
-	Actor151: plant_broad_leaf_grass
-		Owner: Neutral
-		Location: 3,40
 	Actor152: plant_broad_leaf_grass
 		Owner: Neutral
 		Location: 15,37
@@ -865,96 +803,27 @@ Actors:
 	Actor288: plant_flower
 		Owner: Neutral
 		Location: 107,11
-	Actor289: plant_flower
-		Owner: Neutral
-		Location: 99,3
 	Actor290: plant_flower
 		Owner: Neutral
 		Location: 87,13
-	Actor291: plant_flower
-		Owner: Neutral
-		Location: 86,5
-	Actor292: plant_flower
-		Owner: Neutral
-		Location: 80,7
 	Actor293: plant_flower
 		Owner: Neutral
 		Location: 79,14
-	Actor294: plant_flower
-		Owner: Neutral
-		Location: 76,5
 	Actor295: plant_flower
 		Owner: Neutral
 		Location: 67,11
-	Actor296: plant_flower
-		Owner: Neutral
-		Location: 115,104
-	Actor297: plant_flower
-		Owner: Neutral
-		Location: 121,94
-	Actor298: plant_flower
-		Owner: Neutral
-		Location: 126,107
-	Actor299: plant_broad_leaf_grass
-		Owner: Neutral
-		Location: 114,97
-	Actor300: plant_broad_leaf_grass
-		Owner: Neutral
-		Location: 108,107
-	Actor301: plant_broad_leaf_grass
-		Owner: Neutral
-		Location: 120,102
-	Actor302: plant_broad_leaf_grass
-		Owner: Neutral
-		Location: 119,108
-	Actor303: plant_broad_leaf_grass
-		Owner: Neutral
-		Location: 117,114
-	Actor304: plant_broad_leaf_grass
-		Owner: Neutral
-		Location: 108,100
-	Actor305: plant_broad_leaf_grass
-		Owner: Neutral
-		Location: 109,112
-	Actor306: plant_broad_leaf_grass
-		Owner: Neutral
-		Location: 126,95
-	Actor307: plant_broad_leaf_grass
-		Owner: Neutral
-		Location: 123,86
-	Actor308: plant_broad_leaf_grass
-		Owner: Neutral
-		Location: 123,81
 	Actor309: plant_broad_leaf_grass
 		Owner: Neutral
 		Location: 112,76
-	Actor310: plant_broad_leaf_grass
-		Owner: Neutral
-		Location: 108,84
-	Actor311: plant_broad_leaf_grass
-		Owner: Neutral
-		Location: 114,87
-	Actor312: plant_broad_leaf_grass
-		Owner: Neutral
-		Location: 110,93
-	Actor313: plant_broad_leaf_grass
-		Owner: Neutral
-		Location: 106,103
 	Actor314: plant_broad_leaf_grass
 		Owner: Neutral
 		Location: 98,113
-	Actor315: plant_broad_leaf_grass
-		Owner: Neutral
-		Location: 102,100
 	Actor316: plant_broad_leaf_grass
 		Owner: Neutral
 		Location: 86,108
 	Actor317: plant_broad_leaf_grass
 		Owner: Neutral
 		Location: 93,117
-	Actor318: plant_broad_leaf_grass
-		Owner: Neutral
-		Location: 99,105
 	Actor319: plant_broad_leaf_grass
 		Owner: Neutral
 		Location: 96,99
@@ -964,21 +833,12 @@ Actors:
 	Actor321: plant_broad_leaf_grass
 		Owner: Neutral
 		Location: 84,96
-	Actor322: plant_broad_leaf_grass
-		Owner: Neutral
-		Location: 103,97
 	Actor323: plant_broad_leaf_grass
 		Owner: Neutral
 		Location: 98,92
 	Actor324: plant_broad_leaf_grass
 		Owner: Neutral
 		Location: 31,80
-	Actor325: plant_broad_leaf_grass
-		Owner: Neutral
-		Location: 22,72
-	Actor326: plant_broad_leaf_grass
-		Owner: Neutral
-		Location: 18,79
 	Actor327: plant_broad_leaf_grass
 		Owner: Neutral
 		Location: 24,83
@@ -991,18 +851,9 @@ Actors:
 	Actor330: plant_flower
 		Owner: Neutral
 		Location: 8,90
-	Actor331: plant_flower
-		Owner: Neutral
-		Location: 16,88
 	Actor332: plant_flower
 		Owner: Neutral
 		Location: 8,103
-	Actor333: plant_flower
-		Owner: Neutral
-		Location: 15,98
-	Actor334: plant_flower
-		Owner: Neutral
-		Location: 11,94
 	Actor335: plant_flower
 		Owner: Neutral
 		Location: 4,110
@@ -1045,33 +896,21 @@ Actors:
 	Actor348: plant_broad_leaf_grass
 		Owner: Neutral
 		Location: 18,108
-	Actor349: plant_broad_leaf_grass
-		Owner: Neutral
-		Location: 15,93
 	Actor350: plant_broad_leaf_grass
 		Owner: Neutral
 		Location: 11,85
 	Actor351: plant_broad_leaf_grass
 		Owner: Neutral
 		Location: 19,64
-	Actor352: plant_broad_leaf_grass
-		Owner: Neutral
-		Location: 9,70
 	Actor353: plant_broad_leaf_grass
 		Owner: Neutral
 		Location: 4,69
 	Actor354: plant_broad_leaf_grass
 		Owner: Neutral
 		Location: 3,61
-	Actor355: plant_broad_leaf_grass
-		Owner: Neutral
-		Location: 14,73
 	Actor356: plant_broad_leaf_grass
 		Owner: Neutral
 		Location: 16,60
-	Actor357: plant_broad_leaf_grass
-		Owner: Neutral
-		Location: 7,25
 	Actor358: plant_broad_leaf_grass
 		Owner: Neutral
 		Location: 20,34
@@ -1093,30 +932,9 @@ Actors:
 	Actor364: plant_broad_leaf_grass
 		Owner: Neutral
 		Location: 9,12
-	Actor365: plant_broad_leaf_grass
-		Owner: Neutral
-		Location: 30,8
 	Actor366: plant_broad_leaf_grass
 		Owner: Neutral
 		Location: 29,13
-	Actor367: plant_broad_leaf_grass
-		Owner: Neutral
-		Location: 21,7
-	Actor368: plant_broad_leaf_grass
-		Owner: Neutral
-		Location: 20,3
-	Actor369: plant_broad_leaf_grass
-		Owner: Neutral
-		Location: 6,20
-	Actor370: plant_broad_leaf_grass
-		Owner: Neutral
-		Location: 3,6
-	Actor371: plant_broad_leaf_grass
-		Owner: Neutral
-		Location: 2,31
-	Actor372: plant_broad_leaf_grass
-		Owner: Neutral
-		Location: 9,35
 	Actor373: plant_broad_leaf_grass
 		Owner: Neutral
 		Location: 26,33
@@ -1129,9 +947,6 @@ Actors:
 	Actor376: plant_broad_leaf_grass
 		Owner: Neutral
 		Location: 36,81
-	Actor377: plant_broad_leaf_grass
-		Owner: Neutral
-		Location: 23,75
 	Actor378: plant_broad_leaf_grass
 		Owner: Neutral
 		Location: 28,69
@@ -1192,15 +1007,6 @@ Actors:
 	Actor397: plant_flower
 		Owner: Neutral
 		Location: 4,115
-	Actor398: plant_flower
-		Owner: Neutral
-		Location: 15,3
-	Actor399: plant_flower
-		Owner: Neutral
-		Location: 8,5
-	Actor400: plant_flower
-		Owner: Neutral
-		Location: 4,12
 	Actor401: wasps_heavy
 		Owner: Ants
 		Location: 35,56
@@ -1360,72 +1166,506 @@ Actors:
 		Owner: Wasps
 		Location: 105,75
 		Facing: 182
-	Actor440: beetles_colony
-		Location: 4,71
+	Actor0: plant_toad_stool
+		Owner: Neutral
+		Location: 14,91
+	Actor1: plant_toad_stool
+		Owner: Neutral
+		Location: 18,89
+	Actor37: plant_toad_stool
+		Owner: Neutral
+		Location: 15,84
+	Actor43: plant_toad_stool
+		Owner: Neutral
+		Location: 12,85
+	Actor49: plant_toad_stool
+		Owner: Neutral
+		Location: 11,79
+	Actor53: plant_toad_stool
+		Owner: Neutral
+		Location: 7,82
+	Actor54: plant_brown_mushroom
+		Owner: Neutral
+		Location: 22,86
+	Actor71: plant_brown_mushroom
+		Owner: Neutral
+		Location: 18,77
+	Actor72: plant_brown_mushroom
+		Owner: Neutral
+		Location: 20,73
+	Actor73: plant_brown_mushroom
+		Owner: Neutral
+		Location: 16,70
+	Actor75: plant_brown_mushroom
+		Owner: Neutral
+		Location: 7,73
+	Actor76: plant_brown_mushroom
+		Owner: Neutral
+		Location: 1,78
+	Actor80: plant_brown_mushroom
+		Owner: Neutral
+		Location: 4,87
+	Actor81: plant_brown_mushroom
+		Owner: Neutral
+		Location: 8,95
+	Actor82: plant_brown_mushroom
+		Owner: Neutral
+		Location: 14,95
+	Actor83: plant_brown_mushroom
+		Owner: Neutral
+		Location: 16,99
+	Actor84: plant_brown_mushroom
+		Owner: Neutral
+		Location: 25,93
+	Actor85: plant_brown_mushroom
+		Owner: Neutral
+		Location: 20,97
+	Actor86: venus
 		Owner: Creeps
-		TurretFacing: 500
-	Actor441: ants_colony
-		Location: 4,27
-		TurretFacing@primary: 500
-		TurretFacing@secondary: 500
+		Facing: 384
+		Location: 4,85
+	Actor87: venus
 		Owner: Creeps
-	Actor442: ants_colony
-		Location: 37,4
+		Facing: 384
+		Location: 8,74
+	Actor89: venus
 		Owner: Creeps
-		TurretFacing@primary: 500
-		TurretFacing@secondary: 500
-	Actor443: wasps_colony
-		Location: 56,6
-		Owner: Creeps
-		TurretFacing: 500
-	Actor444: spiders_colony
-		Location: 115,6
-		Owner: Creeps
-		TurretFacing@primary: 500
-		TurretFacing@secondary: 500
-	Actor445: scorpions_colony
-		Location: 102,2
-		Owner: Creeps
-		TurretFacing: 500
-	Actor446: scorpions_colony
-		Location: 108,120
-		Owner: Creeps
-		TurretFacing: 500
-	Actor447: spiders_colony
-		Location: 120,112
-		Owner: Creeps
-		TurretFacing@primary: 500
-		TurretFacing@secondary: 500
-	Actor448: ants_colony
-		Location: 122,87
-		Owner: Creeps
-		TurretFacing@primary: 500
-		TurretFacing@secondary: 500
-	Actor449: ants_colony
-		Location: 100,106
-		Owner: Creeps
-		TurretFacing@primary: 500
-		TurretFacing@secondary: 500
-	Actor450: ants_colony
-		Location: 30,107
-		Owner: Creeps
-		TurretFacing@primary: 500
-		TurretFacing@secondary: 500
-	Actor451: beetles_colony
-		Location: 10,102
-		Owner: Creeps
-		TurretFacing: 500
-	Actor453: wasps_colony
-		Location: 12,117
-		Owner: Creeps
-		TurretFacing: 500
-	Actor452: wasps_colony
-		Location: 22,2
-		Owner: Creeps
-		TurretFacing: 500
-	Actor454: wasps_colony
-		Location: 86,5
-		Owner: Creeps
-		TurretFacing: 500
+		Facing: 384
+		Location: 17,97
+	Actor40: plant_toad_stool
+		Owner: Neutral
+		Location: 119,105
+	Actor41: plant_toad_stool
+		Owner: Neutral
+		Location: 123,98
+	Actor42: plant_toad_stool
+		Owner: Neutral
+		Location: 126,103
+	Actor44: plant_toad_stool
+		Owner: Neutral
+		Location: 127,94
+	Actor90: plant_toad_stool
+		Owner: Neutral
+		Location: 125,89
+	Actor91: plant_toad_stool
+		Owner: Neutral
+		Location: 122,96
+	Actor92: plant_toad_stool
+		Owner: Neutral
+		Location: 117,101
+	Actor93: plant_toad_stool
+		Owner: Neutral
+		Location: 115,95
+	Actor94: plant_toad_stool
+		Owner: Neutral
+		Location: 112,99
+	Actor95: plant_toad_stool
+		Owner: Neutral
+		Location: 119,91
+	Actor96: plant_toad_stool
+		Owner: Neutral
+		Location: 122,107
+	Actor97: plant_toad_stool
+		Owner: Neutral
+		Location: 115,109
+	Actor98: plant_toad_stool
+		Owner: Neutral
+		Location: 127,100
+	Actor99: plant_brown_mushroom
+		Owner: Neutral
+		Location: 124,81
+	Actor100: plant_brown_mushroom
+		Owner: Neutral
+		Location: 120,79
+	Actor101: plant_brown_mushroom
+		Owner: Neutral
+		Location: 121,85
+	Actor102: plant_brown_mushroom
+		Owner: Neutral
+		Location: 116,82
+	Actor103: plant_brown_mushroom
+		Owner: Neutral
+		Location: 115,87
+	Actor104: plant_brown_mushroom
+		Owner: Neutral
+		Location: 111,84
+	Actor105: plant_brown_mushroom
+		Owner: Neutral
+		Location: 106,93
+	Actor106: plant_brown_mushroom
+		Owner: Neutral
+		Location: 101,97
+	Actor107: plant_brown_mushroom
+		Owner: Neutral
+		Location: 105,101
+	Actor108: plant_brown_mushroom
+		Owner: Neutral
+		Location: 98,105
+	Actor109: plant_brown_mushroom
+		Owner: Neutral
+		Location: 105,106
+	Actor112: plant_brown_mushroom
+		Owner: Neutral
+		Location: 104,113
+	Actor124: plant_brown_mushroom
+		Owner: Neutral
+		Location: 108,108
+	Actor125: plant_brown_mushroom
+		Owner: Neutral
+		Location: 110,115
+	Actor130: plant_brown_mushroom
+		Owner: Neutral
+		Location: 114,113
+	Actor156: plant_brown_mushroom
+		Owner: Neutral
+		Location: 118,118
+	Actor158: plant_brown_mushroom
+		Owner: Neutral
+		Location: 122,115
+	Actor159: plant_brown_mushroom
+		Owner: Neutral
+		Location: 126,113
+	Actor160: plant_broad_leaf_grass
+		Owner: Neutral
+		Location: 124,120
+	Actor162: plant_broad_leaf_grass
+		Owner: Neutral
+		Location: 124,125
+	Actor163: plant_broad_leaf_grass
+		Owner: Neutral
+		Location: 114,122
+	Actor164: plant_broad_leaf_grass
+		Owner: Neutral
+		Location: 108,117
+	Actor165: plant_broad_leaf_grass
+		Owner: Neutral
+		Location: 104,122
+	Actor296: plant_broad_leaf_grass
+		Owner: Neutral
+		Location: 109,126
+	Actor297: plant_broad_leaf_grass
+		Owner: Neutral
+		Location: 119,123
+	Actor298: plant_broad_leaf_grass
+		Owner: Neutral
+		Location: 112,119
+	Actor299: plant_broad_leaf_grass
+		Owner: Neutral
+		Location: 107,121
+	Actor300: plant_broad_leaf_grass
+		Owner: Neutral
+		Location: 103,118
+	Actor301: plant_broad_leaf_grass
+		Owner: Neutral
+		Location: 92,108
+	Actor302: plant_flower
+		Owner: Neutral
+		Location: 110,123
+	Actor303: plant_flower
+		Owner: Neutral
+		Location: 101,117
+	Actor304: plant_flower
+		Owner: Neutral
+		Location: 97,108
+	Actor305: plant_flower
+		Owner: Neutral
+		Location: 91,113
+	Actor306: plant_flower
+		Owner: Neutral
+		Location: 93,103
+	Actor307: plant_flower
+		Owner: Neutral
+		Location: 85,111
+	Actor308: plant_flower
+		Owner: Neutral
+		Location: 90,98
+	Actor310: plant_flower
+		Owner: Neutral
+		Location: 97,95
+	Actor311: plant_flower
+		Owner: Neutral
+		Location: 108,78
+	Actor312: plant_flower
+		Owner: Neutral
+		Location: 107,73
+	Actor313: plant_flower
+		Owner: Neutral
+		Location: 120,75
+	Actor315: plant_flower
+		Owner: Neutral
+		Location: 57,73
+	Actor318: plant_flower
+		Owner: Neutral
+		Location: 71,58
+	Actor322: plant_toad_stool
+		Owner: Neutral
+		Location: 45,79
+	Actor325: plant_toad_stool
+		Owner: Neutral
+		Location: 49,81
+	Actor326: plant_brown_mushroom
+		Owner: Neutral
+		Location: 45,71
+	Actor331: plant_broad_leaf_grass
+		Owner: Neutral
+		Location: 60,76
+	Actor333: plant_broad_leaf_grass
+		Owner: Neutral
+		Location: 72,61
+	Actor334: plant_broad_leaf_grass
+		Owner: Neutral
+		Location: 73,53
+	Actor139: plant_toad_stool
+		Owner: Neutral
+		Location: 57,1
+	Actor142: plant_toad_stool
+		Owner: Neutral
+		Location: 63,2
+	Actor147: plant_toad_stool
+		Owner: Neutral
+		Location: 70,3
+	Actor149: plant_toad_stool
+		Owner: Neutral
+		Location: 75,0
+	Actor151: plant_toad_stool
+		Owner: Neutral
+		Location: 79,3
+	Actor289: plant_toad_stool
+		Owner: Neutral
+		Location: 83,0
+	Actor291: plant_toad_stool
+		Owner: Neutral
+		Location: 91,4
+	Actor292: plant_toad_stool
+		Owner: Neutral
+		Location: 98,1
+	Actor294: plant_toad_stool
+		Owner: Neutral
+		Location: 41,1
+	Actor349: plant_toad_stool
+		Owner: Neutral
+		Location: 39,5
+	Actor352: plant_toad_stool
+		Owner: Neutral
+		Location: 32,4
+	Actor355: plant_toad_stool
+		Owner: Neutral
+		Location: 24,1
+	Actor357: plant_toad_stool
+		Owner: Neutral
+		Location: 21,6
+	Actor365: plant_toad_stool
+		Owner: Neutral
+		Location: 14,2
+	Actor367: plant_toad_stool
+		Owner: Neutral
+		Location: 14,7
+	Actor368: plant_toad_stool
+		Owner: Neutral
+		Location: 6,0
+	Actor369: plant_toad_stool
+		Owner: Neutral
+		Location: 2,4
+	Actor370: plant_toad_stool
+		Owner: Neutral
+		Location: 8,4
+	Actor371: plant_toad_stool
+		Owner: Neutral
+		Location: 1,16
+	Actor372: plant_toad_stool
+		Owner: Neutral
+		Location: 4,10
+	Actor377: plant_toad_stool
+		Owner: Neutral
+		Location: 3,17
+	Actor398: plant_toad_stool
+		Owner: Neutral
+		Location: 3,25
+	Actor399: plant_toad_stool
+		Owner: Neutral
+		Location: 2,32
+	Actor400: plant_toad_stool
+		Owner: Neutral
+		Location: 2,39
+	Actor440: plant_brown_mushroom
+		Owner: Neutral
+		Location: 2,45
+	Actor441: plant_brown_mushroom
+		Owner: Neutral
+		Location: 6,41
+	Actor442: plant_brown_mushroom
+		Owner: Neutral
+		Location: 5,35
+	Actor443: plant_brown_mushroom
+		Owner: Neutral
+		Location: 8,33
+	Actor444: plant_brown_mushroom
+		Owner: Neutral
+		Location: 5,26
+	Actor445: plant_brown_mushroom
+		Owner: Neutral
+		Location: 9,27
+	Actor446: plant_brown_mushroom
+		Owner: Neutral
+		Location: 8,20
+	Actor447: plant_brown_mushroom
+		Owner: Neutral
+		Location: 11,10
+	Actor448: plant_brown_mushroom
+		Owner: Neutral
+		Location: 11,13
+	Actor449: plant_brown_mushroom
+		Owner: Neutral
+		Location: 18,8
+	Actor450: plant_brown_mushroom
+		Owner: Neutral
+		Location: 22,12
+	Actor451: plant_brown_mushroom
+		Owner: Neutral
+		Location: 31,9
+	Actor452: plant_brown_mushroom
+		Owner: Neutral
+		Location: 35,12
+	Actor453: plant_brown_mushroom
+		Owner: Neutral
+		Location: 38,9
+	Actor454: plant_brown_mushroom
+		Owner: Neutral
+		Location: 47,2
+	Actor455: plant_brown_mushroom
+		Owner: Neutral
+		Location: 48,9
+	Actor456: plant_brown_mushroom
+		Owner: Neutral
+		Location: 52,5
+	Actor457: plant_brown_mushroom
+		Owner: Neutral
+		Location: 60,5
+	Actor458: plant_brown_mushroom
+		Owner: Neutral
+		Location: 60,9
+	Actor459: plant_brown_mushroom
+		Owner: Neutral
+		Location: 68,5
+	Actor460: plant_brown_mushroom
+		Owner: Neutral
+		Location: 70,10
+	Actor461: plant_brown_mushroom
+		Owner: Neutral
+		Location: 75,7
+	Actor462: plant_brown_mushroom
+		Owner: Neutral
+		Location: 82,9
+	Actor463: plant_brown_mushroom
+		Owner: Neutral
+		Location: 85,5
+	Actor464: plant_brown_mushroom
+		Owner: Neutral
+		Location: 90,9
+	Actor465: plant_brown_mushroom
+		Owner: Neutral
+		Location: 100,4
+	Actor466: plant_brown_mushroom
+		Owner: Neutral
+		Location: 104,6
+	Actor467: plant_brown_mushroom
+		Owner: Neutral
+		Location: 107,3
+	Actor468: plant_broad_leaf_grass
+		Owner: Neutral
+		Location: 117,4
+	Actor469: plant_broad_leaf_grass
+		Owner: Neutral
+		Location: 119,9
+	Actor470: plant_broad_leaf_grass
+		Owner: Neutral
+		Location: 125,3
+	Actor471: plant_flower
+		Owner: Neutral
+		Location: 124,7
+	Actor472: plant_flower
+		Owner: Neutral
+		Location: 119,3
+	Actor473: plant_flower
+		Owner: Neutral
+		Location: 119,13
+	Actor474: plant_flower
+		Owner: Neutral
+		Location: 112,8
+	Actor475: plant_flower
+		Owner: Neutral
+		Location: 104,24
+	Actor476: plant_flower
+		Owner: Neutral
+		Location: 92,23
+	Actor477: plant_flower
+		Owner: Neutral
+		Location: 78,26
+	Actor478: plant_broad_leaf_grass
+		Owner: Neutral
+		Location: 83,22
+	Actor479: plant_broad_leaf_grass
+		Owner: Neutral
+		Location: 83,27
+	Actor480: plant_broad_leaf_grass
+		Owner: Neutral
+		Location: 87,19
+	Actor481: plant_broad_leaf_grass
+		Owner: Neutral
+		Location: 69,16
+	Actor482: plant_broad_leaf_grass
+		Owner: Neutral
+		Location: 24,27
+	Actor483: plant_broad_leaf_grass
+		Owner: Neutral
+		Location: 28,29
+	Actor484: plant_broad_leaf_grass
+		Owner: Neutral
+		Location: 27,22
+	Actor485: plant_broad_leaf_grass
+		Owner: Neutral
+		Location: 11,31
+	Actor486: plant_broad_leaf_grass
+		Owner: Neutral
+		Location: 20,31
+	Actor487: plant_flower
+		Owner: Neutral
+		Location: 23,39
+	Actor488: plant_flower
+		Owner: Neutral
+		Location: 10,35
+	Actor489: plant_flower
+		Owner: Neutral
+		Location: 19,29
+	Actor490: plant_flower
+		Owner: Neutral
+		Location: 30,20
+	Actor491: plant_flower
+		Owner: Neutral
+		Location: 21,17
+	Actor492: plant_flower
+		Owner: Neutral
+		Location: 10,52
+	Actor493: plant_flower
+		Owner: Neutral
+		Location: 15,47
+	Actor494: plant_flower
+		Owner: Neutral
+		Location: 12,56
+	Actor495: plant_flower
+		Owner: Neutral
+		Location: 8,62
+	Actor496: plant_flower
+		Owner: Neutral
+		Location: 20,69
+	Actor497: plant_flower
+		Owner: Neutral
+		Location: 17,119
+	Actor498: plant_broad_leaf_grass
+		Owner: Neutral
+		Location: 31,118
+	Actor499: plant_broad_leaf_grass
+		Owner: Neutral
+		Location: 21,123
 
 Rules: rules.yaml
