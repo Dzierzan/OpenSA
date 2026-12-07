@@ -2,8 +2,7 @@ BotDelay =
 {
 	easy = 15,
 	normal = 6,
-	hard = 3,
-	veryhard = 1
+	hard = 3
 }
 
 WorldLoaded = function()

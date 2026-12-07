@@ -34,6 +34,6 @@ Player:
 			wasps_light: 100
 			wasps_medium: 50
 			wasps_heavy: 25
-	SquadManagerBotModule@SpidersAI:
+	ColonyAssaultBotModule@SpidersAI:
 		SquadSize: 15
 		SquadSizeRandomBonus: 5

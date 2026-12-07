@@ -37,11 +37,9 @@ Player:
 			wasps_light: 75
 			wasps_medium: 100
 			wasps_heavy: 25
-	SquadManagerBotModule@WaspsAI:
+	ColonyAssaultBotModule@WaspsAI:
 		SquadSize: 15
 		SquadSizeRandomBonus: 5
-		AirUnitsTypes:
-		ProtectionTypes:
 	-GrantConditionOnBotOwner@BeetlesAI:
 	ExternalCondition@BeetlesAI:
 		Condition: enable-beetles-ai
@@ -62,8 +60,6 @@ Player:
 			#wasps_light: 0
 			wasps_medium: 75
 			wasps_heavy: 100
-	SquadManagerBotModule@BeetlesAI:
+	ColonyAssaultBotModule@BeetlesAI:
 		SquadSize: 15
 		SquadSizeRandomBonus: 5
-		AirUnitsTypes:
-		ProtectionTypes:

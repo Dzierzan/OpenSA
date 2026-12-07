@@ -9,6 +9,12 @@ Player:
 	Shroud:
 		FogCheckboxEnabled: False
 		ExploredMapCheckboxEnabled: True
+	GrantConditionOnDifficulty@Easy:
+		Difficulty: easy
+		Condition: difficulty-easy
+	ProvidesPrerequisite@Easy:
+		Prerequisite: difficulty-easy
+		RequiresCondition: difficulty-easy
 
 World:
 	LuaScript:
@@ -29,7 +35,6 @@ World:
 			easy: Easy
 			normal: Normal
 			hard: Hard
-			veryhard: Very Hard
 		Default: normal
 	MapCreeps:
 		CheckboxLocked: True

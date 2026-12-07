@@ -36,7 +36,7 @@ Player:
 			scorpions_light: 20
 			scorpions_medium: 40
 			scorpions_heavy: 40
-	SquadManagerBotModule@AntsAI:
+	ColonyAssaultBotModule@AntsAI:
 		SquadSize: 15
 		SquadSizeRandomBonus: 5
 	-GrantConditionOnBotOwner@WaspsAI:
@@ -59,7 +59,7 @@ Player:
 			scorpions_light: 10
 			scorpions_medium: 30
 			scorpions_heavy: 60
-	SquadManagerBotModule@WaspsAI:
+	ColonyAssaultBotModule@WaspsAI:
 		SquadSize: 15
 		SquadSizeRandomBonus: 5
 	-GrantConditionOnBotOwner@SpidersAI:
@@ -82,7 +82,7 @@ Player:
 			scorpions_light: 5
 			scorpions_medium: 25
 			scorpions_heavy: 70
-	SquadManagerBotModule@SpidersAI:
+	ColonyAssaultBotModule@SpidersAI:
 		SquadSize: 15
 		SquadSizeRandomBonus: 5
 	-GrantConditionOnBotOwner@ScorpionsAI:
@@ -105,6 +105,6 @@ Player:
 			#scorpions_light: 0
 			scorpions_medium: 33
 			scorpions_heavy: 33
-	SquadManagerBotModule@ScorpionsAI:
+	ColonyAssaultBotModule@ScorpionsAI:
 		SquadSize: 15
 		SquadSizeRandomBonus: 5

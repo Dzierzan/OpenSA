@@ -25,7 +25,7 @@ Player:
 			#wasps_light: 5
 			wasps_medium: 1
 			wasps_heavy: 15
-	SquadManagerBotModule@WaspsAI:
+	ColonyAssaultBotModule@WaspsAI:
 		SquadSize: 120
 		SquadSizeRandomBonus: 7
 	-GrantConditionOnBotOwner@BeetlesAI:
@@ -48,7 +48,7 @@ Player:
 			#wasps_light: 50
 			wasps_medium: 15
 			wasps_heavy: 1
-	SquadManagerBotModule@BeetlesAI:
+	ColonyAssaultBotModule@BeetlesAI:
 		SquadSize: 60
 		SquadSizeRandomBonus: 6
 	-GrantConditionOnBotOwner@AntsAI:
@@ -71,6 +71,6 @@ Player:
 			wasps_light: 15
 			wasps_medium: 1
 			#wasps_heavy: 25
-	SquadManagerBotModule@AntsAI:
+	ColonyAssaultBotModule@AntsAI:
 		SquadSize: 20
 		SquadSizeRandomBonus: 5

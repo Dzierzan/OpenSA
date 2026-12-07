@@ -15,7 +15,7 @@ using OpenRA.Traits;
 
 namespace OpenRA.Mods.OpenSA.Traits.Conditions
 {
-	[Desc("Grants a condition to this actor when it is owned by an AI bot.")]
+	[Desc("Grants a condition to this actor depending on the map difficulty.")]
 	public class GrantConditionOnDifficultyInfo : TraitInfo
 	{
 		[FieldLoader.Require]
@@ -27,6 +27,7 @@ namespace OpenRA.Mods.OpenSA.Traits.Conditions
 		[Desc("Map difficulty that triggers the condition.")]
 		public readonly string Difficulty = "normal";
 
+		[Desc("Grant the condition to actors of human players. If false, grant it to actors of bots instead.")]
 		public readonly bool AppliesToPlayer = true;
 
 		public override object Create(ActorInitializer init) { return new GrantConditionOnDifficulty(this, init.Self); }
@@ -65,7 +66,7 @@ namespace OpenRA.Mods.OpenSA.Traits.Conditions
 
 		void GrantCondition(Actor self)
 		{
-			if (info.AppliesToPlayer && !self.Owner.IsBot && info.Difficulty == difficulty)
+			if (info.AppliesToPlayer != self.Owner.IsBot && info.Difficulty == difficulty)
 				conditionToken = self.GrantCondition(info.Condition);
 		}
 	}

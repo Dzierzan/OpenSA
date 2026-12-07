@@ -23,6 +23,6 @@ Player:
 			scorpions_light: 10
 			scorpions_medium: 90
 			#scorpions_heavy: 30
-	SquadManagerBotModule@SpidersAI:
+	ColonyAssaultBotModule@SpidersAI:
 		SquadSize: 15
 		SquadSizeRandomBonus: 5

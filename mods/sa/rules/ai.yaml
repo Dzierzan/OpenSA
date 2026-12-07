@@ -21,16 +21,13 @@ Player:
 		RequiresCondition: enable-easy-ai || enable-medium-ai || enable-hard-ai
 	HealColonyBotModule@allAI:
 		RequiresCondition: enable-easy-ai || enable-medium-ai || enable-hard-ai
-	SquadManagerBotModule@easyAI:
-		RequiresCondition: enable-easy-ai
+	ColonyAssaultBotModule@allAI:
+		RequiresCondition: enable-easy-ai || enable-medium-ai || enable-hard-ai
+		AggressiveCondition: enable-hard-ai
 		SquadSize: 10
 		SquadSizeRandomBonus: 5
-		RushInterval: 1000
-		AssignRolesInterval: 25
-		AttackForceInterval: 40
-		RushAttackScanRadius: 25
-		AirUnitsTypes:
-		ProtectionTypes:
+		RetargetDelay: 250
+		FightBackChance: 10
 	UnitBuilderBotModule@easyAI:
 		RequiresCondition: enable-easy-ai
 		UnitQueues: Unit.Ants, Unit.Beetles, Unit.Scorpions, Unit.Spiders, Unit.Wasps
@@ -50,16 +47,6 @@ Player:
 			wasps_light: 60
 			wasps_medium: 30
 			wasps_heavy: 10
-	SquadManagerBotModule@mediumAI:
-		RequiresCondition: enable-medium-ai
-		SquadSize: 10
-		SquadSizeRandomBonus: 5
-		RushInterval: 500
-		AssignRolesInterval: 25
-		AttackForceInterval: 40
-		RushAttackScanRadius: 25
-		AirUnitsTypes:
-		ProtectionTypes:
 	UnitBuilderBotModule@mediumAI:
 		RequiresCondition: enable-medium-ai
 		UnitQueues: Unit.Ants, Unit.Beetles, Unit.Scorpions, Unit.Spiders, Unit.Wasps
@@ -79,16 +66,6 @@ Player:
 			wasps_light: 33
 			wasps_medium: 33
 			wasps_heavy: 33
-	SquadManagerBotModule@hardAI:
-		RequiresCondition: enable-hard-ai
-		SquadSize: 10
-		SquadSizeRandomBonus: 5
-		RushInterval: 250
-		AssignRolesInterval: 25
-		AttackForceInterval: 40
-		RushAttackScanRadius: 25
-		AirUnitsTypes:
-		ProtectionTypes:
 	UnitBuilderBotModule@hardAI:
 		RequiresCondition: enable-hard-ai
 		UnitQueues: Unit.Ants, Unit.Beetles, Unit.Scorpions, Unit.Spiders, Unit.Wasps

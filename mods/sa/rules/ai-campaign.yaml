@@ -29,81 +29,70 @@ Player:
 	GrantConditionOnBotOwner@ScorpionsAI:
 		Condition: enable-scorpions-ai
 		Bots: scorpions-ai
+	GrantConditionOnDifficulty@HardAI:
+		Difficulty: hard
+		Condition: hard-difficulty
+		AppliesToPlayer: false
 	ColonyBitPickupBotModule@allAI:
 		RequiresCondition: enable-ants-ai || enable-beetles-ai || enable-wasps-ai || enable-spiders-ai || enable-scorpions-ai
 	HealColonyBotModule@allAI:
 		RequiresCondition: enable-ants-ai || enable-beetles-ai || enable-wasps-ai || enable-spiders-ai || enable-scorpions-ai
-	SquadManagerBotModule@AntsAI:
+	ColonyAssaultBotModule@AntsAI:
 		RequiresCondition: enable-ants-ai
 		SquadSize: 10
 		SquadSizeRandomBonus: 5
-		RushInterval: 500
-		AssignRolesInterval: 25
-		AttackForceInterval: 40
-		RushAttackScanRadius: 25
 		ExcludeFromSquadsTypes: ants_light, spiders_light, scorpions_light
-		AirUnitsTypes:
-		ProtectionTypes:
+		AggressiveCondition: hard-difficulty
+		RetargetDelay: 250
+		FightBackChance: 10
 	UnitBuilderBotModule@AntsAI:
 		RequiresCondition: enable-ants-ai
 		UnitQueues: Unit.Ants, Unit.Beetles, Unit.Scorpions, Unit.Spiders, Unit.Wasps
 		UnitsToBuild:
-	SquadManagerBotModule@BeetlesAI:
+	ColonyAssaultBotModule@BeetlesAI:
 		RequiresCondition: enable-beetles-ai
 		SquadSize: 10
 		SquadSizeRandomBonus: 5
-		RushInterval: 500
-		AssignRolesInterval: 25
-		AttackForceInterval: 40
-		RushAttackScanRadius: 25
 		ExcludeFromSquadsTypes: ants_light, spiders_light, scorpions_light
-		AirUnitsTypes:
-		ProtectionTypes:
+		AggressiveCondition: hard-difficulty
+		RetargetDelay: 250
+		FightBackChance: 10
 	UnitBuilderBotModule@BeetlesAI:
 		RequiresCondition: enable-beetles-ai
 		UnitQueues: Unit.Ants, Unit.Beetles, Unit.Scorpions, Unit.Spiders, Unit.Wasps
 		UnitsToBuild:
-	SquadManagerBotModule@WaspsAI:
+	ColonyAssaultBotModule@WaspsAI:
 		RequiresCondition: enable-wasps-ai
 		SquadSize: 10
 		SquadSizeRandomBonus: 5
-		RushInterval: 500
-		AssignRolesInterval: 25
-		AttackForceInterval: 40
-		RushAttackScanRadius: 25
 		ExcludeFromSquadsTypes: ants_light, spiders_light, scorpions_light
-		AirUnitsTypes:
-		ProtectionTypes:
+		AggressiveCondition: hard-difficulty
+		RetargetDelay: 250
+		FightBackChance: 10
 	UnitBuilderBotModule@WaspsAI:
 		RequiresCondition: enable-wasps-ai
 		UnitQueues: Unit.Ants, Unit.Beetles, Unit.Scorpions, Unit.Spiders, Unit.Wasps
 		UnitsToBuild:
-	SquadManagerBotModule@SpidersAI:
+	ColonyAssaultBotModule@SpidersAI:
 		RequiresCondition: enable-spiders-ai
 		SquadSize: 10
 		SquadSizeRandomBonus: 5
-		RushInterval: 500
-		AssignRolesInterval: 25
-		AttackForceInterval: 40
-		RushAttackScanRadius: 25
 		ExcludeFromSquadsTypes: ants_light, spiders_light, scorpions_light
-		AirUnitsTypes:
-		ProtectionTypes:
+		AggressiveCondition: hard-difficulty
+		RetargetDelay: 250
+		FightBackChance: 10
 	UnitBuilderBotModule@SpidersAI:
 		RequiresCondition: enable-spiders-ai
 		UnitQueues: Unit.Ants, Unit.Beetles, Unit.Scorpions, Unit.Spiders, Unit.Wasps
 		UnitsToBuild:
-	SquadManagerBotModule@ScorpionsAI:
+	ColonyAssaultBotModule@ScorpionsAI:
 		RequiresCondition: enable-scorpions-ai
 		SquadSize: 10
 		SquadSizeRandomBonus: 5
-		RushInterval: 500
-		AssignRolesInterval: 25
-		AttackForceInterval: 40
-		RushAttackScanRadius: 25
 		ExcludeFromSquadsTypes: ants_light, spiders_light, scorpions_light
-		AirUnitsTypes:
-		ProtectionTypes:
+		AggressiveCondition: hard-difficulty
+		RetargetDelay: 250
+		FightBackChance: 10
 	UnitBuilderBotModule@ScorpionsAI:
 		RequiresCondition: enable-scorpions-ai
 		UnitQueues: Unit.Ants, Unit.Beetles, Unit.Scorpions, Unit.Spiders, Unit.Wasps

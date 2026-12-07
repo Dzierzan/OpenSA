@@ -32,8 +32,6 @@ Player:
 			wasps_light: 100
 			wasps_medium: 25
 			#wasps_heavy: 0
-	SquadManagerBotModule@AntsAI:
+	ColonyAssaultBotModule@AntsAI:
 		SquadSize: 20
 		SquadSizeRandomBonus: 5
-		AirUnitsTypes:
-		ProtectionTypes:
