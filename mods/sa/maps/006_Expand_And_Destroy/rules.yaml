@@ -15,7 +15,7 @@ Player:
 	-GrantConditionOnBotOwner@SpidersAI:
 	ExternalCondition@SpidersAI:
 		Condition: enable-spiders-ai
-	UnitBuilderBotModule@SpidersAI:
+	ColonyProductionBotModule@SpidersAI:
 		UnitsToBuild:
 			#ants_light: 0
 			#ants_medium: 0

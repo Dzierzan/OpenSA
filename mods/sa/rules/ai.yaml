@@ -28,7 +28,7 @@ Player:
 		SquadSizeRandomBonus: 5
 		RetargetDelay: 250
 		FightBackChance: 10
-	UnitBuilderBotModule@easyAI:
+	ColonyProductionBotModule@easyAI:
 		RequiresCondition: enable-easy-ai
 		UnitQueues: Unit.Ants, Unit.Beetles, Unit.Scorpions, Unit.Spiders, Unit.Wasps
 		UnitsToBuild:
@@ -47,7 +47,7 @@ Player:
 			wasps_light: 60
 			wasps_medium: 30
 			wasps_heavy: 10
-	UnitBuilderBotModule@mediumAI:
+	ColonyProductionBotModule@mediumAI:
 		RequiresCondition: enable-medium-ai
 		UnitQueues: Unit.Ants, Unit.Beetles, Unit.Scorpions, Unit.Spiders, Unit.Wasps
 		UnitsToBuild:
@@ -66,7 +66,7 @@ Player:
 			wasps_light: 33
 			wasps_medium: 33
 			wasps_heavy: 33
-	UnitBuilderBotModule@hardAI:
+	ColonyProductionBotModule@hardAI:
 		RequiresCondition: enable-hard-ai
 		UnitQueues: Unit.Ants, Unit.Beetles, Unit.Scorpions, Unit.Spiders, Unit.Wasps
 		UnitsToBuild:

@@ -15,7 +15,7 @@ Player:
 	-GrantConditionOnBotOwner@BeetlesAI:
 	ExternalCondition@BeetlesAI:
 		Condition: enable-beetles-ai
-	UnitBuilderBotModule@BeetlesAI:
+	ColonyProductionBotModule@BeetlesAI:
 		UnitsToBuild:
 			#ants_light: 0
 			ants_medium: 75

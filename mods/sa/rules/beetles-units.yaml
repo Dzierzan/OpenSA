@@ -2,6 +2,8 @@ beetles_light:
 	Inherits: ^BeetlesUnit
 	Tooltip:
 		Name: Lady Bug
+	BotSquadStrength:
+		Strength: 10
 	Health:
 		HP: 7600
 	Mobile:
@@ -22,6 +24,8 @@ beetles_medium:
 	Inherits: ^BeetlesUnit
 	Tooltip:
 		Name: Shrapnel
+	BotSquadStrength:
+		Strength: 9
 	Health:
 		HP: 20200
 	Mobile:
@@ -79,6 +83,8 @@ beetles_heavy:
 	Inherits: ^BeetlesUnit
 	Tooltip:
 		Name: Cannon
+	BotSquadStrength:
+		Strength: 11
 	Health:
 		HP: 7600
 	Mobile:

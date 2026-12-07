@@ -19,7 +19,7 @@ Player:
 	-GrantConditionOnBotOwner@AntsAI:
 	ExternalCondition@AntsAI:
 		Condition: enable-ants-ai
-	UnitBuilderBotModule@AntsAI:
+	ColonyProductionBotModule@AntsAI:
 		UnitsToBuild:
 			#ants_light: 0
 			ants_medium: 20
@@ -42,7 +42,7 @@ Player:
 	-GrantConditionOnBotOwner@WaspsAI:
 	ExternalCondition@WaspsAI:
 		Condition: enable-wasps-ai
-	UnitBuilderBotModule@WaspsAI:
+	ColonyProductionBotModule@WaspsAI:
 		UnitsToBuild:
 			ants_light: 15
 			ants_medium: 35
@@ -65,7 +65,7 @@ Player:
 	-GrantConditionOnBotOwner@SpidersAI:
 	ExternalCondition@SpidersAI:
 		Condition: enable-spiders-ai
-	UnitBuilderBotModule@SpidersAI:
+	ColonyProductionBotModule@SpidersAI:
 		UnitsToBuild:
 			ants_light: 10
 			ants_medium: 30
@@ -88,7 +88,7 @@ Player:
 	-GrantConditionOnBotOwner@ScorpionsAI:
 	ExternalCondition@ScorpionsAI:
 		Condition: enable-scorpions-ai
-	UnitBuilderBotModule@ScorpionsAI:
+	ColonyProductionBotModule@ScorpionsAI:
 		UnitsToBuild:
 			ants_light: 33
 			ants_medium: 33

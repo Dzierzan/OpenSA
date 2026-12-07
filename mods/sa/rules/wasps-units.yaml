@@ -2,6 +2,8 @@ wasps_light:
 	Inherits: ^WaspsUnit
 	Tooltip:
 		Name: Assault
+	BotSquadStrength:
+		Strength: 12
 	Health:
 		HP: 5300
 	Mobile:
@@ -24,6 +26,8 @@ wasps_medium:
 	Inherits: ^WaspsUnit
 	Tooltip:
 		Name: Parasite
+	BotSquadStrength:
+		Strength: 6
 	Health:
 		HP: 11000
 	Mobile:
@@ -50,6 +54,8 @@ wasps_heavy:
 	Inherits: ^WaspsUnit
 	Tooltip:
 		Name: Sonic
+	BotSquadStrength:
+		Strength: 23
 	Health:
 		HP: 15400
 	Mobile:

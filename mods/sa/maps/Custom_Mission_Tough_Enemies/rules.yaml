@@ -17,7 +17,7 @@ Player:
 	-GrantConditionOnBotOwner@WaspsAI:
 	ExternalCondition@WaspsAI:
 		Condition: enable-wasps-ai
-	UnitBuilderBotModule@WaspsAI:
+	ColonyProductionBotModule@WaspsAI:
 		UnitsToBuild:
 			#ants_light: 0
 			ants_medium: 75
@@ -40,7 +40,7 @@ Player:
 	-GrantConditionOnBotOwner@SpidersAI:
 	ExternalCondition@SpidersAI:
 		Condition: enable-spiders-ai
-	UnitBuilderBotModule@SpidersAI:
+	ColonyProductionBotModule@SpidersAI:
 		UnitsToBuild:
 			#ants_light: 0
 			ants_medium: 75

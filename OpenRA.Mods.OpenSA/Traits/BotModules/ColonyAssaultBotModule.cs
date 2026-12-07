@@ -14,24 +14,40 @@ using System.Linq;
 using OpenRA.Mods.Common;
 using OpenRA.Mods.Common.Traits;
 using OpenRA.Mods.OpenSA.Traits.Colony;
+using OpenRA.Primitives;
 using OpenRA.Support;
 using OpenRA.Traits;
 
 namespace OpenRA.Mods.OpenSA.Traits.BotModules
 {
 	[TraitLocation(SystemActors.Player)]
-	[Desc("Put this on the Player actor. Gathers units into squads that go after enemy colony buildings one by one.")]
+	[Desc("Put this on the Player actor. Every colony gathers the units it produces into its own squads,",
+		"which go after enemy colony buildings one by one.")]
 	public class ColonyAssaultBotModuleInfo : ConditionalTraitInfo
 	{
 		[ActorReference]
 		[Desc("Actor types that never join a squad.")]
 		public readonly HashSet<string> ExcludeFromSquadsTypes = [];
 
-		[Desc("Minimum number of units gathered at home before a squad is sent out.")]
+		[Desc("A colony sends out its units once they are at least this many, even if they are not strong enough yet.")]
 		public readonly int SquadSize = 8;
 
 		[Desc("Random number of up to this many units is added to the squad size.")]
 		public readonly int SquadSizeRandomBonus = 5;
+
+		[Desc("A colony sends out its units once their combined strength reaches this value.",
+			"Unit strength is set with BotSquadStrength on the unit. Set to 0 to only use SquadSize.")]
+		public readonly int SquadStrength = 70;
+
+		[Desc("Random strength of up to this much is added to SquadStrength.")]
+		public readonly int SquadStrengthRandomBonus = 30;
+
+		[Desc("Strong units never leave in squads smaller than this.")]
+		public readonly int MinSquadSize = 4;
+
+		[Desc("Units not produced by a colony (e.g. placed on the map) join the closest own colony within this many cells.",
+			"Otherwise they form squads with other homeless units.")]
+		public readonly int MaxHomeDistance = 20;
 
 		[Desc("Delay (in ticks) between looking for new units.")]
 		public readonly int AssignRolesInterval = 25;
@@ -64,8 +80,15 @@ namespace OpenRA.Mods.OpenSA.Traits.BotModules
 		public override object Create(ActorInitializer init) { return new ColonyAssaultBotModule(init.Self, this); }
 	}
 
-	public class ColonyAssaultBotModule : ConditionalTrait<ColonyAssaultBotModuleInfo>, IBotTick, IBotRespondToAttack
+	public class ColonyAssaultBotModule : ConditionalTrait<ColonyAssaultBotModuleInfo>, IBotTick, IBotRespondToAttack, INotifyOtherProduction
 	{
+		sealed class Home
+		{
+			public readonly List<Actor> UnitsAtHome = [];
+			public int SquadSize;
+			public int SquadStrength;
+		}
+
 		sealed class AssaultSquad
 		{
 			public readonly HashSet<Actor> Units = [];
@@ -81,7 +104,12 @@ namespace OpenRA.Mods.OpenSA.Traits.BotModules
 		readonly MersenneTwister random;
 
 		readonly HashSet<Actor> activeUnits = [];
-		readonly List<Actor> unitsAtHome = [];
+		readonly Dictionary<Actor, Home> homes = [];
+		readonly Home homeless = new();
+		readonly Dictionary<Actor, Actor> producedBy = [];
+		readonly List<Actor> ownColonies = [];
+		readonly List<Actor> lostHomes = [];
+		readonly Dictionary<ActorInfo, int> unitStrength = [];
 		readonly List<AssaultSquad> squads = [];
 		readonly Dictionary<Actor, int> nextFightBackRoll = [];
 		readonly Dictionary<Actor, Actor> fightingBack = [];
@@ -117,6 +145,46 @@ namespace OpenRA.Mods.OpenSA.Traits.BotModules
 			// Spread out the work of multiple bots.
 			assignRolesTicks = random.Next(0, Info.AssignRolesInterval);
 			squadUpdateTicks = random.Next(0, Info.SquadUpdateInterval);
+			RollSquadSize(homeless);
+		}
+
+		void RollSquadSize(Home home)
+		{
+			home.SquadSize = Info.SquadSize + random.Next(Info.SquadSizeRandomBonus + 1);
+			home.SquadStrength = Info.SquadStrength + random.Next(Info.SquadStrengthRandomBonus + 1);
+		}
+
+		int StrengthOf(Actor a)
+		{
+			if (!unitStrength.TryGetValue(a.Info, out var strength))
+			{
+				strength = a.Info.TraitInfoOrDefault<BotSquadStrengthInfo>()?.Strength ?? 0;
+				unitStrength.Add(a.Info, strength);
+			}
+
+			return strength;
+		}
+
+		bool IsReadyToLeave(Home home)
+		{
+			var count = home.UnitsAtHome.Count;
+			if (count >= home.SquadSize)
+				return true;
+
+			if (Info.SquadStrength <= 0 || count < Info.MinSquadSize)
+				return false;
+
+			var strength = 0;
+			foreach (var a in home.UnitsAtHome)
+				strength += StrengthOf(a);
+
+			return strength >= home.SquadStrength;
+		}
+
+		void INotifyOtherProduction.UnitProducedByOther(Actor self, Actor producer, Actor produced, string productionType, TypeDictionary init)
+		{
+			if (!IsTraitDisabled && produced.Owner == player && producer.Owner == player)
+				producedBy[produced] = producer;
 		}
 
 		bool CannotBeOrdered(Actor a)
@@ -135,7 +203,7 @@ namespace OpenRA.Mods.OpenSA.Traits.BotModules
 			{
 				assignRolesTicks = Info.AssignRolesInterval;
 				FindNewUnits();
-				CreateSquad();
+				CreateSquads();
 			}
 
 			if (--squadUpdateTicks <= 0)
@@ -152,29 +220,106 @@ namespace OpenRA.Mods.OpenSA.Traits.BotModules
 		void FindNewUnits()
 		{
 			activeUnits.RemoveWhere(CannotBeOrdered);
-			unitsAtHome.RemoveAll(CannotBeOrdered);
+			homeless.UnitsAtHome.RemoveAll(CannotBeOrdered);
 
-			var newUnits = world.ActorsHavingTrait<Mobile>()
-				.Where(a => a.Owner == player && !activeUnits.Contains(a)
-					&& !Info.ExcludeFromSquadsTypes.Contains(a.Info.Name)
-					&& a.Info.HasTraitInfo<AttackBaseInfo>());
-
-			foreach (var a in newUnits)
+			lostHomes.Clear();
+			foreach (var (colony, home) in homes)
 			{
-				activeUnits.Add(a);
-				unitsAtHome.Add(a);
+				home.UnitsAtHome.RemoveAll(CannotBeOrdered);
+				if (CannotBeOrdered(colony))
+					lostHomes.Add(colony);
 			}
+
+			// Units of a lost colony move in with the closest colony that is left.
+			var coloniesKnown = false;
+			foreach (var colony in lostHomes)
+			{
+				var units = homes[colony].UnitsAtHome;
+				homes.Remove(colony);
+				if (units.Count == 0)
+					continue;
+
+				if (!coloniesKnown)
+				{
+					FindOwnColonies();
+					coloniesKnown = true;
+				}
+
+				var newHome = ownColonies.Count > 0 ? GetHome(ownColonies.ClosestToIgnoringPath(colony.CenterPosition)) : homeless;
+				newHome.UnitsAtHome.AddRange(units);
+			}
+
+			var maxHomeDistanceSquared = WDist.FromCells(Info.MaxHomeDistance).LengthSquared;
+			foreach (var a in world.ActorsHavingTrait<Mobile>())
+			{
+				if (a.Owner != player || activeUnits.Contains(a)
+					|| Info.ExcludeFromSquadsTypes.Contains(a.Info.Name) || !a.Info.HasTraitInfo<AttackBaseInfo>())
+					continue;
+
+				activeUnits.Add(a);
+
+				if (producedBy.Remove(a, out var producer) && !CannotBeOrdered(producer))
+				{
+					GetHome(producer).UnitsAtHome.Add(a);
+					continue;
+				}
+
+				if (!coloniesKnown)
+				{
+					FindOwnColonies();
+					coloniesKnown = true;
+				}
+
+				var closest = ownColonies.ClosestToIgnoringPath(a.CenterPosition);
+				if (closest != null && (closest.CenterPosition - a.CenterPosition).HorizontalLengthSquared <= maxHomeDistanceSquared)
+					GetHome(closest).UnitsAtHome.Add(a);
+				else
+					homeless.UnitsAtHome.Add(a);
+			}
+
+			// Drop production notes of units that will never join a squad.
+			if (producedBy.Count > 0)
+				foreach (var a in producedBy.Keys.ToList())
+					if (CannotBeOrdered(a) || activeUnits.Contains(a)
+						|| Info.ExcludeFromSquadsTypes.Contains(a.Info.Name) || !a.Info.HasTraitInfo<AttackBaseInfo>())
+						producedBy.Remove(a);
 		}
 
-		void CreateSquad()
+		void FindOwnColonies()
 		{
-			var squadSize = Info.SquadSize + random.Next(Info.SquadSizeRandomBonus + 1);
-			if (unitsAtHome.Count < squadSize)
+			ownColonies.Clear();
+			ownColonies.AddRange(world.ActorsHavingTrait<Colony.Colony>().Where(a => a.Owner == player && !a.IsDead && a.IsInWorld));
+		}
+
+		Home GetHome(Actor colony)
+		{
+			if (!homes.TryGetValue(colony, out var home))
+			{
+				home = new Home();
+				RollSquadSize(home);
+				homes.Add(colony, home);
+			}
+
+			return home;
+		}
+
+		void CreateSquads()
+		{
+			foreach (var home in homes.Values)
+				CreateSquad(home);
+
+			CreateSquad(homeless);
+		}
+
+		void CreateSquad(Home home)
+		{
+			if (!IsReadyToLeave(home))
 				return;
 
 			var squad = new AssaultSquad();
-			squad.Units.UnionWith(unitsAtHome);
-			unitsAtHome.Clear();
+			squad.Units.UnionWith(home.UnitsAtHome);
+			home.UnitsAtHome.Clear();
+			RollSquadSize(home);
 			squads.Add(squad);
 		}
 

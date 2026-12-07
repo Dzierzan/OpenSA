@@ -2,6 +2,8 @@ ants_light:
 	Inherits: ^AntsUnit
 	Tooltip:
 		Name: Soldier
+	BotSquadStrength:
+		Strength: 2
 	Health:
 		HP: 5300
 	Mobile:
@@ -21,6 +23,8 @@ ants_medium:
 	Inherits: ^AntsUnit
 	Tooltip:
 		Name: Grenadier
+	BotSquadStrength:
+		Strength: 4
 	Health:
 		HP: 4400
 	Mobile:
@@ -40,6 +44,8 @@ ants_heavy:
 	Inherits: ^AntsUnit
 	Tooltip:
 		Name: Bazooka
+	BotSquadStrength:
+		Strength: 6
 	Health:
 		HP: 7350
 	Mobile:

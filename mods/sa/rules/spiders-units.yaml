@@ -2,6 +2,8 @@ spiders_light:
 	Inherits: ^SpidersUnit
 	Tooltip:
 		Name: Black widow
+	BotSquadStrength:
+		Strength: 5
 	Health:
 		HP: 15400
 	Mobile:
@@ -21,6 +23,8 @@ spiders_medium:
 	Inherits: ^SpidersUnit
 	Tooltip:
 		Name: Sniper
+	BotSquadStrength:
+		Strength: 10
 	Health:
 		HP: 6900
 	Mobile:
@@ -40,6 +44,8 @@ spiders_heavy:
 	Inherits: ^SpidersUnit
 	Tooltip:
 		Name: Missile
+	BotSquadStrength:
+		Strength: 17
 	Health:
 		HP: 13000
 	Mobile:

@@ -45,7 +45,7 @@ Player:
 		AggressiveCondition: hard-difficulty
 		RetargetDelay: 250
 		FightBackChance: 10
-	UnitBuilderBotModule@AntsAI:
+	ColonyProductionBotModule@AntsAI:
 		RequiresCondition: enable-ants-ai
 		UnitQueues: Unit.Ants, Unit.Beetles, Unit.Scorpions, Unit.Spiders, Unit.Wasps
 		UnitsToBuild:
@@ -57,7 +57,7 @@ Player:
 		AggressiveCondition: hard-difficulty
 		RetargetDelay: 250
 		FightBackChance: 10
-	UnitBuilderBotModule@BeetlesAI:
+	ColonyProductionBotModule@BeetlesAI:
 		RequiresCondition: enable-beetles-ai
 		UnitQueues: Unit.Ants, Unit.Beetles, Unit.Scorpions, Unit.Spiders, Unit.Wasps
 		UnitsToBuild:
@@ -69,7 +69,7 @@ Player:
 		AggressiveCondition: hard-difficulty
 		RetargetDelay: 250
 		FightBackChance: 10
-	UnitBuilderBotModule@WaspsAI:
+	ColonyProductionBotModule@WaspsAI:
 		RequiresCondition: enable-wasps-ai
 		UnitQueues: Unit.Ants, Unit.Beetles, Unit.Scorpions, Unit.Spiders, Unit.Wasps
 		UnitsToBuild:
@@ -81,7 +81,7 @@ Player:
 		AggressiveCondition: hard-difficulty
 		RetargetDelay: 250
 		FightBackChance: 10
-	UnitBuilderBotModule@SpidersAI:
+	ColonyProductionBotModule@SpidersAI:
 		RequiresCondition: enable-spiders-ai
 		UnitQueues: Unit.Ants, Unit.Beetles, Unit.Scorpions, Unit.Spiders, Unit.Wasps
 		UnitsToBuild:
@@ -93,7 +93,7 @@ Player:
 		AggressiveCondition: hard-difficulty
 		RetargetDelay: 250
 		FightBackChance: 10
-	UnitBuilderBotModule@ScorpionsAI:
+	ColonyProductionBotModule@ScorpionsAI:
 		RequiresCondition: enable-scorpions-ai
 		UnitQueues: Unit.Ants, Unit.Beetles, Unit.Scorpions, Unit.Spiders, Unit.Wasps
 		UnitsToBuild:

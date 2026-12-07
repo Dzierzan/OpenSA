@@ -14,7 +14,7 @@ Player:
 	-GrantConditionOnBotOwner@WaspsAI:
 	ExternalCondition@WaspsAI:
 		Condition: enable-wasps-ai
-	UnitBuilderBotModule@WaspsAI:
+	ColonyProductionBotModule@WaspsAI:
 		UnitsToBuild:
 			ants_light: 100
 			#ants_medium: 0

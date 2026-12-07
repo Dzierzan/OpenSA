@@ -2,6 +2,8 @@ scorpions_light:
 	Inherits: ^ScorpionsUnit
 	Tooltip:
 		Name: Savage
+	BotSquadStrength:
+		Strength: 6
 	Health:
 		HP: 17528
 	Mobile:
@@ -21,6 +23,8 @@ scorpions_medium:
 	Inherits: ^ScorpionsUnit
 	Tooltip:
 		Name: Spear Gun
+	BotSquadStrength:
+		Strength: 10
 	Health:
 		HP: 8600
 	Mobile:
@@ -42,6 +46,8 @@ scorpions_heavy:
 	Inherits: ^ScorpionsUnit
 	Tooltip:
 		Name: Ninja
+	BotSquadStrength:
+		Strength: 18
 	Health:
 		HP: 12900
 	Mobile:
