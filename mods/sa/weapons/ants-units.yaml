@@ -18,7 +18,7 @@ ants_medium:
 	Projectile: Bullet
 		Speed: 260
 		Blockable: false
-		LaunchAngle: 100 #62 
+		LaunchAngle: 100
 		Inaccuracy: 813
 		Image: projectiles
 		Sequences: grenade

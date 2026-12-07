@@ -1,37 +1,3 @@
-ant_bull_pirate:
-	ValidTargets: Ground, Paralyzed, Water
-	Range: 1c0
-	ReloadDelay: 8
-	Report: sa|bits/sounds/ANTCRUNCH.wav
-	InvalidTargets: Colony, Air
-	Projectile: InstantHit
-	Warhead@Damage: SpreadDamage
-		Damage: 200
-		Spread: 1
-		ValidTargets: Ground, Paralyzed, Water
-
-ants_grenadier_pirate:
-	ValidTargets: Ground, Paralyzed, Water, Air, Colony
-	ReloadDelay: 40 #50
-	Range: 6c0
-	Projectile: Bullet
-		Speed: 230
-		Blockable: false
-		LaunchAngle: 100 #62
-		Inaccuracy: 813
-		Image: projectiles
-		Sequences: grenade
-	Warhead@Damage: SpreadDamage
-		Spread: 256
-		Falloff: 100, 50, 25, 0
-		Damage: 1470
-		ValidTargets: Ground, Paralyzed, Water, Air, Colony
-	Warhead@Effect: CreateEffect
-		Image: explosions
-		Explosions: medium_explosion
-		ImpactSounds: sa|bits/sounds/EXPLOSION1.wav
-		ValidTargets: Ground, Air, Paralyzed, Water, Colony
-
 dragonfly_left:
 	ValidTargets: Ground, Paralyzed, Water, Air, Colony
 	ReloadDelay: 5

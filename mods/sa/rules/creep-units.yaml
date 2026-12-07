@@ -13,7 +13,7 @@ ant_bull_pirate:
 	Voiced:
 		VoiceSet: AntsVoice
 	Armament:
-		Weapon: ant_bull_pirate
+		Weapon: ants_light
 		PauseOnCondition: paralyzed
 	PirateAnt:
 	AutoTarget:
@@ -36,9 +36,9 @@ ants_grenadier_pirate:
 	Voiced:
 		VoiceSet: AntsVoice
 	Armament:
-		Weapon: ants_grenadier_pirate
+		Weapon: ants_medium
 		FireDelay: 10
-		LocalOffset: 500,0,555
+		LocalOffset: 500,500,0
 		PauseOnCondition: paralyzed
 	PirateAnt:
 	AutoTarget:
@@ -68,7 +68,7 @@ ants_bazooka_pirate:
 	Armament:
 		Weapon: ants_heavy
 		FireDelay: 9
-		LocalOffset: 550,0,0
+		LocalOffset: 550,250,0
 		PauseOnCondition: paralyzed
 	PirateAnt:
 	AutoTarget:
