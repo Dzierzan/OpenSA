@@ -1,8 +1,9 @@
 ant_bull_pirate:
 	ValidTargets: Ground, Paralyzed, Water
 	Range: 1c0
-	ReloadDelay: 8 #8
-	Report: sa|bits/sounds/ANTCRUNCH.wav #sounds|ANTCRUNCH.SDF
+	ReloadDelay: 8
+	Report: sa|bits/sounds/ANTCRUNCH.wav
+	InvalidTargets: Colony, Air
 	Projectile: InstantHit
 	Warhead@Damage: SpreadDamage
 		Damage: 200

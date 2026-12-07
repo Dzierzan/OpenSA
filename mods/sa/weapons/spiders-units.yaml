@@ -2,8 +2,8 @@ spiders_light:
 	ValidTargets: Ground, Paralyzed, Water
 	Range: 1c512
 	ReloadDelay: 8
-	Report: sa|bits/sounds/ANTCRUNCH.wav #sounds|ANTCRUNCH.SDF
-	InvalidTargets: Colony
+	Report: sa|bits/sounds/ANTCRUNCH.wav
+	InvalidTargets: Colony, Air
 	Projectile: InstantHit
 	Warhead@Damage: SpreadDamage
 		Damage: 550

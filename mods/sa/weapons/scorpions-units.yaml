@@ -3,7 +3,7 @@ scorpions_light:
 	Range: 1c512
 	ReloadDelay: 8
 	Report: sa|bits/sounds/SAVAGEATTACK.wav
-	InvalidTargets: Colony
+	InvalidTargets: Colony, Air
 	Projectile: InstantHit
 	Warhead@Damage: SpreadDamage
 		Damage: 715
