@@ -2,7 +2,7 @@ ants_light:
 	ValidTargets: Ground, Paralyzed, Water
 	Range: 1c512
 	ReloadDelay: 8
-	Report: sa|bits/sounds/ANTCRUNCH.wav #sounds|ANTCRUNCH.SDF
+	Report: sa|bits/sounds/ANTCRUNCH.wav
 	InvalidTargets: Colony
 	Projectile: InstantHit
 	Warhead@Damage: SpreadDamage
