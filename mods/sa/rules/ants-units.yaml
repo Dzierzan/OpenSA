@@ -1,7 +1,5 @@
 ants_light:
-	Inherits@1: ^AntsUnit
-	Inherits@2: ^AutoTargetDefault
-	Inherits@3: ^Paralyzed
+	Inherits: ^AntsUnit
 	Tooltip:
 		Name: Soldier
 	Health:
@@ -20,9 +18,7 @@ ants_light:
 		InitialStanceAI: AttackAnything
 
 ants_medium:
-	Inherits@1: ^AntsUnit
-	Inherits@2: ^AutoTargetDefault
-	Inherits@3: ^Paralyzed
+	Inherits: ^AntsUnit
 	Tooltip:
 		Name: Grenadier
 	Health:
@@ -41,9 +37,7 @@ ants_medium:
 		ScanRadius: 6
 
 ants_heavy:
-	Inherits@1: ^AntsUnit
-	Inherits@2: ^AutoTargetDefault
-	Inherits@3: ^Paralyzed
+	Inherits: ^AntsUnit
 	Tooltip:
 		Name: Bazooka
 	Health:

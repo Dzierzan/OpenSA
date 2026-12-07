@@ -162,7 +162,9 @@
 		Modifier: 0
 
 ^CoreUnit:
-	Inherits: ^CoreCreature
+	Inherits@1: ^CoreCreature
+	Inherits@2: ^Paralyzed
+	Inherits@3: ^AutoTargetDefault
 	Mobile:
 		Locomotor: unit
 		PreviewFacing: 0
@@ -329,7 +331,7 @@
 		TargetTypes: Paralyzed
 		RequiresCondition: paralyzed
 
-^Bomber:
+^CoreCreepFlyer:
 	Inherits: ^CoreCreature
 	Inherits: ^Paralyzed_Flyer
 	Targetable:

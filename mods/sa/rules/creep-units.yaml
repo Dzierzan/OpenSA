@@ -1,7 +1,5 @@
 ant_bull_pirate:
-	Inherits@1: ^CoreNeutralUnit
-	Inherits@2: ^AutoTargetDefault
-	Inherits@3: ^Paralyzed
+	Inherits: ^CoreNeutralUnit
 	Tooltip:
 		Name: Bull Ant
 	Health:
@@ -22,9 +20,7 @@ ant_bull_pirate:
 		InitialStanceAI: AttackAnything
 
 ants_grenadier_pirate:
-	Inherits@1: ^CoreNeutralUnit
-	Inherits@2: ^AutoTargetDefault
-	Inherits@3: ^Paralyzed
+	Inherits: ^CoreNeutralUnit
 	Tooltip:
 		Name: Pirate Grenadier
 	Health:
@@ -54,9 +50,7 @@ ants_flying_machine_pilot:
 	-MapEditorData:
 
 ants_bazooka_pirate:
-	Inherits@1: ^CoreNeutralUnit
-	Inherits@2: ^AutoTargetDefault
-	Inherits@3: ^Paralyzed
+	Inherits: ^CoreNeutralUnit
 	Tooltip:
 		Name: Pirate Bazooka
 	Health:
@@ -77,7 +71,7 @@ ants_bazooka_pirate:
 		InitialStanceAI: AttackAnything
 
 dragonfly:
-	Inherits: ^Bomber
+	Inherits: ^CoreCreepFlyer
 	Tooltip:
 		Name: Dragonfly
 	Health:
@@ -112,7 +106,7 @@ dragonfly:
 		SoundFiles: sa|bits/sounds/BOMBERBUZZ.wav
 
 fly:
-	Inherits: ^Bomber
+	Inherits: ^CoreCreepFlyer
 	Tooltip:
 		Name: Desert Fly
 	Health:
@@ -127,7 +121,7 @@ fly:
 		SoundFiles: sa|bits/sounds/FLYBUZZ.wav
 
 moth:
-	Inherits: ^Bomber
+	Inherits: ^CoreCreepFlyer
 	Tooltip:
 		Name: Spawn Moth
 	Health:
@@ -162,7 +156,7 @@ moth:
 		SoundFiles: sa|bits/sounds/MOTHFLUTTER.wav
 
 flying_machine:
-	Inherits: ^Bomber
+	Inherits: ^CoreCreepFlyer
 	Tooltip:
 		Name: Flying Machine
 	Health:

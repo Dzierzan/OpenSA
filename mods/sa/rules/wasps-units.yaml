@@ -1,6 +1,5 @@
 wasps_light:
-	Inherits@1: ^WaspsUnit
-	Inherits@2: ^AutoTargetDefault
+	Inherits: ^WaspsUnit
 	Tooltip:
 		Name: Assault
 	Health:
@@ -22,8 +21,7 @@ wasps_light:
 		TargetTypes: Ground, wasp
 
 wasps_medium:
-	Inherits@1: ^WaspsUnit
-	Inherits@2: ^AutoTargetDefault
+	Inherits: ^WaspsUnit
 	Tooltip:
 		Name: Parasite
 	Health:
@@ -49,8 +47,7 @@ wasps_medium:
 		TargetTypes: Ground, wasp
 
 wasps_heavy:
-	Inherits@1: ^WaspsUnit
-	Inherits@2: ^AutoTargetDefault
+	Inherits: ^WaspsUnit
 	Tooltip:
 		Name: Sonic
 	Health:

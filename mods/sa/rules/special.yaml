@@ -123,9 +123,7 @@
 		Modifier: 200
 
 slapfighter:
-	Inherits@1: ^SpecialUnit
-	Inherits@2: ^AutoTargetDefault
-	Inherits@3: ^Paralyzed
+	Inherits: ^SpecialUnit
 	Tooltip:
 		Name: Slapfight Fighter
 	Armament:
@@ -135,9 +133,7 @@ slapfighter:
 		PauseOnCondition: paralyzed
 
 spacefighter:
-	Inherits@1: ^SpecialUnit
-	Inherits@2: ^AutoTargetDefault
-	Inherits@3: ^Paralyzed
+	Inherits: ^SpecialUnit
 	Tooltip:
 		Name: Spacefighter
 	Armament:

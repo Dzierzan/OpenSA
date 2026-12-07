@@ -1,7 +1,5 @@
 scorpions_light:
-	Inherits@1: ^ScorpionsUnit
-	Inherits@2: ^AutoTargetDefault
-	Inherits@3: ^Paralyzed
+	Inherits: ^ScorpionsUnit
 	Tooltip:
 		Name: Savage
 	Health:
@@ -20,9 +18,7 @@ scorpions_light:
 		InitialStanceAI: AttackAnything
 
 scorpions_medium:
-	Inherits@1: ^ScorpionsUnit
-	Inherits@2: ^AutoTargetDefault
-	Inherits@3: ^Paralyzed
+	Inherits: ^ScorpionsUnit
 	Tooltip:
 		Name: Spear Gun
 	Health:
@@ -43,9 +39,7 @@ scorpions_medium:
 		ScanRadius: 17
 
 scorpions_heavy:
-	Inherits@1: ^ScorpionsUnit
-	Inherits@2: ^AutoTargetDefault
-	Inherits@3: ^Paralyzed
+	Inherits: ^ScorpionsUnit
 	Tooltip:
 		Name: Ninja
 	Health:

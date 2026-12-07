@@ -1,7 +1,5 @@
 spiders_light:
-	Inherits@1: ^SpidersUnit
-	Inherits@2: ^AutoTargetDefault
-	Inherits@3: ^Paralyzed
+	Inherits: ^SpidersUnit
 	Tooltip:
 		Name: Black widow
 	Health:
@@ -20,9 +18,7 @@ spiders_light:
 		InitialStanceAI: AttackAnything
 
 spiders_medium:
-	Inherits@1: ^SpidersUnit
-	Inherits@2: ^AutoTargetDefault
-	Inherits@3: ^Paralyzed
+	Inherits: ^SpidersUnit
 	Tooltip:
 		Name: Sniper
 	Health:
@@ -41,9 +37,7 @@ spiders_medium:
 		ScanRadius: 13
 
 spiders_heavy:
-	Inherits@1: ^SpidersUnit
-	Inherits@2: ^AutoTargetDefault
-	Inherits@3: ^Paralyzed
+	Inherits: ^SpidersUnit
 	Tooltip:
 		Name: Missile
 	Health:

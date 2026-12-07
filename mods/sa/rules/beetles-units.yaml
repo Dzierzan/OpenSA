@@ -1,7 +1,5 @@
 beetles_light:
-	Inherits@1: ^BeetlesUnit
-	Inherits@2: ^AutoTargetDefault
-	Inherits@3: ^Paralyzed
+	Inherits: ^BeetlesUnit
 	Tooltip:
 		Name: Lady Bug
 	Health:
@@ -21,9 +19,7 @@ beetles_light:
 		ScanRadius: 6
 
 beetles_medium:
-	Inherits@1: ^BeetlesUnit
-	Inherits@2: ^AutoTargetDefault
-	Inherits@3: ^Paralyzed
+	Inherits: ^BeetlesUnit
 	Tooltip:
 		Name: Shrapnel
 	Health:
@@ -80,9 +76,7 @@ beetles_medium:
 		ScanRadius: 6
 
 beetles_heavy:
-	Inherits@1: ^BeetlesUnit
-	Inherits@2: ^AutoTargetDefault
-	Inherits@3: ^Paralyzed
+	Inherits: ^BeetlesUnit
 	Tooltip:
 		Name: Cannon
 	Health:
