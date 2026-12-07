@@ -41,7 +41,7 @@ spiders_colony:
 		RealignDelay: -1
 	WithSpriteTurret@primary:
 		Turret: primary
-	Armament@primary:
+	TurretArmament@primary:
 		Name: primary
 		Turret: primary
 		Weapon: spiders_colony
@@ -58,7 +58,7 @@ spiders_colony:
 		RealignDelay: -1
 	WithSpriteTurret@secondary:
 		Turret: secondary
-	Armament@secondary:
+	TurretArmament@secondary:
 		Name: secondary
 		Turret: secondary
 		Weapon: spiders_colony
@@ -66,7 +66,7 @@ spiders_colony:
 		Armament: secondary
 		Turret: secondary
 		Sequence: shoot
-	AttackTurreted:
+	AttackIndependentTurrets:
 		Turrets: primary, secondary
 	Colony:
 		SpawnsActor: defeated_spiders_colony
@@ -92,7 +92,7 @@ defeated_spiders_colony:
 		RealignDelay: -1
 	WithSpriteTurret@primary:
 		Turret: primary
-	Armament@primary:
+	TurretArmament@primary:
 		Name: primary
 		Turret: primary
 		Weapon: spiders_colony
@@ -109,7 +109,7 @@ defeated_spiders_colony:
 		RealignDelay: -1
 	WithSpriteTurret@secondary:
 		Turret: secondary
-	Armament@secondary:
+	TurretArmament@secondary:
 		Name: secondary
 		Turret: secondary
 		Weapon: spiders_colony
@@ -117,7 +117,7 @@ defeated_spiders_colony:
 		Armament: secondary
 		Turret: secondary
 		Sequence: shoot
-	AttackTurreted:
+	AttackIndependentTurrets:
 		Turrets: primary, secondary
 	Building:
 		Dimensions: 6,6
