@@ -49,30 +49,10 @@ ants_grenadier_pirate:
 		InitialStanceAI: AttackAnything
 
 ants_flying_machine_pilot:
-	Inherits@1: ^CoreNeutralUnit
-	Inherits@2: ^AutoTargetDefault
-	Inherits@3: ^Paralyzed
-	Tooltip:
-		Name: Pirate Grenadier
-	Health:
-		HP: 4400
-	Mobile:
-		Speed: 92
-	Buildable:
-		BuildDuration: 200
-	Voiced:
-		VoiceSet: AntsVoice
-	Armament:
-		Weapon: ants_grenadier_pirate
-		FireDelay: 10
-		LocalOffset: 500,0,555
-		PauseOnCondition: paralyzed
+	Inherits: ants_grenadier_pirate
 	RenderSprites:
 		Image: ants_grenadier_pirate
-	AutoTarget:
-		ScanRadius: 8
-		InitialStance: AttackAnything
-		InitialStanceAI: AttackAnything
+	-PirateAnt:
 	-MapEditorData:
 
 ants_bazooka_pirate:
