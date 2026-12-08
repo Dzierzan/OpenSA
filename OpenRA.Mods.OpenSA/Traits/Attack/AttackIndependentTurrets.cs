@@ -284,6 +284,9 @@ namespace OpenRA.Mods.OpenSA.Traits.Attack
 
 			void Consider(in Target target, OpenRA.Player owner, BitSet<TargetableType> targetTypes)
 			{
+				if (target.Type == TargetType.Invalid)
+					return;
+
 				var priority = TargetPriority(self, owner, targetTypes);
 				if (priority == int.MinValue || priority < chosenPriority)
 					return;
