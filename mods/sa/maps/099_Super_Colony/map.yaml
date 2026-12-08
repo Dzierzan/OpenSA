@@ -1,4 +1,4 @@
-MapFormat: 11
+MapFormat: 12
 
 RequiresMod: sa
 
@@ -713,37 +713,13 @@ Actors:
 		Owner: Spiders
 		Location: 103,68
 		Facing: 0
-	Actor234: wasps_medium
-		Owner: Spiders
-		Location: 110,63
-		Facing: 0
 	Actor235: wasps_medium
 		Owner: Spiders
 		Location: 82,88
 		Facing: 15
-	Actor236: wasps_medium
-		Owner: Spiders
-		Location: 89,83
-		Facing: 0
-	Actor237: wasps_medium
-		Owner: Spiders
-		Location: 63,106
-		Facing: 0
 	Actor238: wasps_medium
 		Owner: Spiders
 		Location: 69,103
-		Facing: 0
-	Actor239: wasps_medium
-		Owner: Spiders
-		Location: 73,100
-		Facing: 0
-	Actor240: wasps_medium
-		Owner: Spiders
-		Location: 78,92
-		Facing: 0
-	Actor241: wasps_medium
-		Owner: Spiders
-		Location: 98,73
 		Facing: 0
 	Actor242: scorpions_heavy
 		Owner: Spiders
