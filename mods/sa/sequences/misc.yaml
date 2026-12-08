@@ -148,13 +148,23 @@ pips:
 		Length: 10
 
 rallypoint:
-	flag:
-		Filename: bits/flag.png
-		Length: 5
+	Defaults:
 		ZOffset: 3072
-		Tick: 150
-		Reverses: true
-		Offset: -6,-6
+		Offset: 0,-20
+	flag-ants:
+		Filename: bits/rallyflags.png
+	flag-beetles:
+		Filename: bits/rallyflags.png
+		Start: 1
+	flag-spiders:
+		Filename: bits/rallyflags.png
+		Start: 2
+	flag-wasps:
+		Filename: bits/rallyflags.png
+		Start: 3
+	flag-scorpions:
+		Filename: bits/rallyflags.png
+		Start: 4
 	circles:
 		Filename: bits/empty.png
 

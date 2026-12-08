@@ -190,6 +190,7 @@ productionbooster:
 	-ProductionQueue:
 	-ProductionCompleteSound:
 	-RallyPoint:
+	-FactionRallyPointFlag:
 	-CustomAppearsOnRadar:
 
 defeated_productionbooster:
@@ -266,6 +267,7 @@ firepowerbooster:
 	-ProductionQueue:
 	-ProductionCompleteSound:
 	-RallyPoint:
+	-FactionRallyPointFlag:
 	-CustomAppearsOnRadar:
 
 defeated_firepowerbooster:

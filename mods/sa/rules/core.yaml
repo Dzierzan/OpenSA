@@ -57,6 +57,14 @@
 		Cursor: move
 		Path: 5,5
 		LineWidth: 3
+		FlagSequence: circles # Flag is drawn by FactionRallyPointFlag
+	FactionRallyPointFlag:
+		FlagSequences:
+			ants: flag-ants
+			beetles: flag-beetles
+			scorpions: flag-scorpions
+			spiders: flag-spiders
+			wasps: flag-wasps
 	OwnerLostAction:
 		Action: Kill
 	MustBeDestroyed:

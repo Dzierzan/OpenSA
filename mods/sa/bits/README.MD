@@ -118,10 +118,10 @@ Author: Dzierzan, Gate 5 Creations
 Source: Swarm Assault
 Description: Additional facings.
 
-**flag.png**
-Author: Daniel Cook, Dzierzan
-Source: Hard Vacuum (https://lostgarden.home.blog/2005/03/27/game-post-mortem-hard-vacuum/)
-Description: Rally point flag.
+**rallyflags.png**
+Author: Dzierzan
+Source: Self-made based on the faction totems from the victory videos.
+Description: Faction rally point flags.
 
 **camera.png**
 Author: Dzierzan
