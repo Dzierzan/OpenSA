@@ -186,7 +186,7 @@ productionbooster:
 	ChangesHealth:
 		Step: 100
 		StartIfBelow: 100
-	-Production:
+	-ColonyProduction:
 	-ProductionQueue:
 	-ProductionCompleteSound:
 	-RallyPoint:
@@ -263,7 +263,7 @@ firepowerbooster:
 	ChangesHealth:
 		Step: 100
 		StartIfBelow: 100
-	-Production:
+	-ColonyProduction:
 	-ProductionQueue:
 	-ProductionCompleteSound:
 	-RallyPoint:

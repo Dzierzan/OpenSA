@@ -44,7 +44,7 @@
 		Range: 18c0
 	CustomAppearsOnRadar:
 	RadarColorFromFaction:
-	Production:
+	ColonyProduction:
 	ProductionQueue:
 		InfiniteBuildLimit: 1
 		ReadyAudio: UnitReady
