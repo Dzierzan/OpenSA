@@ -70,26 +70,26 @@ ants_grenadier_pirate:
 
 ants_bazooka_pirate:
 	idle:
-		Filename: bits/PirateBazooka.png
+		Filename: bits/ant_bazooka_pirate.png
 		Start: 0
 		Facings: 8
 		ZOffset: 1000
 	shoot:
-		Filename: bits/PirateBazooka.png
+		Filename: bits/ant_bazooka_pirate.png
 		Start: 32
 		Length: 2
 		Facings: 8
 		Tick: 267
 		ZOffset: 100
 	move:
-		Filename: bits/PirateBazooka.png
+		Filename: bits/ant_bazooka_pirate.png
 		Start: 8
 		Length: 3
 		Tick: 80
 		Facings: 8
 		ZOffset: 100
 	die:
-		Filename: bits/PirateBazooka.png
+		Filename: bits/ant_bazooka_pirate.png
 		Start: 48
 		Length: 2
 		Tick: 9000
