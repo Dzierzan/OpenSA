@@ -37,6 +37,9 @@ namespace OpenRA.Mods.OpenSA.Traits.BotModules
 
 	public class ColonyProductionBotModule : ConditionalTrait<ColonyProductionBotModuleInfo>, IBotTick, INotifyActorDisposing
 	{
+		// Keep the next unit queued behind the one in progress, so production never stops between units.
+		const int QueuedUnits = 2;
+
 		readonly OpenRA.World world;
 		readonly OpenRA.Player player;
 		readonly HashSet<string> unitQueues;
@@ -80,7 +83,11 @@ namespace OpenRA.Mods.OpenSA.Traits.BotModules
 			foreach (var tp in world.ActorsWithTrait<ProductionQueue>())
 			{
 				var queue = tp.Trait;
-				if (tp.Actor.Owner != player || !queue.Enabled || !unitQueues.Contains(queue.Info.Type) || queue.AllQueued().Any())
+				if (tp.Actor.Owner != player || !queue.Enabled || !unitQueues.Contains(queue.Info.Type))
+					continue;
+
+				var missing = QueuedUnits - queue.AllQueued().Count();
+				if (missing <= 0)
 					continue;
 
 				// Leave colonies that are healing alone, otherwise the heal module cancels the order right away.
@@ -93,13 +100,16 @@ namespace OpenRA.Mods.OpenSA.Traits.BotModules
 					countsReady = true;
 				}
 
-				var unit = ChooseUnitToBuild(queue);
-				if (unit == null)
-					continue;
+				for (var i = 0; i < missing; i++)
+				{
+					var unit = ChooseUnitToBuild(queue);
+					if (unit == null)
+						break;
 
-				// Count the ordered unit right away so the next colony picks with the new mix in mind.
-				unitCounts[unit] = unitCounts.GetValueOrDefault(unit) + 1;
-				bot.QueueOrder(Order.StartProduction(queue.Actor, unit, 1));
+					// Count the ordered unit right away so the next pick takes the new mix into account.
+					unitCounts[unit] = unitCounts.GetValueOrDefault(unit) + 1;
+					bot.QueueOrder(Order.StartProduction(queue.Actor, unit, 1));
+				}
 			}
 		}
 
@@ -109,6 +119,17 @@ namespace OpenRA.Mods.OpenSA.Traits.BotModules
 			foreach (var a in ownUnits.Actors)
 				if (!a.IsDead)
 					unitCounts[a.Info.Name] = unitCounts.GetValueOrDefault(a.Info.Name) + 1;
+
+			// Units already queued count too, otherwise every colony would queue the same type.
+			foreach (var tp in world.ActorsWithTrait<ProductionQueue>())
+			{
+				if (tp.Actor.Owner != player || !unitQueues.Contains(tp.Trait.Info.Type))
+					continue;
+
+				foreach (var item in tp.Trait.AllQueued())
+					if (Info.UnitsToBuild.ContainsKey(item.Item))
+						unitCounts[item.Item] = unitCounts.GetValueOrDefault(item.Item) + 1;
+			}
 		}
 
 		string ChooseUnitToBuild(ProductionQueue queue)
