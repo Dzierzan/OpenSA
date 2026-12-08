@@ -45,6 +45,7 @@ Player:
 		AggressiveCondition: hard-difficulty
 		RetargetDelay: 250
 		FightBackChance: 10
+		MaxCombinedColonies: 3
 	ColonyProductionBotModule@AntsAI:
 		RequiresCondition: enable-ants-ai
 		UnitQueues: Unit.Ants, Unit.Beetles, Unit.Scorpions, Unit.Spiders, Unit.Wasps
@@ -57,6 +58,7 @@ Player:
 		AggressiveCondition: hard-difficulty
 		RetargetDelay: 250
 		FightBackChance: 10
+		MaxCombinedColonies: 3
 	ColonyProductionBotModule@BeetlesAI:
 		RequiresCondition: enable-beetles-ai
 		UnitQueues: Unit.Ants, Unit.Beetles, Unit.Scorpions, Unit.Spiders, Unit.Wasps
@@ -69,6 +71,7 @@ Player:
 		AggressiveCondition: hard-difficulty
 		RetargetDelay: 250
 		FightBackChance: 10
+		MaxCombinedColonies: 3
 	ColonyProductionBotModule@WaspsAI:
 		RequiresCondition: enable-wasps-ai
 		UnitQueues: Unit.Ants, Unit.Beetles, Unit.Scorpions, Unit.Spiders, Unit.Wasps
@@ -81,6 +84,7 @@ Player:
 		AggressiveCondition: hard-difficulty
 		RetargetDelay: 250
 		FightBackChance: 10
+		MaxCombinedColonies: 3
 	ColonyProductionBotModule@SpidersAI:
 		RequiresCondition: enable-spiders-ai
 		UnitQueues: Unit.Ants, Unit.Beetles, Unit.Scorpions, Unit.Spiders, Unit.Wasps
@@ -93,6 +97,7 @@ Player:
 		AggressiveCondition: hard-difficulty
 		RetargetDelay: 250
 		FightBackChance: 10
+		MaxCombinedColonies: 3
 	ColonyProductionBotModule@ScorpionsAI:
 		RequiresCondition: enable-scorpions-ai
 		UnitQueues: Unit.Ants, Unit.Beetles, Unit.Scorpions, Unit.Spiders, Unit.Wasps

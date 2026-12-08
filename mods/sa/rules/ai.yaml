@@ -28,6 +28,7 @@ Player:
 		SquadSizeRandomBonus: 5
 		RetargetDelay: 250
 		FightBackChance: 10
+		MaxCombinedColonies: 3
 	ColonyProductionBotModule@easyAI:
 		RequiresCondition: enable-easy-ai
 		UnitQueues: Unit.Ants, Unit.Beetles, Unit.Scorpions, Unit.Spiders, Unit.Wasps
