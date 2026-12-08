@@ -1,24 +1,25 @@
 ants_light:
-	idle: #Upscaled/fixed sprites
-		Filename: bits/antblue.png
+	idle:
+		Filename: bits/ants_light.png
 		Facings: 8
 		ZOffset: 100
 	shoot:
 		Filename: bits/ants_light.png
+		Start: 8
 		Length: 2
 		Facings: 8
 		Tick: 213
 		ZOffset: 100
 	move:
 		Filename: bits/ants_light.png
-		Start: 16
+		Start: 24
 		Length: 3
 		Tick: 80
 		Facings: 8
 		ZOffset: 100
 	die:
 		Filename: bits/ants_light.png
-		Start: 40
+		Start: 48
 		Length: 2
 		Tick: 9000
 		ZOffset: -5000

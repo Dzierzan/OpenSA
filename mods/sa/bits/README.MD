@@ -1,7 +1,7 @@
-**antblue.png**
+**ants_light.png**
 Author: Dzierzan
 Source: Self-made.
-Description: Sized up idle sprites to the idle sprite match the rest of Soldier's sprites.
+Description: Sized up idle sprites (frames 0-7) to match the rest of Soldier's sprites.
 
 **AntsColonyTurret.png**
 Author: Dzierzan, Gate 5 Creations
