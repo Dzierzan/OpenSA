@@ -1,7 +1,7 @@
 Player:
 	MissionObjectives:
 		EarlyGameOver: true
-		GameOverDelay: 3000
+		GameOverDelay: 10000
 	DeveloperMode:
 		CheckboxEnabled: False
 	ColonyConquestVictoryConditions:

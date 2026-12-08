@@ -14,6 +14,7 @@ using System.Linq;
 using OpenRA.Mods.Common.Scripting;
 using OpenRA.Mods.Common.Traits;
 using OpenRA.Mods.Common.Widgets;
+using OpenRA.Mods.OpenSA.Traits.World;
 using OpenRA.Widgets;
 
 namespace OpenRA.Mods.OpenSA.Widgets.Logic
@@ -34,6 +35,9 @@ namespace OpenRA.Mods.OpenSA.Widgets.Logic
 			var menuRoot = ingameRoot.Get("MENU_ROOT");
 			var playerRoot = worldRoot.Get("PLAYER_ROOT");
 			var transition = ingameRoot.GetOrNull<GameOverTransitionWidget>("GAME_OVER_TRANSITION");
+
+			// Skirmish bots never get a win state of their own, so with only one human the game ends with the local player.
+			var soloHuman = world.LobbyInfo.NonBotClients.Count() == 1;
 
 			void SwitchToObserver()
 			{
@@ -64,7 +68,7 @@ namespace OpenRA.Mods.OpenSA.Widgets.Logic
 					// If skipped before MissionObjectives' GameOverDelay ran out, end the game now so the post-game screen shows straight away.
 					if (gameOver != null)
 						gameOver();
-					else if (!world.IsGameOver && world.Players.All(p => p.NonCombatant || p.WinState != WinState.Undefined || !p.HasObjectives))
+					else if (!world.IsGameOver && (soloHuman || world.Players.All(p => p.NonCombatant || p.WinState != WinState.Undefined || !p.HasObjectives)))
 						world.EndGame();
 				});
 			}
@@ -104,6 +108,10 @@ namespace OpenRA.Mods.OpenSA.Widgets.Logic
 				Ui.CloseWindow();
 				menuRoot.RemoveChildren();
 
+				// The world keeps running through the transition; pause it once the menu shows, or after the end video.
+				void PauseWorld() => world.WorldActor.TraitOrDefault<KeepSimulatingAfterGameOver>()?.PauseForPostGame(world);
+				var videoPlaying = false;
+
 				if (world.LocalPlayer != null)
 				{
 					var scriptContext = world.WorldActor.TraitOrDefault<LuaScript>();
@@ -114,13 +122,19 @@ namespace OpenRA.Mods.OpenSA.Widgets.Logic
 						var video = won ? missionData.WinVideo : missionData.LossVideo;
 						var playVideo = !won || Game.ModData.GetSettings<AccessibilitySettings>().PlayMissionWinVideo;
 						if (playVideo && !string.IsNullOrEmpty(video) && Game.ModData.DefaultFileSystem.Exists(video))
-							PlayEndVideo(world, video);
+						{
+							videoPlaying = true;
+							PlayEndVideo(world, video, PauseWorld);
+						}
 					}
 				}
 
 				var optionsButton = playerRoot.GetOrNull<MenuButtonWidget>("OPTIONS_BUTTON");
 				if (optionsButton != null)
 					Sync.RunUnsynced(world, optionsButton.OnClick);
+
+				if (!videoPlaying)
+					PauseWorld();
 			}
 
 			world.GameOver += () =>
@@ -136,14 +150,12 @@ namespace OpenRA.Mods.OpenSA.Widgets.Logic
 		}
 
 		// Like Media.PlayFMVFullscreen, but on a black screen that fades out to the post-game menu.
-		static void PlayEndVideo(World world, string video)
+		static void PlayEndVideo(World world, string video, Action onFinished)
 		{
 			var player = (FadingVideoPlayerWidget)Game.OpenWindow(world, "MISSION_END_VIDEO");
 			var music = Game.Sound.MusicPlaying;
 			if (music)
 				Game.Sound.PauseMusic();
-
-			world.SetPauseState(true);
 
 			void Finish()
 			{
@@ -151,7 +163,7 @@ namespace OpenRA.Mods.OpenSA.Widgets.Logic
 					Game.Sound.PlayMusic();
 
 				Ui.CloseWindow();
-				world.SetPauseState(false);
+				onFinished();
 			}
 
 			if (!player.Play(video, Finish))

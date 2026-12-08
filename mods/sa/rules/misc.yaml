@@ -40,6 +40,8 @@ Player:
 	DeveloperMode:
 	# Enable mission objectives, required to win or lose mission.
 	MissionObjectives:
+		# Longer than the game over transition, which ends the game itself once it finishes, so commands still work during it.
+		GameOverDelay: 10000
 	# SA objective: Win by capturing all colonies and destroying all enemy units.
 	ColonyConquestVictoryConditions:
 		SuppressNotifications: True
@@ -223,6 +225,7 @@ World:
 	HelpCommand:
 	ScreenShaker:
 	BuildingInfluence:
+	KeepSimulatingAfterGameOver:
 	IndividualProductionQueueFromSelection:
 		ProductionPaletteWidget: PRODUCTION_PALETTE
 	SpawnMapActors:
