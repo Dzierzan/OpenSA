@@ -494,6 +494,10 @@ namespace OpenRA.Mods.OpenSA.Traits.BotModules
 			if (!IsEnemy(attacker) || e.Damage.Value <= 0)
 				return;
 
+			// Flying creeps are only shot while in range, never chased
+			if (attacker.Info.HasTraitInfo<NoChaseTargetInfo>())
+				return;
+
 			// Idle units already defend themselves through AutoTarget.
 			if (self.IsIdle)
 				return;

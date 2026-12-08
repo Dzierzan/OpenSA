@@ -186,7 +186,7 @@
 		DefaultAttackSequence: shoot
 		AttackSequences: shoot
 		StandSequences: idle
-	AttackFrontal:
+	CustomAttackFrontal:
 		FacingTolerance: 15
 	-WithFacingSpriteBody:
 	MapEditorData:
@@ -321,7 +321,7 @@
 	Targetable@PARALYZED:
 		TargetTypes: Paralyzed
 		RequiresCondition: paralyzed
-	AttackFrontal:
+	CustomAttackFrontal:
 		RequiresCondition: !paralyzed
 	TurnOnIdle:
 		RequiresCondition: !paralyzed
@@ -365,6 +365,7 @@
 		EnterCursor: default
 		EnterBlockedCursor: default
 	RejectsOrders:
+	NoChaseTarget:
 	HiddenUnderFog:
 		Type: CenterPosition
 	RevealsShroud:
