@@ -43,6 +43,7 @@ namespace OpenRA.Mods.OpenSA.Traits.BotModules
 		readonly ActorIndex.OwnerAndNames ownUnits;
 		readonly Dictionary<string, int> unitCounts = [];
 
+		HealColonyBotModule[] healModules = [];
 		int ticks;
 
 		public ColonyProductionBotModule(Actor self, ColonyProductionBotModuleInfo info)
@@ -52,6 +53,12 @@ namespace OpenRA.Mods.OpenSA.Traits.BotModules
 			player = self.Owner;
 			unitQueues = info.UnitQueues.ToHashSet();
 			ownUnits = new ActorIndex.OwnerAndNames(world, info.UnitsToBuild.Keys, player);
+		}
+
+		protected override void Created(Actor self)
+		{
+			healModules = self.TraitsImplementing<HealColonyBotModule>().ToArray();
+			base.Created(self);
 		}
 
 		protected override void TraitEnabled(Actor self)
@@ -74,6 +81,10 @@ namespace OpenRA.Mods.OpenSA.Traits.BotModules
 			{
 				var queue = tp.Trait;
 				if (tp.Actor.Owner != player || !queue.Enabled || !unitQueues.Contains(queue.Info.Type) || queue.AllQueued().Any())
+					continue;
+
+				// Leave colonies that are healing alone, otherwise the heal module cancels the order right away.
+				if (healModules.Any(m => !m.IsTraitDisabled && m.NeedsHealing(tp.Actor)))
 					continue;
 
 				if (!countsReady)

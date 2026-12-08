@@ -37,23 +37,29 @@ namespace OpenRA.Mods.OpenSA.Traits.BotModules
 			player = self.Owner;
 		}
 
+		// Heavy also covers Critical, so a colony below the threshold keeps healing.
+		public bool NeedsHealing(Actor colony)
+		{
+			var health = colony.TraitOrDefault<IHealth>();
+			return health != null && health.DamageState >= Info.DamageState;
+		}
+
 		void IBotTick.BotTick(IBot bot)
 		{
 			var colonies = world.ActorsHavingTrait<Colony.Colony>().Where(c => c.Owner == player).ToArray();
 			foreach (var colony in colonies)
 			{
-				var health = colony.Trait<IHealth>();
-				if (health.DamageState == Info.DamageState)
-				{
-					var queue = colony.TraitOrDefault<ProductionQueue>(); // Turrets don't produce
-					if (queue == null)
-						continue;
+				if (!NeedsHealing(colony))
+					continue;
 
-					foreach (var current in queue.AllQueued())
-					{
-						bot.QueueOrder(Order.CancelProduction(queue.Actor, current.Item, 1));
-						AIUtils.BotDebug($"{player.PlayerName}: Stopping production of {current.Item} at {colony} to heal.");
-					}
+				var queue = colony.TraitOrDefault<ProductionQueue>(); // Turrets don't produce
+				if (queue == null)
+					continue;
+
+				foreach (var current in queue.AllQueued())
+				{
+					bot.QueueOrder(Order.CancelProduction(queue.Actor, current.Item, 1));
+					AIUtils.BotDebug($"{player.PlayerName}: Stopping production of {current.Item} at {colony} to heal.");
 				}
 			}
 		}
