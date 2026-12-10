@@ -11,7 +11,7 @@ Speech:
 		UnitReady: EMPTY.wav
 			RateLimit: 10000
 		Building: sa|bits/sounds/PRODUCTIONCHANGE.wav
-			RateLimit: 500
+			InterruptType: Interrupt
 		CancelledAudio: sa|bits/sounds/SELECT.wav
 		StartGame:
 		GameLoaded:

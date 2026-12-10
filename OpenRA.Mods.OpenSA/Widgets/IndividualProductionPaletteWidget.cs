@@ -51,7 +51,6 @@ namespace OpenRA.Mods.OpenSA.Widgets
 		public readonly int2 IconSpriteOffset = int2.Zero;
 
 		public readonly string ClickSound = ChromeMetrics.Get<string>("ClickSound");
-		public readonly string ClickDisabledSound = ChromeMetrics.Get<string>("ClickDisabledSound");
 		public readonly string TooltipContainer;
 		public readonly string TooltipTemplate = "PRODUCTION_TOOLTIP";
 
@@ -335,11 +334,9 @@ namespace OpenRA.Mods.OpenSA.Widgets
 				Game.Sound.PlayNotification(World.Map.Rules, World.LocalPlayer, "Sounds", ClickSound, null);
 				var canQueue = CurrentQueue.CanQueue(buildable, out var notification, out var textNotification);
 
-				if (!CurrentQueue.AllQueued().Any())
-				{
-					Game.Sound.PlayNotification(World.Map.Rules, World.LocalPlayer, "Speech", notification, World.LocalPlayer.Faction.InternalName);
-					TextNotificationsManager.AddTransientLine(World.LocalPlayer, textNotification);
-				}
+				// Always notify, also when replacing the item that is still in the queue (its cancel order is not processed yet)
+				Game.Sound.PlayNotification(World.Map.Rules, World.LocalPlayer, "Speech", notification, World.LocalPlayer.Faction.InternalName);
+				TextNotificationsManager.AddTransientLine(World.LocalPlayer, textNotification);
 
 				if (canQueue)
 				{
@@ -358,8 +355,6 @@ namespace OpenRA.Mods.OpenSA.Widgets
 				return false;
 
 			const int HandleCount = 2;
-
-			Game.Sound.PlayNotification(World.Map.Rules, World.LocalPlayer, "Sounds", ClickSound, null);
 
 			if (CurrentQueue.Info.DisallowPaused || item.Paused || item.Done || item.TotalCost == item.RemainingCost)
 			{
@@ -403,12 +398,14 @@ namespace OpenRA.Mods.OpenSA.Widgets
 			// PERF: avoid an unnecessary enumeration by casting back to its known type
 			var cancelCount = modifiers.HasModifier(Modifiers.Ctrl) ? ((List<ProductionItem>)CurrentQueue.AllQueued()).Count : startCount;
 			var item = icon.Queued.FirstOrDefault();
-			var handled = btn == MouseButton.Left ? HandleLeftClick(item, icon, startCount, modifiers)
-				: btn == MouseButton.Right ? HandleRightClick(item, icon)
-				: btn == MouseButton.Middle && HandleMiddleClick(item, icon, cancelCount);
 
-			if (!handled)
-				Game.Sound.PlayNotification(World.Map.Rules, World.LocalPlayer, "Sounds", ClickDisabledSound, null);
+			// No click sound when nothing happens, e.g. clicking the icon that is already in production
+			if (btn == MouseButton.Left)
+				HandleLeftClick(item, icon, startCount, modifiers);
+			else if (btn == MouseButton.Right)
+				HandleRightClick(item, icon);
+			else if (btn == MouseButton.Middle)
+				HandleMiddleClick(item, icon, cancelCount);
 
 			return true;
 		}
