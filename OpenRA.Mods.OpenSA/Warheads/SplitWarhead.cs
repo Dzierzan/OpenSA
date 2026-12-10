@@ -37,7 +37,7 @@ namespace OpenRA.Mods.OpenSA.Warheads
 		[Desc("Modify distance of each bounce by this percentage of previous distance.")]
 		public readonly int BounceRangeModifier = 100;
 
-		[Desc("At which angle to divide the split projectiles.")]
+		[Desc("Angles (1024 = 360 degrees) relative to the incoming travel direction for the split projectiles.")]
 		public readonly WAngle[] SplitAngles = { WAngle.FromDegrees(-45), WAngle.FromDegrees(45) };
 
 		WeaponInfo splitWeapon;
@@ -48,7 +48,8 @@ namespace OpenRA.Mods.OpenSA.Warheads
 			if (!rules.Weapons.TryGetValue(Weapon.ToLowerInvariant(), out splitWeapon))
 				throw new YamlException($"Weapons Ruleset does not contain an entry '{Weapon.ToLowerInvariant()}'");
 
-			rules.Weapons.TryGetValue(Weapon.ToLowerInvariant(), out explodeWeapon);
+			if (ExplodeWeapon != null)
+				rules.Weapons.TryGetValue(ExplodeWeapon.ToLowerInvariant(), out explodeWeapon);
 		}
 
 		public override void DoImpact(in Target target, WarheadArgs args)
@@ -73,18 +74,19 @@ namespace OpenRA.Mods.OpenSA.Warheads
 				return;
 			}
 
-			var targetPosition = target.CenterPosition;
+			// Horizontal travel direction of the incoming projectile; each split is rotated from it
+			var travel = new WVec(position.X - source.X, position.Y - source.Y, 0);
 
 			foreach (var splitAngle in SplitAngles)
 			{
-				targetPosition += (position - source).Rotate(WRot.FromYaw(splitAngle)) * BounceRangeModifier / 100;
+				var targetPosition = position + travel.Rotate(WRot.FromYaw(splitAngle)) * BounceRangeModifier / 100;
 
 				var dat = world.Map.DistanceAboveTerrain(targetPosition);
 				targetPosition += new WVec(0, 0, -dat.Length);
 
 				var newTarget = Target.FromPos(targetPosition);
 
-				var facing = (targetPosition - target.CenterPosition).Yaw;
+				var facing = (targetPosition - position).Yaw;
 
 				var projectileArgs = new ProjectileArgs
 				{

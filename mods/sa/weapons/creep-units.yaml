@@ -46,7 +46,7 @@ fly:
 		InvalidBounceTerrain: Water
 		Weapon: fly1
 		ExplodeWeapon: explode
-		SplitAngles: -45, 135
+		SplitAngles: -128, 128
 		BounceRangeModifier: 80
 
 fly1:
@@ -62,7 +62,7 @@ fly1:
 		InvalidBounceTerrain: Water
 		Weapon: fly2
 		ExplodeWeapon: explode
-		SplitAngles: -45, 135
+		SplitAngles: -128, 128
 		BounceRangeModifier: 70
 
 fly2:
