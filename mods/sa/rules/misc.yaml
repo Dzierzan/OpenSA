@@ -176,7 +176,7 @@ EditorPlayer:
 	ScreenMap:
 	ActorMap:
 	MusicPlaylistBuilder:
-		Extension: wav
+		Extension: ogg
 		Shellmap: sa|bits/sounds/STARTBACKGROUND
 		Tilesets:
 			NORMAL: sa|bits/sounds/FROGS
@@ -363,6 +363,8 @@ colony_bit1:
 	ColonyBit:
 		MinLifetime: 500
 		MaxLifetime: 750
+		PickupSound: sa|bits/sounds/COLONYPICKUP.ogg
+		TimeoutSound: sa|bits/sounds/COLONYPICKUPTIMEOUT.ogg
 
 colony_bit2:
 	Inherits: colony_bit1
