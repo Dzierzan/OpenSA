@@ -19,8 +19,6 @@ wasps_light:
 		Delay: 5
 	AutoTarget:
 		ScanRadius: 8
-	Targetable:
-		TargetTypes: Ground, wasp
 
 wasps_medium:
 	Inherits: ^WaspsUnit
@@ -47,8 +45,6 @@ wasps_medium:
 		InvalidTargets: Colony
 	AutoTarget:
 		ScanRadius: 15
-	Targetable:
-		TargetTypes: Ground, wasp
 
 wasps_heavy:
 	Inherits: ^WaspsUnit
@@ -71,8 +67,6 @@ wasps_heavy:
 		Delay: 4
 	AutoTarget:
 		ScanRadius: 8
-	Targetable:
-		TargetTypes: Ground, wasp
 
 wasps.colorpicker:
 	Inherits: wasps_heavy

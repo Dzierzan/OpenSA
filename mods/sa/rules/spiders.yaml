@@ -10,7 +10,8 @@ World:
 		Factions: spiders
 
 ^SpidersUnit:
-	Inherits: ^CoreUnit
+	Inherits@1: ^CoreUnit
+	Inherits@2: ^Paralyzed
 	ProductionTimeMultiplier@SpiderFactionSpecialization:
 		Multiplier: 75
 		Prerequisites: spiders_faction_true

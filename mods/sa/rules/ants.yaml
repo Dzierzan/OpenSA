@@ -10,7 +10,8 @@ World:
 		Factions: ants
 
 ^AntsUnit:
-	Inherits: ^CoreUnit
+	Inherits@1: ^CoreUnit
+	Inherits@2: ^Paralyzed
 	ProductionTimeMultiplier@AntFactionSpecialization:
 		Multiplier: 75
 		Prerequisites: ants_faction_true

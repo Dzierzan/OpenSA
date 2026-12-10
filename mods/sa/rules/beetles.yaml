@@ -10,7 +10,8 @@ World:
 		Factions: beetles
 
 ^BeetlesUnit:
-	Inherits: ^CoreUnit
+	Inherits@1: ^CoreUnit
+	Inherits@2: ^Paralyzed
 	ProductionTimeMultiplier@BeetleFactionSpecialization:
 		Multiplier: 75
 		Prerequisites: beetles_faction_true

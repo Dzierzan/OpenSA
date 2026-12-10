@@ -10,7 +10,8 @@ World:
 		Factions: scorpions
 
 ^ScorpionsUnit:
-	Inherits: ^CoreUnit
+	Inherits@1: ^CoreUnit
+	Inherits@2: ^Paralyzed
 	ProductionTimeMultiplier@ScorpionFactionSpecialization:
 		Multiplier: 75
 		Prerequisites: scorpions_faction_true

@@ -171,8 +171,7 @@
 
 ^CoreUnit:
 	Inherits@1: ^CoreCreature
-	Inherits@2: ^Paralyzed
-	Inherits@3: ^AutoTargetDefault
+	Inherits@2: ^AutoTargetDefault
 	Mobile:
 		Locomotor: unit
 		PreviewFacing: 0
