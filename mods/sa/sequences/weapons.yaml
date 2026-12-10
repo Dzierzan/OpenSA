@@ -81,15 +81,8 @@ projectiles:
 		Length: 5
 		Tick: 60
 		ZOffset: 6000
-	brakebombleft:
-		Filename: bits/breakbombleft.png
-		Length: 4
-		Tick: 250
-		Facings: -1
-		InterpolatedFacings: 8
-		ZOffset: 6000
-	brakebombright:
-		Filename: bits/breakbombright.png
+	breakbomb:
+		Filename: bits/breakbomb.png
 		Length: 4
 		Tick: 250
 		Facings: -1

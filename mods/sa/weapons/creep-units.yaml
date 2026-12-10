@@ -6,7 +6,7 @@ dragonfly_left:
 		Velocity: -50, 50, 0
 		Acceleration: 0, 0, -5
 		Image: projectiles
-		Sequences: brakebombright
+		Sequences: breakbomb
 	Warhead@Damage: SpreadDamage
 		Spread: 300
 		Damage: 8500
@@ -20,8 +20,7 @@ dragonfly_left:
 dragonfly_right:
 	Inherits: dragonfly_left
 	Projectile: GravityBomb
-		Velocity: 50, 50, 0
-		Sequences: brakebombleft
+		Velocity: -50, -50, 0
 
 fly_discharge:
 	ValidTargets: Ground, Paralyzed, Water, Air, Colony

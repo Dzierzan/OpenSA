@@ -89,6 +89,7 @@ dragonfly:
 		CooldownDuration: 9
 		PauseOnCondition: paralyzed || dragonflywave
 	SpawnsFragment@LEFT_BOMB:
+		# SpawnsFragment uses the offset's direction as the bomb's facing; 0,-5,0 is straight ahead.
 		Offsets: 0, -5, 0
 		Weapon: dragonfly_left
 		Delay: 9
@@ -96,7 +97,7 @@ dragonfly:
 		UseZOffsetAsAbsoluteHeight: true
 		PauseOnCondition: paralyzed || dragonflyreload || dragonflywave
 	SpawnsFragment@RIGHT_BOMB:
-		Offsets: 0, 5, 0
+		Offsets: 0, -5, 0
 		Weapon: dragonfly_right
 		Delay: 9
 		Rotate: true
