@@ -20,14 +20,11 @@ using OpenRA.Widgets;
 
 namespace OpenRA.Mods.OpenSA.Widgets.Logic
 {
-	// Engine copy that hides the Briefing tab once the mission is won or lost.
+	// Engine copy without the Briefing tab.
 	sealed class CustomGameInfoLogic : ChromeLogic
 	{
 		[FluentReference]
 		const string Objectives = "menu-game-info.objectives";
-
-		[FluentReference]
-		const string Briefing = "menu-game-info.briefing";
 
 		[FluentReference]
 		const string Options = "menu-game-info.options";
@@ -52,7 +49,6 @@ namespace OpenRA.Mods.OpenSA.Widgets.Logic
 			var panels = new Dictionary<IngameInfoPanel, (string Panel, string Label, Action<ButtonWidget, Widget> Setup)>()
 			{
 				{ IngameInfoPanel.Objectives, ("OBJECTIVES_PANEL", Objectives, SetupObjectivesPanel) },
-				{ IngameInfoPanel.Map, ("MAP_PANEL", Briefing, SetupMapPanel) },
 				{ IngameInfoPanel.LobbbyOptions, ("LOBBY_OPTIONS_PANEL", Options, SetupLobbyOptionsPanel) },
 				{ IngameInfoPanel.Debug, ("DEBUG_PANEL", Debug, SetupDebugPanel) },
 				{ IngameInfoPanel.Chat, ("CHAT_PANEL", Chat, SetupChatPanel) }
@@ -73,12 +69,6 @@ namespace OpenRA.Mods.OpenSA.Widgets.Logic
 
 			if (hasError || (iop != null && iop.PanelName != null))
 				visiblePanels.Add(IngameInfoPanel.Objectives);
-
-			// Briefing tab, hidden after the mission is won or lost
-			var missionEnded = world.IsGameOver || (world.LocalPlayer != null && world.LocalPlayer.WinState != WinState.Undefined);
-			var missionData = world.WorldActor.Info.TraitInfoOrDefault<MissionDataInfo>();
-			if (!missionEnded && missionData != null && !string.IsNullOrEmpty(missionData.Briefing))
-				visiblePanels.Add(IngameInfoPanel.Map);
 
 			// Lobby Options tab
 			visiblePanels.Add(IngameInfoPanel.LobbbyOptions);
@@ -148,11 +138,6 @@ namespace OpenRA.Mods.OpenSA.Widgets.Logic
 				{ "hideMenu", hideMenu },
 				{ "closeMenu", closeMenu },
 			});
-		}
-
-		void SetupMapPanel(ButtonWidget mapTabButton, Widget mapPanelContainer)
-		{
-			Game.LoadWidget(world, "MAP_PANEL", mapPanelContainer, []);
 		}
 
 		void SetupLobbyOptionsPanel(ButtonWidget mapTabButton, Widget optionsPanelContainer)
