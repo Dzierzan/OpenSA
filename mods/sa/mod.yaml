@@ -96,7 +96,7 @@ Assemblies: OpenRA.Mods.Common.dll, OpenRA.Mods.Cnc.dll, OpenRA.Mods.OpenSA.dll
 
 ChromeLayout:
 	sa|chrome/ingame.yaml
-	common|chrome/ingame-chat.yaml
+	sa|chrome/ingame-chat.yaml
 	common|chrome/ingame-transients.yaml
 	sa|chrome/ingame-fmvplayer.yaml
 	sa|chrome/ingame-info.yaml

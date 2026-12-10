@@ -2,6 +2,8 @@ Sounds:
 	DefaultVariant:
 	Notifications:
 		ChatLine: CLICK.ogg
+		CheatCode: SECRETCODE.ogg
+		Silent:
 		ClickSound: CLICK.ogg
 		TabClick:
 
