@@ -7,6 +7,8 @@ popcorn:
 	Projectile: Missile
 		Speed: 150
 		RangeLimit: 20c0
+		HorizontalRateOfTurn: 52
+		VerticalRateOfTurn: 104
 		Inaccuracy: 100
 		Image: projectiles
 		Sequences: popcorn
