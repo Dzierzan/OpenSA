@@ -26,10 +26,10 @@ using OpenRA.Widgets;
 namespace OpenRA.Mods.OpenSA.Widgets.Logic
 {
 	// Engine copy that skips the mission start video when it is disabled in the Accessibility settings.
+	// Mission options share one panel with the preview; the Information button swaps them for the briefing.
 	public class CustomMissionBrowserLogic : ChromeLogic
 	{
 		enum PlayingVideo { None, Info, Briefing, GameStart }
-		enum PanelType { MissionInfo, Options }
 
 		[FluentReference]
 		const string NoVideoTitle = "dialog-no-video.title";
@@ -52,15 +52,18 @@ namespace OpenRA.Mods.OpenSA.Widgets.Logic
 		[FluentReference]
 		const string NotAvailable = "label-not-available";
 
+		// Listed first, in this order; other options follow by DisplayOrder.
+		static readonly string[] DropdownOrder = ["difficulty", "gamespeed", "timelimit"];
+		static readonly string[] CheckboxOrder = ["explored", "cheats", "fog"];
+
 		readonly ModData modData;
 		readonly Action onStart;
-		readonly Widget missionDetail;
-		readonly Widget optionsContainer;
+		readonly Widget optionsPanel;
 		readonly Widget checkboxRowTemplate;
 		readonly Widget dropdownRowTemplate;
-		readonly ScrollPanelWidget descriptionPanel;
 		readonly LabelWidget description;
 		readonly SpriteFont descriptionFont;
+		readonly ScrollPanelWidget briefingPanel;
 		readonly ButtonWidget startBriefingVideoButton;
 		readonly ButtonWidget stopBriefingVideoButton;
 		readonly ButtonWidget startInfoVideoButton;
@@ -72,22 +75,16 @@ namespace OpenRA.Mods.OpenSA.Widgets.Logic
 		readonly ScrollItemWidget headerTemplate;
 		readonly ScrollItemWidget template;
 
-		readonly Widget miniOptions;
-		readonly DropDownButtonWidget difficultyButton;
-		readonly DropDownButtonWidget gameSpeedButton;
-		readonly string unsetDifficulty;
-		readonly string defaultTooltop;
-
 		// For remembering options
 		// TODO: this should be persistent across game sessions
 		string selectedDifficulty;
 		string selectedGameSpeed;
 
-		bool minifiedOptions = true;
 		MapPreview selectedMap;
 		PlayingVideo playingVideo;
+		bool showBriefing;
+		bool hasBriefing;
 		readonly Dictionary<string, string> missionOptions = [];
-		PanelType panel = PanelType.MissionInfo;
 
 		[ObjectCreator.UseCtor]
 		public CustomMissionBrowserLogic(Widget widget, ModData modData, World world, Action onStart, Action onExit, string initialMap)
@@ -118,18 +115,28 @@ namespace OpenRA.Mods.OpenSA.Widgets.Logic
 			widget.Get("MISSION_BIN").IsVisible = () => playingVideo != PlayingVideo.None;
 			fullscreenVideoPlayer = Ui.LoadWidget<FadingVideoPlayerWidget>("FULLSCREEN_PLAYER", Ui.Root, new WidgetArgs { { "world", world } });
 
-			missionDetail = widget.Get("MISSION_DETAIL");
+			optionsPanel = widget.Get("MISSION_OPTIONS");
+			checkboxRowTemplate = optionsPanel.Get("CHECKBOX_ROW_TEMPLATE");
+			dropdownRowTemplate = optionsPanel.Get("DROPDOWN_ROW_TEMPLATE");
+			optionsPanel.RemoveChildren();
 
-			descriptionPanel = missionDetail.Get<ScrollPanelWidget>("MISSION_DESCRIPTION_PANEL");
-			descriptionPanel.IsVisible = () => panel == PanelType.MissionInfo;
-
-			description = descriptionPanel.Get<LabelWidget>("MISSION_DESCRIPTION");
+			// The briefing takes the place of the options while it is shown.
+			optionsPanel.IsVisible = () => !showBriefing;
+			briefingPanel = widget.Get<ScrollPanelWidget>("MISSION_BRIEFING_PANEL");
+			briefingPanel.IsVisible = () => showBriefing;
+			description = briefingPanel.Get<LabelWidget>("MISSION_DESCRIPTION");
+			description.GetText = () => "";
 			descriptionFont = Game.Renderer.Fonts[description.Font];
 
-			optionsContainer = missionDetail.Get("MISSION_OPTIONS");
-			optionsContainer.IsVisible = () => panel == PanelType.Options;
-			checkboxRowTemplate = optionsContainer.Get("CHECKBOX_ROW_TEMPLATE");
-			dropdownRowTemplate = optionsContainer.Get("DROPDOWN_ROW_TEMPLATE");
+			var informationButton = widget.Get<ButtonWidget>("INFORMATION_BUTTON");
+			informationButton.IsVisible = () => hasBriefing && playingVideo == PlayingVideo.None;
+			informationButton.GetText = () => showBriefing ? "Options" : "Information";
+			informationButton.OnClick = () =>
+			{
+				showBriefing = !showBriefing;
+				if (showBriefing)
+					briefingPanel.ScrollToTop();
+			};
 
 			startBriefingVideoButton = widget.Get<ButtonWidget>("START_BRIEFING_VIDEO_BUTTON");
 			stopBriefingVideoButton = widget.Get<ButtonWidget>("STOP_BRIEFING_VIDEO_BUTTON");
@@ -140,16 +147,6 @@ namespace OpenRA.Mods.OpenSA.Widgets.Logic
 			stopInfoVideoButton = widget.Get<ButtonWidget>("STOP_INFO_VIDEO_BUTTON");
 			stopInfoVideoButton.IsVisible = () => playingVideo == PlayingVideo.Info;
 			stopInfoVideoButton.OnClick = () => StopVideo(videoPlayer);
-
-			miniOptions = widget.GetOrNull("MISSION_MINIFIED_OPTIONS");
-			if (miniOptions != null)
-			{
-				miniOptions.IsVisible = () => minifiedOptions;
-				difficultyButton = miniOptions.GetOrNull<DropDownButtonWidget>("DIFFICULTY");
-				gameSpeedButton = miniOptions.GetOrNull<DropDownButtonWidget>("GAMESPEED");
-				unsetDifficulty = FluentProvider.GetMessage(difficultyButton.Text);
-				defaultTooltop = FluentProvider.GetMessage(difficultyButton.TooltipText);
-			}
 
 			var allPreviews = new List<MapPreview>();
 			missionList.RemoveChildren();
@@ -224,21 +221,11 @@ namespace OpenRA.Mods.OpenSA.Widgets.Logic
 
 			widget.Get<ButtonWidget>("BACK_BUTTON").OnClick = () =>
 			{
+				showBriefing = false;
 				StopVideo(videoPlayer);
 				Ui.CloseWindow();
 				onExit();
 			};
-
-			var tabContainer = widget.Get("MISSION_TABS");
-			tabContainer.IsVisible = () => !minifiedOptions;
-
-			var optionsTab = tabContainer.Get<ButtonWidget>("OPTIONS_TAB");
-			optionsTab.IsHighlighted = () => panel == PanelType.Options;
-			optionsTab.OnClick = () => panel = PanelType.Options;
-
-			var missionTab = tabContainer.Get<ButtonWidget>("MISSIONINFO_TAB");
-			missionTab.IsHighlighted = () => panel == PanelType.MissionInfo;
-			missionTab.OnClick = () => panel = PanelType.MissionInfo;
 		}
 
 		void OnGameStart()
@@ -285,47 +272,32 @@ namespace OpenRA.Mods.OpenSA.Widgets.Logic
 		void SelectMap(MapPreview preview)
 		{
 			selectedMap = preview;
+			showBriefing = false;
 
-			var briefingVideo = "";
-			var briefingVideoVisible = false;
+			// Loaded right away: RebuildOptions needs WorldActorInfo too, and a background
+			// load made the buttons blink while switching missions.
+			var missionData = preview.WorldActorInfo?.TraitInfoOrDefault<MissionDataInfo>();
 
-			var infoVideo = "";
-			var infoVideoVisible = false;
+			var briefingVideo = missionData?.BriefingVideo;
+			var briefingVideoVisible = briefingVideo != null;
 
-			new Thread(() =>
-			{
-				var missionData = preview.WorldActorInfo.TraitInfoOrDefault<MissionDataInfo>();
-				if (missionData != null)
-				{
-					briefingVideo = missionData.BriefingVideo;
-					briefingVideoVisible = briefingVideo != null;
+			var infoVideo = missionData?.BackgroundVideo;
+			var infoVideoVisible = infoVideo != null;
 
-					infoVideo = missionData.BackgroundVideo;
-					infoVideoVisible = infoVideo != null;
+			var briefing = missionData == null ? null :
+				preview.TryGetMessage(missionData.Briefing, out var translation) ? translation : missionData.Briefing;
 
-					var briefing = preview.TryGetMessage(missionData.Briefing, out var translation) ? translation : missionData.Briefing;
-					var wrapped = WidgetUtils.WrapText(briefing, description.Bounds.Width, descriptionFont);
-					var height = descriptionFont.Measure(wrapped).Y;
-					Game.RunAfterTick(() =>
-					{
-						if (preview == selectedMap)
-						{
-							description.GetText = () => wrapped;
-							description.Bounds.Height = height;
-							descriptionPanel.Layout.AdjustChildren();
-							panel = PanelType.MissionInfo;
-						}
-					});
-				}
-			}).Start();
+			hasBriefing = !string.IsNullOrWhiteSpace(briefing);
+			var wrapped = hasBriefing ? WidgetUtils.WrapText(briefing, description.Bounds.Width, descriptionFont) : "";
+			description.GetText = () => wrapped;
+			description.Bounds.Height = hasBriefing ? descriptionFont.Measure(wrapped).Y : 0;
+			briefingPanel.Layout.AdjustChildren();
 
 			startBriefingVideoButton.IsVisible = () => briefingVideoVisible && playingVideo != PlayingVideo.Briefing;
 			startBriefingVideoButton.OnClick = () => PlayVideo(videoPlayer, briefingVideo, PlayingVideo.Briefing);
 
 			startInfoVideoButton.IsVisible = () => infoVideoVisible && playingVideo != PlayingVideo.Info;
 			startInfoVideoButton.OnClick = () => PlayVideo(videoPlayer, infoVideo, PlayingVideo.Info);
-
-			descriptionPanel.ScrollToTop();
 
 			RebuildOptions();
 		}
@@ -336,7 +308,7 @@ namespace OpenRA.Mods.OpenSA.Widgets.Logic
 				return;
 
 			missionOptions.Clear();
-			optionsContainer.RemoveChildren();
+			optionsPanel.RemoveChildren();
 
 			var allOptions = selectedMap.PlayerActorInfo.TraitInfos<ILobbyOptions>()
 					.Concat(selectedMap.WorldActorInfo.TraitInfos<ILobbyOptions>())
@@ -344,11 +316,20 @@ namespace OpenRA.Mods.OpenSA.Widgets.Logic
 					.Where(o => o.IsVisible)
 					.OrderBy(o => o.DisplayOrder).ToArray();
 
-			minifiedOptions = allOptions.All(o => o.Id == "difficulty" || o.Id == "gamespeed");
-			if (minifiedOptions)
-				BuildMinifiedOptions(allOptions);
-			else
-				BuildOptions(allOptions);
+			BuildOptions(allOptions);
+		}
+
+		// The panel doesn't scroll, so rows are stacked by hand.
+		void AddOptionsRow(Widget row)
+		{
+			row.Bounds.Y = optionsPanel.Children.Count > 0 ? optionsPanel.Children[^1].Bounds.Bottom : 5;
+			optionsPanel.AddChild(row);
+		}
+
+		static int OrderIndex(string[] order, string id)
+		{
+			var index = Array.IndexOf(order, id);
+			return index < 0 ? order.Length : index;
 		}
 
 		void SetMapDifficulty(LobbyOption option)
@@ -382,25 +363,36 @@ namespace OpenRA.Mods.OpenSA.Widgets.Logic
 
 		void BuildOptions(LobbyOption[] allOptions)
 		{
-			Widget row = null;
-			var checkboxColumns = new Queue<CheckboxWidget>();
-			var dropdownColumns = new Queue<DropDownButtonWidget>();
+			// OrderBy is stable, so options not listed keep their DisplayOrder.
+			foreach (var option in allOptions.Where(o => o is not LobbyBooleanOption).OrderBy(o => OrderIndex(DropdownOrder, o.Id)))
+			{
+				if (option.Id == "difficulty")
+					SetMapDifficulty(option);
+				else if (option.Id == "gamespeed")
+					SetMapSpeed(option);
+				else
+					missionOptions[option.Id] = option.DefaultValue;
 
-			var yOffset = 0;
-			foreach (var option in allOptions.Where(o => o is LobbyBooleanOption))
+				var row = dropdownRowTemplate.Clone();
+				SetupDropdown(row.Get<DropDownButtonWidget>("DROPDOWN"), option);
+				row.Get<LabelWidget>("DESC").GetText = () => option.Name + ":";
+				AddOptionsRow(row);
+			}
+
+			Widget checkboxRow = null;
+			var checkboxColumns = new Queue<CheckboxWidget>();
+			foreach (var option in allOptions.Where(o => o is LobbyBooleanOption).OrderBy(o => OrderIndex(CheckboxOrder, o.Id)))
 			{
 				missionOptions[option.Id] = option.DefaultValue;
 
 				if (checkboxColumns.Count == 0)
 				{
-					row = checkboxRowTemplate.Clone();
-					row.Bounds.Y = yOffset;
-					yOffset += row.Bounds.Height;
-					foreach (var child in row.Children)
+					checkboxRow = checkboxRowTemplate.Clone();
+					foreach (var child in checkboxRow.Children)
 						if (child is CheckboxWidget childCheckbox)
 							checkboxColumns.Enqueue(childCheckbox);
 
-					optionsContainer.AddChild(row);
+					AddOptionsRow(checkboxRow);
 				}
 
 				var checkbox = checkboxColumns.Dequeue();
@@ -423,72 +415,6 @@ namespace OpenRA.Mods.OpenSA.Widgets.Logic
 					else
 						missionOptions[option.Id] = "True";
 				};
-			}
-
-			foreach (var option in allOptions.Where(o => o is not LobbyBooleanOption))
-			{
-				if (option.Id == "difficulty")
-					SetMapDifficulty(option);
-				else if (option.Id == "gamespeed")
-					SetMapSpeed(option);
-				else
-					missionOptions[option.Id] = option.DefaultValue;
-
-				if (dropdownColumns.Count == 0)
-				{
-					row = dropdownRowTemplate.Clone();
-					row.Bounds.Y = yOffset;
-					yOffset += row.Bounds.Height;
-					foreach (var child in row.Children)
-						if (child is DropDownButtonWidget dropDown)
-							dropdownColumns.Enqueue(dropDown);
-
-					optionsContainer.AddChild(row);
-				}
-
-				var val = dropdownColumns.Dequeue();
-				SetupDropdown(val, option);
-
-				var label = row.GetOrNull<LabelWidget>(val.Id + "_DESC");
-				if (label != null)
-				{
-					label.GetText = () => option.Name + ":";
-					label.IsVisible = () => true;
-				}
-			}
-		}
-
-		void BuildMinifiedOptions(LobbyOption[] allOptions)
-		{
-			if (difficultyButton != null)
-			{
-				var mapDifficulty = allOptions.FirstOrDefault(sld => sld.Id == "difficulty");
-				if (mapDifficulty != null)
-				{
-					SetMapDifficulty(mapDifficulty);
-					SetupDropdown(difficultyButton, mapDifficulty);
-				}
-				else
-				{
-					difficultyButton.IsDisabled = () => true;
-					difficultyButton.GetText = () => unsetDifficulty;
-					difficultyButton.GetTooltipText = () => defaultTooltop;
-				}
-			}
-
-			if (gameSpeedButton != null)
-			{
-				var gameSpeed = allOptions.FirstOrDefault(sld => sld.Id == "gamespeed");
-				if (gameSpeed != null)
-				{
-					SetMapSpeed(gameSpeed);
-					SetupDropdown(gameSpeedButton, gameSpeed);
-				}
-				else
-				{
-					gameSpeedButton.IsDisabled = () => true;
-					gameSpeedButton.GetText = () => FluentProvider.GetMessage(NotAvailable);
-				}
 			}
 		}
 
@@ -560,6 +486,7 @@ namespace OpenRA.Mods.OpenSA.Widgets.Logic
 			{
 				StopVideo(player);
 
+				showBriefing = false;
 				playingVideo = pv;
 				player.LoadAndPlay(video);
 
@@ -600,6 +527,7 @@ namespace OpenRA.Mods.OpenSA.Widgets.Logic
 
 		void StartMissionClicked(Action onExit)
 		{
+			showBriefing = false;
 			StopVideo(videoPlayer);
 
 			// If selected mission becomes unavailable, exit MissionBrowser to refresh

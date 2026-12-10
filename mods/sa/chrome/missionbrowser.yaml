@@ -61,127 +61,57 @@ Background@MISSIONBROWSER_PANEL:
 							IgnoreMouseOver: True
 							IgnoreMouseInput: True
 							ShowSpawnPoints: False
-				Container@MISSION_TABS:
-					Width: PARENT_WIDTH
-					Y: PARENT_HEIGHT - 31
-					Children:
-						Button@MISSIONINFO_TAB:
-							Width: PARENT_WIDTH / 2
-							Height: 31
-							Font: Bold
-							Text: button-missionbrowser-panel-mission-info
-						Button@OPTIONS_TAB:
-							X: PARENT_WIDTH / 2
-							Width: PARENT_WIDTH / 2
-							Height: 31
-							Font: Bold
-							Text: button-missionbrowser-panel-mission-options
-				Container@MISSION_MINIFIED_OPTIONS:
-					Width: PARENT_WIDTH
-					Height: PARENT_HEIGHT
-					Visible: False
-					Children:
-						LabelForInput@DIFFICULTY_DESC:
-							Y: PARENT_HEIGHT - HEIGHT
-							Width: 56
-							Height: 25
-							Align: Right
-							Text: dropdown-missionbrowser-difficulty.label
-							For: DIFFICULTY
-						DropDownButton@DIFFICULTY:
-							X: 61
-							Y: PARENT_HEIGHT - HEIGHT
-							Width: 135
-							Height: 25
-							Font: Regular
-							Text: label-missionbrowser-normal-difficulty
-							TooltipText: dropdown-missionbrowser-difficulty.description
-							PanelRoot: MISSION_DROPDOWN_PANEL_ROOT
-							TooltipContainer: TOOLTIP_CONTAINER
-						LabelForInput@GAMESPEED_DESC:
-							X: PARENT_WIDTH - WIDTH - 115
-							Y: PARENT_HEIGHT - HEIGHT
-							Width: 120
-							Height: 25
-							Align: Right
-							Text: dropdown-missionbrowser-gamespeed
-							For: GAMESPEED
-						DropDownButton@GAMESPEED:
-							X: PARENT_WIDTH - WIDTH
-							Y: PARENT_HEIGHT - HEIGHT
-							Width: 110
-							Height: 25
-							Font: Regular
-							PanelRoot: MISSION_DROPDOWN_PANEL_ROOT
-							TooltipContainer: TOOLTIP_CONTAINER
-				Container@MISSION_DETAIL:
+				Background@MISSION_OPTIONS:
 					Y: 212
 					Width: PARENT_WIDTH
 					Height: PARENT_HEIGHT - 212
+					Background: scrollpanel-bg
 					Children:
-						ScrollPanel@MISSION_DESCRIPTION_PANEL:
-							Height: PARENT_HEIGHT - 30
+						Container@DROPDOWN_ROW_TEMPLATE:
 							Width: PARENT_WIDTH
-							TopBottomSpacing: 5
+							Height: 30
 							Children:
-								Label@MISSION_DESCRIPTION:
-									X: 4
-									Width: PARENT_WIDTH - 32
-									VAlign: Top
-									Font: Small
-						ScrollPanel@MISSION_OPTIONS:
-							Height: PARENT_HEIGHT - 30
+								LabelForInput@DESC:
+									X: 10
+									Width: 110
+									Height: 25
+									For: DROPDOWN
+								CenteredDropDownButton@DROPDOWN:
+									X: 125
+									Width: PARENT_WIDTH - 135
+									Height: 25
+									Font: Regular
+									PanelRoot: MISSION_DROPDOWN_PANEL_ROOT
+									TooltipContainer: TOOLTIP_CONTAINER
+						Container@CHECKBOX_ROW_TEMPLATE:
 							Width: PARENT_WIDTH
-							TopBottomSpacing: 5
+							Height: 30
 							Children:
-								Container@CHECKBOX_ROW_TEMPLATE:
-									Width: PARENT_WIDTH
-									Height: 30
-									Children:
-										Checkbox@A:
-											X: 10
-											Width: PARENT_WIDTH / 2 - 25
-											Height: 20
-											Visible: False
-											TooltipContainer: TOOLTIP_CONTAINER
-										Checkbox@B:
-											X: PARENT_WIDTH / 2 + 5
-											Width: PARENT_WIDTH / 2 - 25
-											Height: 20
-											Visible: False
-											TooltipContainer: TOOLTIP_CONTAINER
-								Container@DROPDOWN_ROW_TEMPLATE:
-									Height: 60
-									Width: PARENT_WIDTH
-									Children:
-										LabelForInput@A_DESC:
-											X: 10
-											Width: PARENT_WIDTH / 2 - 35
-											Height: 20
-											Visible: False
-											For: A
-										DropDownButton@A:
-											X: 10
-											Width: PARENT_WIDTH / 2 - 35
-											Y: 25
-											Height: 25
-											Visible: False
-											PanelRoot: MISSION_DROPDOWN_PANEL_ROOT
-											TooltipContainer: TOOLTIP_CONTAINER
-										LabelForInput@B_DESC:
-											X: PARENT_WIDTH / 2 + 5
-											Width: PARENT_WIDTH / 2 - 35
-											Height: 20
-											Visible: False
-											For: B
-										DropDownButton@B:
-											X: PARENT_WIDTH / 2 + 5
-											Width: PARENT_WIDTH / 2 - 35
-											Y: 25
-											Height: 25
-											Visible: False
-											PanelRoot: MISSION_DROPDOWN_PANEL_ROOT
-											TooltipContainer: TOOLTIP_CONTAINER
+								Checkbox@A:
+									X: 10
+									Y: 3
+									Width: PARENT_WIDTH / 2 - 25
+									Height: 20
+									Visible: False
+									TooltipContainer: TOOLTIP_CONTAINER
+								Checkbox@B:
+									X: PARENT_WIDTH / 2 + 5
+									Y: 3
+									Width: PARENT_WIDTH / 2 - 25
+									Height: 20
+									Visible: False
+									TooltipContainer: TOOLTIP_CONTAINER
+				ScrollPanel@MISSION_BRIEFING_PANEL:
+					Y: 212
+					Width: PARENT_WIDTH
+					Height: PARENT_HEIGHT - 212
+					TopBottomSpacing: 5
+					Children:
+						Label@MISSION_DESCRIPTION:
+							X: 4
+							Width: PARENT_WIDTH - 32
+							VAlign: Top
+							Font: Small
 		Button@START_BRIEFING_VIDEO_BUTTON:
 			X: 20
 			Y: PARENT_HEIGHT - 45
@@ -209,6 +139,13 @@ Background@MISSIONBROWSER_PANEL:
 			Width: 130
 			Height: 25
 			Text: Stop MKS logo
+			Font: Bold
+		Button@INFORMATION_BUTTON:
+			X: PARENT_WIDTH - 140 - 130 - 130
+			Y: PARENT_HEIGHT - 45
+			Width: 120
+			Height: 25
+			Text: Information
 			Font: Bold
 		Button@STARTGAME_BUTTON:
 			X: PARENT_WIDTH - 140 - 130
