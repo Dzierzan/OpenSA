@@ -76,10 +76,10 @@ Container@INGAME_ROOT:
 			EmblemScale: 1
 			ScaleWithWorldZoom: true
 			CenterOffset: 0, 0
-			WinStartSound: sa|bits/sounds/GAMEOVERWOW.wav
-			WinLandSound: sa|bits/sounds/GAMEOVERBOOM.wav
-			LoseStartSound: sa|bits/sounds/GAMEOVERWOW.wav
-			LoseLandSound: sa|bits/sounds/GAMEOVERBOOM.wav
+			WinStartSound: sa|bits/sounds/GAMEOVERWOW.ogg
+			WinLandSound: sa|bits/sounds/GAMEOVERBOOM.ogg
+			LoseStartSound: sa|bits/sounds/GAMEOVERWOW.ogg
+			LoseLandSound: sa|bits/sounds/GAMEOVERBOOM.ogg
 			StartDelay: 0
 			EntryDuration: 2100
 			EntryEasePower: 2

@@ -4,7 +4,7 @@ slapfighter:
 	ReloadDelay: 40
 	Burst: 2
 	BurstDelays: 5
-	Report: sa|bits/sounds/SLAPFIGHTFIRE.wav
+	Report: sa|bits/sounds/SLAPFIGHTFIRE.ogg
 	Projectile: Missile
 		LockOnProbability: 100 #Homing probability
 		MinimumLaunchSpeed: 50
@@ -26,14 +26,14 @@ slapfighter:
 	Warhead@Effect: CreateEffect
 		Image: explosions
 		Explosions: big_explosion_1
-		ImpactSounds: sa|bits/sounds/SLAPFIGHTHIT.wav
+		ImpactSounds: sa|bits/sounds/SLAPFIGHTHIT.ogg
 		ValidTargets: Ground, Air, Paralyzed, Water, Colony
 
 spacefigher:
 	ValidTargets: Ground, Paralyzed, Air, Water, Colony
 	Range: 14c0
 	ReloadDelay: 15
-	Report: BLASTER.wav
+	Report: BLASTER.ogg
 	Projectile: LaserZap
 		Width: 0c100
 		Shape: Cylindrical
@@ -46,14 +46,14 @@ spacefigher:
 	Warhead@Effect: CreateEffect
 		Image: explosions
 		Explosions: small_explosion
-		ImpactSounds: sa|bits/sounds/RIC1.wav, sa|bits/sounds/RIC2.wav, sa|bits/sounds/RIC3.wav, sa|bits/sounds/RIC4.wav
+		ImpactSounds: sa|bits/sounds/RIC1.ogg, sa|bits/sounds/RIC2.ogg, sa|bits/sounds/RIC3.ogg, sa|bits/sounds/RIC4.ogg
 		ValidTargets: Ground, Air, Paralyzed, Water, Colony, Colony
 
 electricity:
 	ValidTargets: Ground, Paralyzed, Air, Water, Colony
 	ReloadDelay: 10
 	Range: 12c0
-	Report: ELECTRICITY.wav
+	Report: ELECTRICITY.ogg
 	Projectile: EnergyBolt
 		Radius: 2
 		Duration: 5
@@ -71,5 +71,5 @@ electricity:
 	Warhead@Effect: CreateEffect
 		Image: explosions
 		Explosions: small_explosion
-		ImpactSounds: sa|bits/sounds/RIC1.wav, sa|bits/sounds/RIC2.wav, sa|bits/sounds/RIC3.wav, sa|bits/sounds/RIC4.wav
+		ImpactSounds: sa|bits/sounds/RIC1.ogg, sa|bits/sounds/RIC2.ogg, sa|bits/sounds/RIC3.ogg, sa|bits/sounds/RIC4.ogg
 		ValidTargets: Ground, Air, Paralyzed, Water, Colony, Colony

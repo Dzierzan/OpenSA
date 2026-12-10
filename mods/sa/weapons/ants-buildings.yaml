@@ -11,5 +11,5 @@ ants_colony:
 	Warhead@Effect: CreateEffect
 		Image: explosions
 		Explosions: small_explosion
-		ImpactSounds: sa|bits/sounds/RIC1.wav, sa|bits/sounds/RIC2.wav, sa|bits/sounds/RIC3.wav, sa|bits/sounds/RIC4.wav
+		ImpactSounds: sa|bits/sounds/RIC1.ogg, sa|bits/sounds/RIC2.ogg, sa|bits/sounds/RIC3.ogg, sa|bits/sounds/RIC4.ogg
 		ValidTargets: Ground, Air, Paralyzed, Water, Colony, Colony

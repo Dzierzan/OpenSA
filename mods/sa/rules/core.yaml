@@ -52,7 +52,7 @@
 		CancelledAudio: CancelledAudio
 		DisallowPaused: true
 	ProductionCompleteSound:
-		Sound: sa|bits/sounds/PRODUCTIONCOMPLETE.wav
+		Sound: sa|bits/sounds/PRODUCTIONCOMPLETE.ogg
 	RallyPoint:
 		Cursor: move
 		Path: 5,5
@@ -93,7 +93,7 @@
 		MaxRange: 10
 		ResurrectHealth: 25
 		Weapon: colony_bit
-		CaptureSound: sa|bits/sounds/POWERUP.wav
+		CaptureSound: sa|bits/sounds/POWERUP.ogg
 	CustomAppearsOnRadar:
 	RadarColorFromFaction:
 	Targetable:
@@ -111,7 +111,7 @@
 		TargetTypes: Colony
 	HitShape:
 	Colony:
-		LostSound: sa|bits/sounds/TURRETPOWERDOWN.wav
+		LostSound: sa|bits/sounds/TURRETPOWERDOWN.ogg
 	VerticalSelectionDecorations:
 	Selectable:
 		Bounds: 1536, 1536
@@ -161,8 +161,8 @@
 		MaxRange: 7
 		ResurrectHealth: 25
 		Weapon: green_colony_bit_small
-		CaptureSound: sa|bits/sounds/TURRETPOWERUP.wav
-		ColonyExplosionSound: sa|bits/sounds/TURRETEXPLOSION.wav
+		CaptureSound: sa|bits/sounds/TURRETPOWERUP.ogg
+		ColonyExplosionSound: sa|bits/sounds/TURRETEXPLOSION.ogg
 		Explode: dieTurret
 	Targetable:
 		TargetTypes: Ground, Colony

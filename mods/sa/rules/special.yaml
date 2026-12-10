@@ -177,7 +177,7 @@ productionbooster:
 	WithIdleOverlay:
 	Colony:
 		SpawnsActor: defeated_productionbooster
-		LostSound: sa|bits/sounds/TURRETPOWERDOWN.wav
+		LostSound: sa|bits/sounds/TURRETPOWERDOWN.ogg
 	GrantConditionOnNeutralOwner:
 		Condition: ownerless
 	GrantExternalConditionToOwner@ProductionMultiplier:
@@ -222,8 +222,8 @@ defeated_productionbooster:
 		MaxRange: 7
 		ResurrectHealth: 25
 		Weapon: green_colony_bit
-		CaptureSound: sa|bits/sounds/TURRETPOWERUP.wav
-		ColonyExplosionSound: sa|bits/sounds/TURRETEXPLOSION.wav
+		CaptureSound: sa|bits/sounds/TURRETPOWERUP.ogg
+		ColonyExplosionSound: sa|bits/sounds/TURRETEXPLOSION.ogg
 		Explode: dieTurret
 	AppearsOnRadar:
 	-CustomAppearsOnRadar:
@@ -254,7 +254,7 @@ firepowerbooster:
 	WithIdleOverlay:
 	Colony:
 		SpawnsActor: defeated_firepowerbooster
-		LostSound: sa|bits/sounds/TURRETPOWERDOWN.wav
+		LostSound: sa|bits/sounds/TURRETPOWERDOWN.ogg
 	GrantConditionOnNeutralOwner:
 		Condition: ownerless
 	GrantExternalConditionToOwner@FirepowerModifier:
@@ -299,8 +299,8 @@ defeated_firepowerbooster:
 		MaxRange: 7
 		ResurrectHealth: 25
 		Weapon: green_colony_bit
-		CaptureSound: sa|bits/sounds/TURRETPOWERUP.wav
-		ColonyExplosionSound: sa|bits/sounds/TURRETEXPLOSION.wav
+		CaptureSound: sa|bits/sounds/TURRETPOWERUP.ogg
+		ColonyExplosionSound: sa|bits/sounds/TURRETEXPLOSION.ogg
 		Explode: dieTurret
 	AppearsOnRadar:
 	-CustomAppearsOnRadar:

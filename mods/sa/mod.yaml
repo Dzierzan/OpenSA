@@ -155,7 +155,7 @@ ChromeLayout:
 	common|chrome/text-notifications.yaml
 
 AssetBrowser:
-	AudioExtensions: .wav
+	AudioExtensions: .ogg
 	SpriteExtensions: .png
 	VideoExtensions: .vqa
 
@@ -250,7 +250,7 @@ MapGrid:
 
 SupportsMapsFrom: sa
 
-SoundFormats: Wav
+SoundFormats: Ogg
 
 SpriteFormats: PngSheet
 

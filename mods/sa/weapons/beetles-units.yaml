@@ -11,14 +11,14 @@ beetles_light:
 	Warhead@Effect: CreateEffect
 		Image: explosions
 		Explosions: small_explosion
-		ImpactSounds: sa|bits/sounds/RIC1.wav, sa|bits/sounds/RIC2.wav, sa|bits/sounds/RIC3.wav, sa|bits/sounds/RIC4.wav
+		ImpactSounds: sa|bits/sounds/RIC1.ogg, sa|bits/sounds/RIC2.ogg, sa|bits/sounds/RIC3.ogg, sa|bits/sounds/RIC4.ogg
 		ValidTargets: Ground, Air, Paralyzed, Water, Colony
 
 beetles_medium:
 	ValidTargets: Ground, Paralyzed, Water, Air, Colony
 	Range: 3c0
 	ReloadDelay: 25
-	Report: sa|bits/sounds/SHRAPNELFIRE.wav
+	Report: sa|bits/sounds/SHRAPNELFIRE.ogg
 	Projectile: Bullet
 		Speed: 170, 220
 		LaunchAngle: 170, 200 #62
@@ -33,14 +33,14 @@ beetles_medium:
 	Warhead@Effect: CreateEffect
 		Image: explosions
 		Explosions: shrapnel_explosion
-		ImpactSounds: sa|bits/sounds/EXPLOSION1.wav
+		ImpactSounds: sa|bits/sounds/EXPLOSION1.ogg
 		ValidTargets: Ground, Air, Paralyzed, Water, Colony
 
 beetles_heavy:
 	ValidTargets: Ground, Paralyzed, Water, Air, Colony
 	ReloadDelay: 30
 	Range: 14c0
-	Report: sa|bits/sounds/CANNON.wav
+	Report: sa|bits/sounds/CANNON.ogg
 	Projectile: Bullet
 		Speed: 562
 		Inaccuracy: 1500
@@ -53,5 +53,5 @@ beetles_heavy:
 	Warhead@Effect: CreateEffect
 		Image: explosions
 		Explosions: big_explosion_1
-		ImpactSounds: sa|bits/sounds/EXPLOSION2.wav
+		ImpactSounds: sa|bits/sounds/EXPLOSION2.ogg
 		ValidTargets: Ground, Air, Paralyzed, Water, Colony

@@ -17,13 +17,13 @@ popcorn:
 
 popcorn_sound:
 	Inherits: popcorn
-	StartBurstReport: sa|bits/sounds/WHIPFIRE.wav
+	StartBurstReport: sa|bits/sounds/WHIPFIRE.ogg
 
 venus:
 	ValidTargets: Ground, Paralyzed, Water
 	Range: 1c512
 	ReloadDelay: 15
-	Report: sa|bits/sounds/ANTCRUNCH.wav
+	Report: sa|bits/sounds/ANTCRUNCH.ogg
 	InvalidTargets: Colony, Air
 	Projectile: InstantHit
 	Warhead@Damage: SpreadDamage
@@ -46,14 +46,14 @@ spike:
 		Damage: 900
 		ValidTargets: Ground, Paralyzed, Water, Air, Colony
 	Warhead@Effect: CreateEffect
-		ImpactSounds: sa|bits/sounds/SNIPERHIT.wav
+		ImpactSounds: sa|bits/sounds/SNIPERHIT.ogg
 		ValidTargets: Ground, Paralyzed, Water, Air, Colony
 
 gumnut:
 	ValidTargets: Ground, Paralyzed, Water, Air, Colony
 	Range: 10c0
 	ReloadDelay: 75
-	Report: sa|bits/sounds/MISSILELAUNCH2.wav
+	Report: sa|bits/sounds/MISSILELAUNCH2.ogg
 	Projectile: Missile
 		MinimumLaunchSpeed: 25
 		MaximumLaunchSpeed: 100
@@ -73,14 +73,14 @@ gumnut:
 	Warhead@Effect: CreateEffect
 		Image: explosions
 		Explosions: big_explosion_1
-		ImpactSounds: sa|bits/sounds/EXPLOSION2.wav
+		ImpactSounds: sa|bits/sounds/EXPLOSION2.ogg
 		ValidTargets: Ground, Air, Paralyzed, Water, Colony
 
 puff:
 	ValidTargets: Ground, Paralyzed, Water, Air, Colony
 	ReloadDelay: 20
 	Range: 5c0
-	Report: sa|bits/sounds/PUFFBALLSPAWN.wav
+	Report: sa|bits/sounds/PUFFBALLSPAWN.ogg
 	Projectile: Bullet
 		Speed: 170, 220
 		Blockable: false
@@ -96,7 +96,7 @@ puff:
 	Warhead@Effect: CreateEffect
 		Image: explosions
 		Explosions: shrapnel_explosion
-		ImpactSounds: sa|bits/sounds/EXPLOSION1.wav
+		ImpactSounds: sa|bits/sounds/EXPLOSION1.ogg
 		ValidTargets: Ground, Paralyzed, Water, Air, Colony
 
 puff_normal_seed:
@@ -125,7 +125,7 @@ gas:
 	ValidTargets: Ground, Paralyzed, Water, Air, Colony
 	ReloadDelay: 50
 	Range: 6c0
-	Report: sa|bits/sounds/GAS.wav
+	Report: sa|bits/sounds/GAS.ogg
 	Projectile: Bullet
 		Speed: 175
 		Inaccuracy: 128
@@ -139,7 +139,7 @@ gas:
 	Warhead@Effect: CreateEffect
 		Image: explosions
 		Explosions: gas_end
-		ImpactSounds: sa|bits/sounds/GAS_EXPLOSION.wav
+		ImpactSounds: sa|bits/sounds/GAS_EXPLOSION.ogg
 		ValidTargets: Ground, Paralyzed, Water, Air, Colony
 	Warhead@Cluster: FireCluster
 		Weapon: gas_cluster
@@ -166,7 +166,7 @@ gas_cluster:
 	Warhead@Effect: CreateEffect
 		Image: explosions
 		Explosions: gas_end
-		ImpactSounds: sa|bits/sounds/GAS_EXPLOSION.wav
+		ImpactSounds: sa|bits/sounds/GAS_EXPLOSION.ogg
 		ValidTargets: Ground, Paralyzed, Water, Air, Colony
 
 freckles:
@@ -186,7 +186,7 @@ freckles:
 	Warhead@Effect: CreateEffect
 		Image: explosions
 		Explosions: medium_explosion
-		ImpactSounds: sa|bits/sounds/EXPLOSION1.wav
+		ImpactSounds: sa|bits/sounds/EXPLOSION1.ogg
 		ValidTargets: Ground, Paralyzed, Water, Air, Colony
 
 death_lolly:
@@ -200,5 +200,5 @@ death_lolly:
 	Warhead@Effect: CreateEffect
 		Image: explosions
 		Explosions: big_explosion_1
-		ImpactSounds: sa|bits/sounds/EXPLOSION1.wav
+		ImpactSounds: sa|bits/sounds/EXPLOSION1.ogg
 		ValidTargets: Ground, Paralyzed, Water, Air, Colony

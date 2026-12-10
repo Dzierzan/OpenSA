@@ -103,7 +103,7 @@ dragonfly:
 		UseZOffsetAsAbsoluteHeight: true
 		PauseOnCondition: paralyzed || !dragonflyreload || dragonflywave
 	CustomAmbientSound:
-		SoundFiles: sa|bits/sounds/BOMBERBUZZ.wav
+		SoundFiles: sa|bits/sounds/BOMBERBUZZ.ogg
 
 fly:
 	Inherits: ^CoreCreepFlyer
@@ -118,7 +118,7 @@ fly:
 		LocalOffset: 0,0,0
 		RequiresCondition: !paralyzed
 	CustomAmbientSound:
-		SoundFiles: sa|bits/sounds/FLYBUZZ.wav
+		SoundFiles: sa|bits/sounds/FLYBUZZ.ogg
 
 moth:
 	Inherits: ^CoreCreepFlyer
@@ -153,7 +153,7 @@ moth:
 		LocalOffset: 0,0,0
 		RequiresCondition: !paralyzed
 	CustomAmbientSound:
-		SoundFiles: sa|bits/sounds/MOTHFLUTTER.wav
+		SoundFiles: sa|bits/sounds/MOTHFLUTTER.ogg
 
 flying_machine:
 	Inherits: ^CoreCreepFlyer
@@ -173,9 +173,9 @@ flying_machine:
 		LocalOffset: 0,0,0
 		RequiresCondition: !paralyzed
 	CustomAmbientSound@LOOP:
-		SoundFiles: sa|bits/sounds/FLYINGMACHINE.wav
+		SoundFiles: sa|bits/sounds/FLYINGMACHINE.ogg
 	CustomAmbientSound@STEAM:
-		SoundFiles: sa|bits/sounds/STEAMPUFF.wav
+		SoundFiles: sa|bits/sounds/STEAMPUFF.ogg
 		Interval: 100
 		RequiresCondition: Puff
 	GrantConditionOnTerrain:

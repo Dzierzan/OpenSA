@@ -1,19 +1,19 @@
 Sounds:
 	DefaultVariant:
 	Notifications:
-		ChatLine: CLICK.wav
-		ClickSound: CLICK.wav
+		ChatLine: CLICK.ogg
+		ClickSound: CLICK.ogg
 		TabClick:
 
 Speech:
 	DefaultVariant:
 	Notifications:
-		UnitReady: EMPTY.wav
+		UnitReady: EMPTY.ogg
 			RateLimit: 10000
-		Building: sa|bits/sounds/PRODUCTIONCHANGE.wav
+		Building: sa|bits/sounds/PRODUCTIONCHANGE.ogg
 			InterruptType: Interrupt
-		CancelledAudio: sa|bits/sounds/SELECT.wav
+		CancelledAudio: sa|bits/sounds/SELECT.ogg
 		StartGame:
 		GameLoaded:
 		GameSaved:
-		BaseAttack: WARNING.wav
+		BaseAttack: WARNING.ogg

@@ -2,7 +2,7 @@ scorpions_light:
 	ValidTargets: Ground, Paralyzed, Water
 	Range: 1c512
 	ReloadDelay: 8
-	Report: sa|bits/sounds/SAVAGEATTACK.wav
+	Report: sa|bits/sounds/SAVAGEATTACK.ogg
 	InvalidTargets: Colony, Air
 	Projectile: InstantHit
 	Warhead@Damage: SpreadDamage
@@ -15,7 +15,7 @@ scorpions_medium:
 	ValidTargets: Ground, Paralyzed, Water, Air, Colony
 	ReloadDelay: 30
 	Range: 15c0
-	Report: sa|bits/sounds/SPEAR.wav
+	Report: sa|bits/sounds/SPEAR.ogg
 	Projectile: Bullet
 		Speed: 450
 		Inaccuracy: 500
@@ -27,14 +27,14 @@ scorpions_medium:
 		Damage: 1470
 		ValidTargets: Ground, Paralyzed, Water, Air, Colony
 	Warhead@Effect: CreateEffect
-		ImpactSounds: sa|bits/sounds/SNIPERHIT.wav
+		ImpactSounds: sa|bits/sounds/SNIPERHIT.ogg
 		ValidTargets: Ground, Air, Paralyzed, Water, Colony
 
 scorpions_heavy:
 	ValidTargets: Ground, Paralyzed, Water, Air, Colony
 	ReloadDelay: 18
 	Range: 12c0
-	Report: sa|bits/sounds/STARLAUNCH.wav
+	Report: sa|bits/sounds/STARLAUNCH.ogg
 	Projectile: Missile
 		Speed: 400
 		Inaccuracy: 500
@@ -46,5 +46,5 @@ scorpions_heavy:
 		Damage: 2200
 		ValidTargets: Ground, Paralyzed, Water, Air, Colony
 	Warhead@Effect: CreateEffect
-		ImpactSounds: sa|bits/sounds/STARHIT.wav
+		ImpactSounds: sa|bits/sounds/STARHIT.ogg
 		ValidTargets: Ground, Air, Paralyzed, Water, Colony

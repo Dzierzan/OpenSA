@@ -13,9 +13,9 @@ scorpions_colony_nosound:
 		Damage: 1470
 		ValidTargets: Ground, Paralyzed, Water, Air, Colony
 	Warhead@Effect: CreateEffect
-		ImpactSounds: sa|bits/sounds/SNIPERHIT.wav
+		ImpactSounds: sa|bits/sounds/SNIPERHIT.ogg
 		ValidTargets: Ground, Air, Paralyzed, Water, Colony
 
 scorpions_colony:
 	Inherits: scorpions_colony_nosound
-	Report: sa|bits/sounds/SPEAR.wav
+	Report: sa|bits/sounds/SPEAR.ogg

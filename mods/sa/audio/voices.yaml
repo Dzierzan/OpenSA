@@ -1,47 +1,47 @@
 AntsVoice:
-	DefaultVariant: .wav
+	DefaultVariant: .ogg
 	Voices:
 		Select: sa|bits/sounds/STANDANTA, sa|bits/sounds/STANDANTB, sa|bits/sounds/STANDANTC
 		Action: sa|bits/sounds/STANDANTA, sa|bits/sounds/STANDANTB, sa|bits/sounds/STANDANTC
 		Attack: sa|bits/sounds/STANDANTA, sa|bits/sounds/STANDANTB, sa|bits/sounds/STANDANTC
 
 BeetlesVoice:
-	DefaultVariant: .wav
+	DefaultVariant: .ogg
 	Voices:
 		Select: sa|bits/sounds/STANDBEETLEA, sa|bits/sounds/STANDBEETLEB, sa|bits/sounds/STANDBEETLEC
 		Action: sa|bits/sounds/STANDBEETLEA, sa|bits/sounds/STANDBEETLEB, sa|bits/sounds/STANDBEETLEC
 		Attack: sa|bits/sounds/STANDBEETLEA, sa|bits/sounds/STANDBEETLEB, sa|bits/sounds/STANDBEETLEC
 
 WaspsVoice:
-	DefaultVariant: .wav
+	DefaultVariant: .ogg
 	Voices:
 		Select: sa|bits/sounds/STANDWASPA, sa|bits/sounds/STANDWASPB, sa|bits/sounds/STANDWASPC
 		Action: sa|bits/sounds/STANDWASPA, sa|bits/sounds/STANDWASPB, sa|bits/sounds/STANDWASPC
 		Attack: sa|bits/sounds/STANDWASPA, sa|bits/sounds/STANDWASPB, sa|bits/sounds/STANDWASPC
 
 SpidersVoice:
-	DefaultVariant: .wav
+	DefaultVariant: .ogg
 	Voices:
 		Select: sa|bits/sounds/STANDSPIDERA, sa|bits/sounds/STANDSPIDERB, sa|bits/sounds/STANDSPIDERC
 		Action: sa|bits/sounds/STANDSPIDERA, sa|bits/sounds/STANDSPIDERB, sa|bits/sounds/STANDSPIDERC
 		Attack: sa|bits/sounds/STANDSPIDERA, sa|bits/sounds/STANDSPIDERB, sa|bits/sounds/STANDSPIDERC
 
 ScorpionsVoice:
-	DefaultVariant: .wav
+	DefaultVariant: .ogg
 	Voices:
 		Select: sa|bits/sounds/STANDSCORPIONA, sa|bits/sounds/STANDSCORPIONB, sa|bits/sounds/STANDSCORPIONC
 		Action: sa|bits/sounds/STANDSCORPIONA, sa|bits/sounds/STANDSCORPIONB, sa|bits/sounds/STANDSCORPIONC
 		Attack: sa|bits/sounds/STANDSCORPIONA, sa|bits/sounds/STANDSCORPIONB, sa|bits/sounds/STANDSCORPIONC
 
 NeutralVoice:
-	DefaultVariant: .wav
+	DefaultVariant: .ogg
 	Voices:
 		Select: sa|bits/sounds/COMMAND
 		Action: sa|bits/sounds/COMMAND
 		Attack: sa|bits/sounds/COMMAND
 
 NeutralVoiceFlyingMachine:
-	DefaultVariant: .wav
+	DefaultVariant: .ogg
 	Voices:
 		Select: sa|bits/sounds/COMMAND
 		Action: sa|bits/sounds/COMMAND
@@ -49,7 +49,7 @@ NeutralVoiceFlyingMachine:
 		Die: sa|bits/sounds/CRASH
 
 SlapfighterVoice:
-	DefaultVariant: .wav
+	DefaultVariant: .ogg
 	Voices:
 		Select: sa|bits/sounds/SLAPFIGHTPOWERUP
 		Action: sa|bits/sounds/COMMAND

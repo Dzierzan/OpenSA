@@ -15,7 +15,7 @@ wasps_light:
 		Weapon: wasps_light
 		LocalOffset: 500,0,0
 	WithLoopedAttackSound:
-		Report: sa|bits/sounds/MACHINEGUN.wav
+		Report: sa|bits/sounds/MACHINEGUN.ogg
 		Delay: 5
 	AutoTarget:
 		ScanRadius: 8
@@ -67,7 +67,7 @@ wasps_heavy:
 		Weapon: wasps_heavy
 		LocalOffset: 1000,0,0
 	WithLoopedAttackSound:
-		Report: sa|bits/sounds/SONIC.wav
+		Report: sa|bits/sounds/SONIC.ogg
 		Delay: 4
 	AutoTarget:
 		ScanRadius: 8

@@ -14,7 +14,7 @@ dragonfly_left:
 	Warhead@Effect: CreateEffect
 		Image: explosions
 		Explosions: big_explosion_1
-		ImpactSounds: sa|bits/sounds/BRAKEBOMBEXPLODE.wav
+		ImpactSounds: sa|bits/sounds/BRAKEBOMBEXPLODE.ogg
 		ValidTargets: Ground, Air, Paralyzed, Water, Colony
 
 dragonfly_right:
@@ -52,7 +52,7 @@ fly:
 fly1:
 	ValidTargets: Ground, Paralyzed, Water, Air, Colony
 	Range: 5c0
-	Report: sa|bits/sounds/BOUNCE.wav
+	Report: sa|bits/sounds/BOUNCE.ogg
 	Projectile: Bullet
 		Speed: 100
 		LaunchAngle: 200
@@ -68,7 +68,7 @@ fly1:
 fly2:
 	ValidTargets: Ground, Paralyzed, Water, Air, Colony
 	Range: 5c0
-	Report: sa|bits/sounds/BOUNCE.wav
+	Report: sa|bits/sounds/BOUNCE.ogg
 	Projectile: Bullet
 		Speed: 100
 		LaunchAngle: 200
@@ -81,7 +81,7 @@ fly2:
 	Warhead@Effect: CreateEffect
 		Image: explosions
 		Explosions: big_explosion_1
-		ImpactSounds: sa|bits/sounds/BOUNCEBOMBEXPLODE.wav
+		ImpactSounds: sa|bits/sounds/BOUNCEBOMBEXPLODE.ogg
 		ValidTargets: Ground, Air, Paralyzed, Water, Colony
 
 explode:
@@ -92,7 +92,7 @@ explode:
 	Warhead@Effect: CreateEffect
 		Image: explosions
 		Explosions: big_explosion_1
-		ImpactSounds: sa|bits/sounds/BOUNCEBOMBEXPLODE.wav
+		ImpactSounds: sa|bits/sounds/BOUNCEBOMBEXPLODE.ogg
 		ValidTargets: Ground, Air, Paralyzed, Water, Colony
 
 moth:
@@ -114,7 +114,7 @@ moth:
 	Warhead@Effect: CreateEffect
 		Image: explosions
 		Explosions: shrapnel_explosion
-		ImpactSounds: sa|bits/sounds/EXPLOSION1.wav
+		ImpactSounds: sa|bits/sounds/EXPLOSION1.ogg
 		ValidTargets: Ground, Air, Paralyzed, Water, Colony
 
 moth_discharge:
@@ -142,7 +142,7 @@ flying_machine:
 		LaunchAngle: 125, 200
 		Inaccuracy: 3000
 		BounceCount: 2
-		BounceSound: sa|bits/sounds/BOUNCE_Z.wav
+		BounceSound: sa|bits/sounds/BOUNCE_Z.ogg
 		InvalidBounceTerrain: Water
 		Image: projectiles
 		Sequences: gobstopper
@@ -154,7 +154,7 @@ flying_machine:
 	Warhead@Effect: CreateEffect
 		Image: explosions
 		Explosions: medium_explosion
-		ImpactSounds: sa|bits/sounds/GOBSTOPPEREXPLODE.wav
+		ImpactSounds: sa|bits/sounds/GOBSTOPPEREXPLODE.ogg
 		ValidTargets: Ground, Air, Paralyzed, Water, Colony
 
 flying_machine_discharge:

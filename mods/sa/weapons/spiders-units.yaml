@@ -2,7 +2,7 @@ spiders_light:
 	ValidTargets: Ground, Paralyzed, Water
 	Range: 1c512
 	ReloadDelay: 8
-	Report: sa|bits/sounds/ANTCRUNCH.wav
+	Report: sa|bits/sounds/ANTCRUNCH.ogg
 	InvalidTargets: Colony, Air
 	Projectile: InstantHit
 	Warhead@Damage: SpreadDamage
@@ -15,7 +15,7 @@ spiders_medium:
 	ValidTargets: Ground, Paralyzed, Water, Air, Colony
 	Range: 14c0
 	ReloadDelay: 25
-	Report: sa|bits/sounds/SNIPERFIRE.wav
+	Report: sa|bits/sounds/SNIPERFIRE.ogg
 	Projectile: InstantHit
 		Inaccuracy: 0c256
 	Warhead@Damage: SpreadDamage
@@ -31,9 +31,9 @@ spiders_heavy:
 	ValidTargets: Ground, Paralyzed, Water, Air, Colony
 	Range: 18c0
 	ReloadDelay: 40
-	AfterFireSound: sa|bits/sounds/MISSILELOCK.wav
+	AfterFireSound: sa|bits/sounds/MISSILELOCK.ogg
 	AfterFireSoundDelay: 20
-	Report: sa|bits/sounds/MISSILELAUNCH.wav
+	Report: sa|bits/sounds/MISSILELAUNCH.ogg
 	Projectile: Missile
 		MinimumLaunchSpeed: 25
 		MaximumLaunchSpeed: 100
@@ -51,5 +51,5 @@ spiders_heavy:
 	Warhead@Effect: CreateEffect
 		Image: explosions
 		Explosions: big_explosion_1
-		ImpactSounds: sa|bits/sounds/EXPLOSION2.wav
+		ImpactSounds: sa|bits/sounds/EXPLOSION2.ogg
 		ValidTargets: Ground, Air, Paralyzed, Water, Colony
