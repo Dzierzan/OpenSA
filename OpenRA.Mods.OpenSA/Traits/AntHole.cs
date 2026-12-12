@@ -35,11 +35,11 @@ namespace OpenRA.Mods.OpenSA.Traits
 
 		public readonly string OpenSequence = "open";
 
-		public readonly string OpenSound = "sa|bits/sounds/ANTHOLEOPEN.wav";
+		public readonly string OpenSound = "";
 
 		public readonly string CloseSequence = "close";
 
-		public readonly string CloseSound = "sa|bits/sounds/ANTHOLECLOSE.wav";
+		public readonly string CloseSound = "";
 
 		public readonly string Owner = "Creeps";
 

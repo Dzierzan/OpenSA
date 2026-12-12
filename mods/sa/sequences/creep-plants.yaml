@@ -317,7 +317,7 @@ anthole_candy:
 		ZOffset: -6000
 	close:
 		Filename: bits/actors/antholes.png
-		Start: 28
+		Start: 29
 		Length: 3
 		Tick: 500
 		ZOffset: -6000
@@ -335,7 +335,7 @@ anthole_normal:
 		ZOffset: -6000
 	close:
 		Filename: bits/actors/antholes.png
-		Start: 12
+		Start: 13
 		Length: 3
 		Tick: 500
 		ZOffset: -6000
@@ -353,7 +353,7 @@ anthole_desert:
 		ZOffset: -6000
 	close:
 		Filename: bits/actors/antholes.png
-		Start: 4
+		Start: 5
 		Length: 3
 		Tick: 500
 		ZOffset: -6000
@@ -371,7 +371,7 @@ anthole_swamp:
 		ZOffset: -6000
 	close:
 		Filename: bits/actors/antholes.png
-		Start: 20
+		Start: 21
 		Length: 3
 		Tick: 500
 		ZOffset: -6000

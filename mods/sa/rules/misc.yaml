@@ -21,6 +21,8 @@ anthole:
 		ActorShares: 45, 45, 10
 		Amount: 1, 6
 		Delay: 40
+		OpenSound: sa|bits/sounds/ANTHOLEOPEN.ogg
+		CloseSound: sa|bits/sounds/ANTHOLECLOSE.ogg
 	Immobile:
 	RejectsOrders:
 	RenderSprites:
