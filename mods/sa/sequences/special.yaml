@@ -1,109 +1,109 @@
 slapfighter:
 	idle:
-		Filename: bits/spaceship.png
+		Filename: bits/actors/spaceship.png
 		Facings: -1
 		InterpolatedFacings: 64
 		ZOffset: 500
 	shoot:
-		Filename: bits/spaceship.png
+		Filename: bits/actors/spaceship.png
 		Facings: -1
 		InterpolatedFacings: 64
 		ZOffset: 500
 	move:
-		Filename: bits/spaceship.png
+		Filename: bits/actors/spaceship.png
 		Start: 1
 		Length: 4
 		Facings: -1
 		InterpolatedFacings: 64
 		ZOffset: 500
 	die:
-		Filename: bits/spaceship.png
+		Filename: bits/actors/spaceship.png
 		Start: 5
 		Length: 2
 		Tick: 9000
 		ZOffset: -511
 	icon:
-		Filename: bits/icons.png
+		Filename: bits/ui/icons.png
 		Start: 30
 	icon-clicked:
-		Filename: bits/icons.png
+		Filename: bits/ui/icons.png
 		Start: 31
 	paralysis:
-		Filename: bits/PARALYSIS.png
+		Filename: bits/effects/PARALYSIS.png
 		Tick: 50
 		Length: 4
 		ZOffset: 1700
 
 spacefighter:
 	idle:
-		Filename: bits/ship.png
+		Filename: bits/actors/ship.png
 		Facings: -16
 		InterpolatedFacings: 64
 		ZOffset: 500
 	shoot:
-		Filename: bits/ship.png
+		Filename: bits/actors/ship.png
 		Facings: -16
 		InterpolatedFacings: 64
 		ZOffset: 500
 	move:
-		Filename: bits/ship.png
+		Filename: bits/actors/ship.png
 		Facings: -16
 		InterpolatedFacings: 64
 		ZOffset: 500
 	die:
-		Filename: bits/ship.png
+		Filename: bits/actors/ship.png
 		Start: 16
 		Length: 2
 		Tick: 9000
 		ZOffset: -511
 	icon:
-		Filename: bits/icons.png
+		Filename: bits/ui/icons.png
 		Start: 32
 	icon-clicked:
-		Filename: bits/icons.png
+		Filename: bits/ui/icons.png
 		Start: 33
 	paralysis:
-		Filename: bits/PARALYSIS.png
+		Filename: bits/effects/PARALYSIS.png
 		Tick: 50
 		Length: 4
 		ZOffset: 1700
 
 productionbooster:
 	idle-overlay:
-		Filename: bits/productionbooster.png
+		Filename: bits/actors/productionbooster.png
 		Start: 0
 		ZOffset: 1024
 	idle:
-		Filename: bits/productionbooster.png
+		Filename: bits/actors/productionbooster.png
 		ZOffset: -1024
 		Start: 1
 
 firepowerbooster:
 	idle-overlay:
-		Filename: bits/firepowerbooster.png
+		Filename: bits/actors/firepowerbooster.png
 		Start: 0
 		ZOffset: 1024
 	idle:
-		Filename: bits/firepowerbooster.png
+		Filename: bits/actors/firepowerbooster.png
 		ZOffset: -1024
 		Start: 1
 
 tesla_coil_turret:
 	idle-overlay:
-		Filename: bits/teslacoilturret.png
+		Filename: bits/actors/teslacoilturret.png
 		Start: 0
 		ZOffset: 1500
 	idle:
-		Filename: bits/teslacoilturret.png
+		Filename: bits/actors/teslacoilturret.png
 		Start: 10
 		ZOffset: -1024
 	turret:
-		Filename: bits/teslacoilturret.png
+		Filename: bits/actors/teslacoilturret.png
 		Frames: 1, 1, 1, 1, 1, 1, 1, 1
 		Facings: 8
 		ZOffset: 5256
 	shoot:
-		Filename: bits/teslacoilturret.png
+		Filename: bits/actors/teslacoilturret.png
 		Start: 2
 		Facings: 8
 		Tick: 40

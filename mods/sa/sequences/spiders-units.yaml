@@ -1,101 +1,101 @@
 spiders_light:
 	idle:
-		Filename: bits/spiders_light.png
+		Filename: bits/actors/spiders_light.png
 		Facings: 8
 	shoot:
-		Filename: bits/spiders_light.png
+		Filename: bits/actors/spiders_light.png
 		Start: 8
 		Length: 2
 		Facings: 8
 		Tick: 213
 	move:
-		Filename: bits/spiders_light.png
+		Filename: bits/actors/spiders_light.png
 		Start: 24
 		Length: 3
 		Tick: 80
 		Facings: 8
 	die:
-		Filename: bits/spiders_light.png
+		Filename: bits/actors/spiders_light.png
 		Start: 48
 		Length: 2
 		Tick: 9000
 		ZOffset: -5000
 	icon:
-		Filename: bits/icons.png
+		Filename: bits/ui/icons.png
 		Start: 12
 	icon-clicked:
-		Filename: bits/icons.png
+		Filename: bits/ui/icons.png
 		Start: 13
 	paralysis:
-		Filename: bits/PARALYSIS.png
+		Filename: bits/effects/PARALYSIS.png
 		Tick: 50
 		Length: 4
 		ZOffset: 1700
 
 spiders_medium:
 	idle:
-		Filename: bits/spiders_medium.png
+		Filename: bits/actors/spiders_medium.png
 		Facings: 8
 	shoot:
-		Filename: bits/spiders_medium.png
+		Filename: bits/actors/spiders_medium.png
 		Start: 8
 		Length: 2
 		Facings: 8
 		Tick: 80
 	move:
-		Filename: bits/spiders_medium.png
+		Filename: bits/actors/spiders_medium.png
 		Start: 24
 		Length: 3
 		Tick: 80
 		Facings: 8
 	die:
-		Filename: bits/spiders_medium.png
+		Filename: bits/actors/spiders_medium.png
 		Start: 48
 		Length: 2
 		Tick: 9000
 		ZOffset: -5000
 	icon:
-		Filename: bits/icons.png
+		Filename: bits/ui/icons.png
 		Start: 14
 	icon-clicked:
-		Filename: bits/icons.png
+		Filename: bits/ui/icons.png
 		Start: 15
 	paralysis:
-		Filename: bits/PARALYSIS.png
+		Filename: bits/effects/PARALYSIS.png
 		Tick: 50
 		Length: 4
 		ZOffset: 1700
 
 spiders_heavy:
 	idle:
-		Filename: bits/spiders_heavy.png
+		Filename: bits/actors/spiders_heavy.png
 		Facings: 8
 	shoot:
-		Filename: bits/spiders_heavy.png
+		Filename: bits/actors/spiders_heavy.png
 		Start: 8
 		Length: 2
 		Facings: 8
 		Tick: 107
 	move:
-		Filename: bits/spiders_heavy.png
+		Filename: bits/actors/spiders_heavy.png
 		Start: 24
 		Length: 3
 		Tick: 80
 		Facings: 8
 	die:
-		Filename: bits/spiders_heavy.png
+		Filename: bits/actors/spiders_heavy.png
 		Start: 48
 		Length: 2
 		Tick: 9000
 		ZOffset: -5000
 	icon:
-		Filename: bits/icons.png
+		Filename: bits/ui/icons.png
 		Start: 16
 	icon-clicked:
-		Filename: bits/icons.png
+		Filename: bits/ui/icons.png
 		Start: 17
 	paralysis:
-		Filename: bits/PARALYSIS.png
+		Filename: bits/effects/PARALYSIS.png
 		Tick: 50
 		Length: 4
 		ZOffset: 1700

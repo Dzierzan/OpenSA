@@ -1,27 +1,27 @@
 popcorn:
 	idle:
-		Filename: bits/popcorn.png
+		Filename: bits/actors/popcorn.png
 	scratched-idle:
-		Filename: bits/popcorn.png
+		Filename: bits/actors/popcorn.png
 		Start: 1
 	damaged-idle:
-		Filename: bits/popcorn.png
+		Filename: bits/actors/popcorn.png
 		Start: 2
 	critical-idle:
-		Filename: bits/popcorn.png
+		Filename: bits/actors/popcorn.png
 		Start: 3
 	grow:
-		Filename: bits/popcorn.png
+		Filename: bits/actors/popcorn.png
 		Start: 4
 		Length: 5
 		Tick: 1000
 	shoot:
-		Filename: bits/popcorn.png
+		Filename: bits/actors/popcorn.png
 		Start: 9
 		Length: 6
 		Tick: 100
 	die:
-		Filename: bits/popcorn.png
+		Filename: bits/actors/popcorn.png
 		Start: 15
 		Length: 2
 		Tick: 9000
@@ -29,34 +29,34 @@ popcorn:
 
 venus:
 	idle:
-		Filename: bits/VenusFlytrap.png
+		Filename: bits/actors/VenusFlytrap.png
 		Start: 5
 	scratched-idle:
-		Filename: bits/VenusFlytrap.png
+		Filename: bits/actors/VenusFlytrap.png
 		Start: 10
 	damaged-idle:
-		Filename: bits/VenusFlytrap.png
+		Filename: bits/actors/VenusFlytrap.png
 		Start: 15
 	critical-idle:
-		Filename: bits/VenusFlytrap.png
+		Filename: bits/actors/VenusFlytrap.png
 		Start: 16
 	grow:
-		Filename: bits/VenusFlytrap.png
+		Filename: bits/actors/VenusFlytrap.png
 		Start: 0
 		Length: 5
 		Tick: 1000
 	shoot:
-		Filename: bits/VenusFlytrap.png
+		Filename: bits/actors/VenusFlytrap.png
 		Start: 6
 		Length: 4
 		Tick: 100
 	scratched-shoot:
-		Filename: bits/VenusFlytrap.png
+		Filename: bits/actors/VenusFlytrap.png
 		Start: 11
 		Length: 4
 		Tick: 100
 	die:
-		Filename: bits/VenusFlytrap.png
+		Filename: bits/actors/VenusFlytrap.png
 		Start: 17
 		Length: 2
 		Tick: 9000
@@ -64,31 +64,31 @@ venus:
 
 puff:
 	idle:
-		Filename: bits/puff.png
+		Filename: bits/actors/puff.png
 	scuffed-idle:
-		Filename: bits/puff.png
+		Filename: bits/actors/puff.png
 		Start: 1
 	scratched-idle:
-		Filename: bits/puff.png
+		Filename: bits/actors/puff.png
 		Start: 2
 	damaged-idle:
-		Filename: bits/puff.png
+		Filename: bits/actors/puff.png
 		Start: 3
 	critical-idle:
-		Filename: bits/puff.png
+		Filename: bits/actors/puff.png
 		Start: 4
 	grow:
-		Filename: bits/puff.png
+		Filename: bits/actors/puff.png
 		Start: 5
 		Length: 4
 		Tick: 1000
 	shoot:
-		Filename: bits/puff.png
+		Filename: bits/actors/puff.png
 		Start: 9
 		Length: 6
 		Tick: 80
 	die:
-		Filename: bits/puff.png
+		Filename: bits/actors/puff.png
 		Start: 15
 		Length: 2
 		Tick: 9000
@@ -96,52 +96,52 @@ puff:
 
 seed:
 	idle:
-		Filename: bits/seed.png
+		Filename: bits/actors/seed.png
 		Start: 0
 		ZOffset: -2100
 	scuffed-idle:
-		Filename: bits/seed.png
+		Filename: bits/actors/seed.png
 		Start: 1
 		ZOffset: -2100
 	scratched-idle:
-		Filename: bits/seed.png
+		Filename: bits/actors/seed.png
 		Start: 2
 		ZOffset: -2100
 	damaged-idle:
-		Filename: bits/seed.png
+		Filename: bits/actors/seed.png
 		Start: 3
 		ZOffset: -2100
 	critical-idle:
-		Filename: bits/seed.png
+		Filename: bits/actors/seed.png
 		Start: 4
 		ZOffset: -2100
 	die:
-		Filename: bits/seed.png
+		Filename: bits/actors/seed.png
 		Start: 5
 		Tick: 1000
 		ZOffset: -2100
 
 mushroom:
 	idle:
-		Filename: bits/mushroom.png
+		Filename: bits/actors/mushroom.png
 		Start: 4
 	damaged-idle:
-		Filename: bits/mushroom.png
+		Filename: bits/actors/mushroom.png
 		Start: 14
 	critical-idle:
-		Filename: bits/mushroom.png
+		Filename: bits/actors/mushroom.png
 		Start: 15
 	grow:
-		Filename: bits/mushroom.png
+		Filename: bits/actors/mushroom.png
 		Start: 0
 		Length: 4
 		Tick: 1000
 	shoot:
-		Filename: bits/mushroom.png
+		Filename: bits/actors/mushroom.png
 		Start: 6
 		Length: 8
 	die:
-		Filename: bits/mushroom.png
+		Filename: bits/actors/mushroom.png
 		Start: 16
 		Length: 2
 		Tick: 9000
@@ -149,22 +149,22 @@ mushroom:
 
 thorn:
 	idle:
-		Filename: bits/thorn_OBTHORNB.png
+		Filename: bits/actors/thorn_bush.png
 	damaged-idle:
-		Filename: bits/thorn_OBTHORNB.png
+		Filename: bits/actors/thorn_bush.png
 		Start: 1
 	critical-idle:
-		Filename: bits/thorn_OBTHORNB.png
+		Filename: bits/actors/thorn_bush.png
 		Start: 2
 	grow:
-		Filename: bits/thorn_OBTHORNB.png
+		Filename: bits/actors/thorn_bush.png
 		Start: 3
 		Length: 5
 		Tick: 1000
 	shoot:
-		Filename: bits/thorn_OBTHORNB.png
+		Filename: bits/actors/thorn_bush.png
 	die:
-		Filename: bits/thorn_OBTHORNB.png
+		Filename: bits/actors/thorn_bush.png
 		Start: 8
 		Length: 2
 		Tick: 9000
@@ -172,26 +172,26 @@ thorn:
 
 gumnut:
 	idle:
-		Filename: bits/Gumnut.png
+		Filename: bits/actors/Gumnut.png
 		Start: 4
 	damaged-idle:
-		Filename: bits/Gumnut.png
+		Filename: bits/actors/Gumnut.png
 		Start: 14
 	critical-idle:
-		Filename: bits/Gumnut.png
+		Filename: bits/actors/Gumnut.png
 		Start: 15
 	grow:
-		Filename: bits/Gumnut.png
+		Filename: bits/actors/Gumnut.png
 		Start: 0
 		Length: 4
 		Tick: 1000
 	shoot:
-		Filename: bits/Gumnut.png
+		Filename: bits/actors/Gumnut.png
 		Start: 5
 		Length: 9
 		Tick: 100
 	die:
-		Filename: bits/Gumnut.png
+		Filename: bits/actors/Gumnut.png
 		Start: 16
 		Length: 2
 		Tick: 9000
@@ -199,22 +199,22 @@ gumnut:
 
 freckle:
 	idle:
-		Filename: bits/freckle.png
+		Filename: bits/actors/freckle.png
 	damaged-idle:
-		Filename: bits/freckle.png
+		Filename: bits/actors/freckle.png
 		Start: 1
 	critical-idle:
-		Filename: bits/freckle.png
+		Filename: bits/actors/freckle.png
 		Start: 2
 	grow:
-		Filename: bits/freckle.png
+		Filename: bits/actors/freckle.png
 		Start: 3
 		Length: 5
 		Tick: 1000
 	shoot:
-		Filename: bits/freckle.png
+		Filename: bits/actors/freckle.png
 	die:
-		Filename: bits/freckle.png
+		Filename: bits/actors/freckle.png
 		Start: 8
 		Length: 2
 		Tick: 9000
@@ -222,16 +222,16 @@ freckle:
 
 lolly_blue:
 	idle:
-		Filename: bits/lolly_blue.png
+		Filename: bits/actors/lolly_blue.png
 	grow:
-		Filename: bits/lolly_blue.png
+		Filename: bits/actors/lolly_blue.png
 		Start: 1
 		Length: 4
 		Tick: 1000
 	shoot:
-		Filename: bits/lolly_blue.png
+		Filename: bits/actors/lolly_blue.png
 	die:
-		Filename: bits/lolly_blue.png
+		Filename: bits/actors/lolly_blue.png
 		Start: 5
 		Length: 3
 		Tick: 9000
@@ -239,16 +239,16 @@ lolly_blue:
 
 lolly_orange:
 	idle:
-		Filename: bits/lolly_orange.png
+		Filename: bits/actors/lolly_orange.png
 	grow:
-		Filename: bits/lolly_orange.png
+		Filename: bits/actors/lolly_orange.png
 		Start: 1
 		Length: 4
 		Tick: 1000
 	shoot:
-		Filename: bits/lolly_orange.png
+		Filename: bits/actors/lolly_orange.png
 	die:
-		Filename: bits/lolly_orange.png
+		Filename: bits/actors/lolly_orange.png
 		Start: 5
 		Length: 3
 		Tick: 9000
@@ -256,16 +256,16 @@ lolly_orange:
 
 lolly_white:
 	idle:
-		Filename: bits/lolly_white.png
+		Filename: bits/actors/lolly_white.png
 	grow:
-		Filename: bits/lolly_white.png
+		Filename: bits/actors/lolly_white.png
 		Start: 1
 		Length: 4
 		Tick: 1000
 	shoot:
-		Filename: bits/lolly_white.png
+		Filename: bits/actors/lolly_white.png
 	die:
-		Filename: bits/lolly_white.png
+		Filename: bits/actors/lolly_white.png
 		Start: 5
 		Length: 3
 		Tick: 9000
@@ -273,16 +273,16 @@ lolly_white:
 
 lolly_red:
 	idle:
-		Filename: bits/lolly_red.png
+		Filename: bits/actors/lolly_red.png
 	grow:
-		Filename: bits/lolly_red.png
+		Filename: bits/actors/lolly_red.png
 		Start: 1
 		Length: 4
 		Tick: 1000
 	shoot:
-		Filename: bits/lolly_red.png
+		Filename: bits/actors/lolly_red.png
 	die:
-		Filename: bits/lolly_red.png
+		Filename: bits/actors/lolly_red.png
 		Start: 5
 		Length: 3
 		Tick: 9000
@@ -290,17 +290,17 @@ lolly_red:
 
 anthole_candy:
 	idle:
-		Filename: bits/antholes.png
+		Filename: bits/actors/antholes.png
 		Start: 27
 		ZOffset: -6000
 	close:
-		Filename: bits/antholes.png
+		Filename: bits/actors/antholes.png
 		Start: 28
 		Length: 3
 		Tick: 500
 		ZOffset: -6000
 	open:
-		Filename: bits/antholes.png
+		Filename: bits/actors/antholes.png
 		Start: 24
 		Length: 3
 		Tick: 500
@@ -308,17 +308,17 @@ anthole_candy:
 
 anthole_normal:
 	idle:
-		Filename: bits/antholes.png
+		Filename: bits/actors/antholes.png
 		Start: 11
 		ZOffset: -6000
 	close:
-		Filename: bits/antholes.png
+		Filename: bits/actors/antholes.png
 		Start: 12
 		Length: 3
 		Tick: 500
 		ZOffset: -6000
 	open:
-		Filename: bits/antholes.png
+		Filename: bits/actors/antholes.png
 		Start: 8
 		Length: 3
 		Tick: 500
@@ -326,17 +326,17 @@ anthole_normal:
 
 anthole_desert:
 	idle:
-		Filename: bits/antholes.png
+		Filename: bits/actors/antholes.png
 		Start: 3
 		ZOffset: -6000
 	close:
-		Filename: bits/antholes.png
+		Filename: bits/actors/antholes.png
 		Start: 4
 		Length: 3
 		Tick: 500
 		ZOffset: -6000
 	open:
-		Filename: bits/antholes.png
+		Filename: bits/actors/antholes.png
 		Start: 0
 		Length: 3
 		Tick: 500
@@ -344,17 +344,17 @@ anthole_desert:
 
 anthole_swamp:
 	idle:
-		Filename: bits/antholes.png
+		Filename: bits/actors/antholes.png
 		Start: 19
 		ZOffset: -6000
 	close:
-		Filename: bits/antholes.png
+		Filename: bits/actors/antholes.png
 		Start: 20
 		Length: 3
 		Tick: 500
 		ZOffset: -6000
 	open:
-		Filename: bits/antholes.png
+		Filename: bits/actors/antholes.png
 		Start: 16
 		Length: 3
 		Tick: 500

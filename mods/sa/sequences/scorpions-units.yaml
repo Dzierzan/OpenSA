@@ -1,101 +1,101 @@
 scorpions_light:
 	idle:
-		Filename: bits/scorpions_light.png
+		Filename: bits/actors/scorpions_light.png
 		Facings: 8
 	shoot:
-		Filename: bits/scorpions_light.png
+		Filename: bits/actors/scorpions_light.png
 		Start: 8
 		Length: 2
 		Facings: 8
 		Tick: 213
 	move:
-		Filename: bits/scorpions_light.png
+		Filename: bits/actors/scorpions_light.png
 		Start: 24
 		Length: 3
 		Tick: 80
 		Facings: 8
 	die:
-		Filename: bits/scorpions_light.png
+		Filename: bits/actors/scorpions_light.png
 		Start: 48
 		Length: 2
 		Tick: 9000
 		ZOffset: -5000
 	icon:
-		Filename: bits/icons.png
+		Filename: bits/ui/icons.png
 		Start: 24
 	icon-clicked:
-		Filename: bits/icons.png
+		Filename: bits/ui/icons.png
 		Start: 25
 	paralysis:
-		Filename: bits/PARALYSIS.png
+		Filename: bits/effects/PARALYSIS.png
 		Tick: 50
 		Length: 4
 		ZOffset: 1700
 
 scorpions_medium:
 	idle:
-		Filename: bits/scorpions_medium.png
+		Filename: bits/actors/scorpions_medium.png
 		Facings: 8
 	shoot:
-		Filename: bits/scorpions_medium.png
+		Filename: bits/actors/scorpions_medium.png
 		Start: 8
 		Length: 2
 		Facings: 8
 		Tick: 107
 	move:
-		Filename: bits/scorpions_medium.png
+		Filename: bits/actors/scorpions_medium.png
 		Start: 24
 		Length: 3
 		Tick: 80
 		Facings: 8
 	die:
-		Filename: bits/scorpions_medium.png
+		Filename: bits/actors/scorpions_medium.png
 		Start: 48
 		Length: 2
 		Tick: 9000
 		ZOffset: -5000
 	icon:
-		Filename: bits/icons.png
+		Filename: bits/ui/icons.png
 		Start: 26
 	icon-clicked:
-		Filename: bits/icons.png
+		Filename: bits/ui/icons.png
 		Start: 27
 	paralysis:
-		Filename: bits/PARALYSIS.png
+		Filename: bits/effects/PARALYSIS.png
 		Tick: 50
 		Length: 4
 		ZOffset: 1700
 
 scorpions_heavy:
 	idle:
-		Filename: bits/scorpions_heavy.png
+		Filename: bits/actors/scorpions_heavy.png
 		Facings: 8
 	shoot:
-		Filename: bits/scorpions_heavy.png
+		Filename: bits/actors/scorpions_heavy.png
 		Start: 8
 		Length: 2
 		Facings: 8
 		Tick: 107
 	move:
-		Filename: bits/scorpions_heavy.png
+		Filename: bits/actors/scorpions_heavy.png
 		Start: 24
 		Length: 3
 		Tick: 80
 		Facings: 8
 	die:
-		Filename: bits/scorpions_heavy.png
+		Filename: bits/actors/scorpions_heavy.png
 		Start: 48
 		Length: 2
 		Tick: 9000
 		ZOffset: -5000
 	icon:
-		Filename: bits/icons.png
+		Filename: bits/ui/icons.png
 		Start: 28
 	icon-clicked:
-		Filename: bits/icons.png
+		Filename: bits/ui/icons.png
 		Start: 29
 	paralysis:
-		Filename: bits/PARALYSIS.png
+		Filename: bits/effects/PARALYSIS.png
 		Tick: 50
 		Length: 4
 		ZOffset: 1700

@@ -1,104 +1,104 @@
 wasps_light:
 	idle:
-		Filename: bits/wasps_light.png
+		Filename: bits/actors/wasps_light.png
 		Facings: 8
 	shoot:
-		Filename: bits/wasps_light.png
+		Filename: bits/actors/wasps_light.png
 		Start: 8
 		Length: 2
 		Facings: 8
 		Tick: 130
 	move:
-		Filename: bits/wasps_light.png
+		Filename: bits/actors/wasps_light.png
 		Start: 24
 		Length: 3
 		Tick: 55
 		Facings: 8
 		ZOffset: 1600
 	die:
-		Filename: bits/wasps_light.png
+		Filename: bits/actors/wasps_light.png
 		Start: 48
 		Length: 2
 		Tick: 9000
 		ZOffset: -5000
 	icon:
-		Filename: bits/icons.png
+		Filename: bits/ui/icons.png
 		Start: 18
 	icon-clicked:
-		Filename: bits/icons.png
+		Filename: bits/ui/icons.png
 		Start: 19
 	paralysis:
-		Filename: bits/PARALYSIS.png
+		Filename: bits/effects/PARALYSIS.png
 		Tick: 50
 		Length: 4
 		ZOffset: 1700
 
 wasps_medium:
 	idle:
-		Filename: bits/wasps_medium.png
+		Filename: bits/actors/wasps_medium.png
 		Facings: 8
 	shoot:
-		Filename: bits/wasps_medium.png
+		Filename: bits/actors/wasps_medium.png
 		Start: 8
 		Length: 2
 		Facings: 8
 		Tick: 107
 	move:
-		Filename: bits/wasps_medium.png
+		Filename: bits/actors/wasps_medium.png
 		Start: 24
 		Length: 3
 		Tick: 55
 		Facings: 8
 		ZOffset: 1600
 	die:
-		Filename: bits/wasps_medium.png
+		Filename: bits/actors/wasps_medium.png
 		Start: 48
 		Length: 2
 		Tick: 9000
 		ZOffset: -5000
 	icon:
-		Filename: bits/icons.png
+		Filename: bits/ui/icons.png
 		Start: 20
 	icon-clicked:
-		Filename: bits/icons.png
+		Filename: bits/ui/icons.png
 		Start: 21
 	paralysis:
-		Filename: bits/PARALYSIS.png
+		Filename: bits/effects/PARALYSIS.png
 		Tick: 50
 		Length: 4
 		ZOffset: 1700
 
 wasps_heavy:
 	idle:
-		Filename: bits/wasps_heavy.png
+		Filename: bits/actors/wasps_heavy.png
 		Facings: 8
 	shoot:
-		Filename: bits/wasps_heavy.png
+		Filename: bits/actors/wasps_heavy.png
 		Start: 8
 		Length: 2
 		Facings: 8
 		Tick: 100
 	move:
-		Filename: bits/wasps_heavy.png
+		Filename: bits/actors/wasps_heavy.png
 		Start: 24
 		Length: 3
 		Tick: 55
 		Facings: 8
 		ZOffset: 1600
 	die:
-		Filename: bits/wasps_heavy.png
+		Filename: bits/actors/wasps_heavy.png
 		Start: 48
 		Length: 2
 		Tick: 9000
 		ZOffset: -5000
 	icon:
-		Filename: bits/icons.png
+		Filename: bits/ui/icons.png
 		Start: 22
 	icon-clicked:
-		Filename: bits/icons.png
+		Filename: bits/ui/icons.png
 		Start: 23
 	paralysis:
-		Filename: bits/PARALYSIS.png
+		Filename: bits/effects/PARALYSIS.png
 		Tick: 50
 		Length: 4
 		ZOffset: 1700

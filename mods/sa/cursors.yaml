@@ -1,176 +1,176 @@
 Cursors:
-	bits/cursors.png: OpenSA
+	bits/ui/cursors.png: OpenSA
 		ingame-default:
 			Start: 57
 			X: 0
 			Y: 0
-	bits/cursors.png: OpenSA
+	bits/ui/cursors.png: OpenSA
 		ingame-select:
 			Start: 25
 			Length: 4
 			X: 0
 			Y: 0
-	bits/cursors.png: OpenSA
+	bits/ui/cursors.png: OpenSA
 		ingame-default-minimap:
 			Start: 58
 			X: 0
 			Y: 0
-	bits/cursors.png: OpenSA
+	bits/ui/cursors.png: OpenSA
 		ingame-select-minimap:
 			Start: 59
 			X: 0
 			Y: 0
-	bits/cursors.png: OpenSA
+	bits/ui/cursors.png: OpenSA
 		default:
 			Start: 58
 			X: 0
 			Y: 0
-	bits/cursors.png: OpenSA
+	bits/ui/cursors.png: OpenSA
 		select:
 			Start: 59
 			X: 0
 			Y: 0
-	bits/cursors.png: OpenSA
+	bits/ui/cursors.png: OpenSA
 		attack:
 			Start: 53
 			Length: 4
 			X: 0
 			Y: 0
-	bits/cursors.png: OpenSA
+	bits/ui/cursors.png: OpenSA
 		attackoutsiderange:
 			Start: 37
 			Length: 4
 			X: 0
 			Y: 0
-	bits/cursors.png: OpenSA
+	bits/ui/cursors.png: OpenSA
 		attackmove:
 			Start: 41
 			Length: 4
 			X: 0
 			Y: 0
-	bits/cursors.png: OpenSA
+	bits/ui/cursors.png: OpenSA
 		attackmove-blocked:
 			Start: 0
 			X: 0
 			Y: 0
-	bits/cursors.png: OpenSA
+	bits/ui/cursors.png: OpenSA
 		assaultmove:
 			Start: 49
 			Length: 4
 			X: 0
 			Y: 0
-	bits/cursors.png: OpenSA
+	bits/ui/cursors.png: OpenSA
 		assaultmove-blocked:
 			Start: 0
 			X: 0
 			Y: 0
-	bits/cursors.png: OpenSA
+	bits/ui/cursors.png: OpenSA
 		attack-minimap:
 			Start: 37
 			Length: 4
 			X: 0
 			Y: 0
-	bits/cursors.png: OpenSA
+	bits/ui/cursors.png: OpenSA
 		attackoutsiderange-minimap:
 			Start: 37
 			Length: 4
 			X: 0
 			Y: 0
 
-	bits/cursors.png: OpenSA
+	bits/ui/cursors.png: OpenSA
 		move:
 			Start: 29
 			Length: 4
 			X: 0
 			Y: 0
-	bits/cursors.png: OpenSA
+	bits/ui/cursors.png: OpenSA
 		move-minimap:
 			Start: 29
 			Length: 4
 			X: 0
 			Y: 0
-	bits/cursors.png: OpenSA
+	bits/ui/cursors.png: OpenSA
 		move-blocked:
 			Start: 0
 			X: 0
 			Y: 0
 
-	bits/cursors.png: OpenSA
+	bits/ui/cursors.png: OpenSA
 		scroll-t:
 			Start: 9
 			X: 0
 			Y: 0
-	bits/cursors.png: OpenSA
+	bits/ui/cursors.png: OpenSA
 		scroll-tr:
 			Start: 10
 			X: 0
 			Y: 0
-	bits/cursors.png: OpenSA
+	bits/ui/cursors.png: OpenSA
 		scroll-r:
 			Start: 11
 			X: 0
 			Y: 0
-	bits/cursors.png: OpenSA
+	bits/ui/cursors.png: OpenSA
 		scroll-br:
 			Start: 12
 			X: 0
 			Y: 0
-	bits/cursors.png: OpenSA
+	bits/ui/cursors.png: OpenSA
 		scroll-b:
 			Start: 13
 			X: 0
 			Y: 0
-	bits/cursors.png: OpenSA
+	bits/ui/cursors.png: OpenSA
 		scroll-bl:
 			Start: 14
 			X: 0
 			Y: 0
-	bits/cursors.png: OpenSA
+	bits/ui/cursors.png: OpenSA
 		scroll-l:
 			Start: 15
 			X: 0
 			Y: 0
-	bits/cursors.png: OpenSA
+	bits/ui/cursors.png: OpenSA
 		scroll-tl:
 			Start: 16
 			X: 0
 			Y: 0
-	bits/cursors.png: OpenSA
+	bits/ui/cursors.png: OpenSA
 		scroll-t-blocked:
 			Start: 17
 			X: 0
 			Y: 0
-	bits/cursors.png: OpenSA
+	bits/ui/cursors.png: OpenSA
 		scroll-tr-blocked:
 			Start: 18
 			X: 0
 			Y: 0
-	bits/cursors.png: OpenSA
+	bits/ui/cursors.png: OpenSA
 		scroll-r-blocked:
 			Start: 19
 			X: 0
 			Y: 0
-	bits/cursors.png: OpenSA
+	bits/ui/cursors.png: OpenSA
 		scroll-br-blocked:
 			Start: 20
 			X: 0
 			Y: 0
-	bits/cursors.png: OpenSA
+	bits/ui/cursors.png: OpenSA
 		scroll-b-blocked:
 			Start: 21
 			X: 0
 			Y: 0
-	bits/cursors.png: OpenSA
+	bits/ui/cursors.png: OpenSA
 		scroll-bl-blocked:
 			Start: 22
 			X: 0
 			Y: 0
-	bits/cursors.png: OpenSA
+	bits/ui/cursors.png: OpenSA
 		scroll-l-blocked:
 			Start: 23
 			X: 0
 			Y: 0
-	bits/cursors.png: OpenSA
+	bits/ui/cursors.png: OpenSA
 		scroll-tl-blocked:
 			Start: 24
 			X: 0
@@ -189,81 +189,81 @@ Cursors:
 	#			Start: 24
 	#			X: 24
 	#			Y: 24
-	bits/cursors.png: OpenSA
+	bits/ui/cursors.png: OpenSA
 		guard:
 			Start: 33
 			Length: 4
 			X: 0
 			Y: 0
-	bits/cursors.png: OpenSA
+	bits/ui/cursors.png: OpenSA
 		guard-minimap:
 			Start: 33
 			Length: 4
 			X: 0
 			Y: 0
 
-	bits/cursors.png: OpenSA
+	bits/ui/cursors.png: OpenSA
 		ability:
 			Start: 45
 			Length: 4
 			X: 0
 			Y: 0
-	bits/cursors.png: OpenSA
+	bits/ui/cursors.png: OpenSA
 		ability-minimap:
 			Start: 45
 			Length: 4
 			X: 0
 			Y: 0
 
-	bits/cursors.png: OpenSA
+	bits/ui/cursors.png: OpenSA
 		joystick-all:
 			Start: 1
 			Length: 4
 			X: 0
 			Y: 0
-	bits/cursors.png: OpenSA
+	bits/ui/cursors.png: OpenSA
 		joystick-t-blocked:
 			Start: 5
 			Length: 4
 			X: 0
 			Y: 0
-	bits/cursors.png: OpenSA
+	bits/ui/cursors.png: OpenSA
 		joystick-tr-blocked:
 			Start: 5
 			Length: 4
 			X: 0
 			Y: 0
-	bits/cursors.png: OpenSA
+	bits/ui/cursors.png: OpenSA
 		joystick-r-blocked:
 			Start: 5
 			Length: 4
 			X: 0
 			Y: 0
-	bits/cursors.png: OpenSA
+	bits/ui/cursors.png: OpenSA
 		joystick-br-blocked:
 			Start: 5
 			Length: 4
 			X: 0
 			Y: 0
-	bits/cursors.png: OpenSA
+	bits/ui/cursors.png: OpenSA
 		joystick-b-blocked:
 			Start: 5
 			Length: 4
 			X: 0
 			Y: 0
-	bits/cursors.png: OpenSA
+	bits/ui/cursors.png: OpenSA
 		joystick-bl-blocked:
 			Start: 5
 			Length: 4
 			X: 0
 			Y: 0
-	bits/cursors.png: OpenSA
+	bits/ui/cursors.png: OpenSA
 		joystick-l-blocked:
 			Start: 5
 			Length: 4
 			X: 0
 			Y: 0
-	bits/cursors.png: OpenSA
+	bits/ui/cursors.png: OpenSA
 		joystick-tl-blocked:
 			Start: 5
 			Length: 4

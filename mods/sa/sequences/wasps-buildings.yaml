@@ -1,17 +1,17 @@
 wasps_colony:
 	idle-overlay:
-		Filename: bits/wasps_colony.png
+		Filename: bits/actors/wasps_colony.png
 		ZOffset: 2500
 	idle:
-		Filename: bits/wasps_colony.png
+		Filename: bits/actors/wasps_colony.png
 		Start: 1
 		ZOffset: -100
 	turret:
-		Filename: bits/wasps_colony_turret.png
+		Filename: bits/actors/wasps_colony_turret.png
 		Facings: 16
 		ZOffset: 2600
 	shoot:
-		Filename: bits/wasps_colony_turret.png
+		Filename: bits/actors/wasps_colony_turret.png
 		Start: 16
 		Length: 2
 		Facings: 16
@@ -20,19 +20,19 @@ wasps_colony:
 
 wasps_colony_turret:
 	idle-overlay:
-		Filename: bits/WaspsColonyTurret.png
+		Filename: bits/actors/WaspsColonyTurret.png
 		Start: 0
 		ZOffset: 1024
 	idle:
-		Filename: bits/WaspsColonyTurret.png
+		Filename: bits/actors/WaspsColonyTurret.png
 		Start: 1
 		ZOffset: -100
 	turret:
-		Filename: bits/wasps_colony_turret.png
+		Filename: bits/actors/wasps_colony_turret.png
 		Facings: 16
 		ZOffset: 1256
 	shoot:
-		Filename: bits/wasps_colony_turret.png
+		Filename: bits/actors/wasps_colony_turret.png
 		Start: 16
 		Length: 2
 		Facings: 16

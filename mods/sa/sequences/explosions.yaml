@@ -1,41 +1,41 @@
 explosions:
 	big_explosion_1:
-		Filename: bits/explosion_big_1.png
+		Filename: bits/effects/explosion_big_1.png
 		Length: 25
 		Tick: 20
 		ZOffset: 7000
 	big_explosion_2:
-		Filename: bits/explosion_big_2.png
+		Filename: bits/effects/explosion_big_2.png
 		Length: 25
 		Tick: 20
 		ZOffset: 7000
 	medium_explosion:
-		Filename: bits/explosion_medium.png
+		Filename: bits/effects/explosion_medium.png
 		Length: 20
 		Tick: 20
 		ZOffset: 7000
 	small_explosion:
-		Filename: bits/explosion_small.png
+		Filename: bits/effects/explosion_small.png
 		Length: 9
 		Tick: 20
 		ZOffset: 7000
 	colony_explosion:
-		Filename: bits/explosion_colony.png
+		Filename: bits/effects/explosion_colony.png
 		Length: 29
 		Offset: 0,-30
 		ZOffset: 7000
 	shrapnel_explosion:
-		Filename: bits/explosion_shrapnel.png
+		Filename: bits/effects/explosion_shrapnel.png
 		Length: 14
 		Tick: 20
 		ZOffset: 7000
 	paralyze_explosion:
-		Filename: bits/explosion_paralyze.png
+		Filename: bits/effects/explosion_paralyze.png
 		Length: 7
 		Tick: 60
 		ZOffset: 7000
 	gas_end:
-		Filename: bits/gas.png
+		Filename: bits/projectiles/gas.png
 		Start: 6
 		Length: 6
 		ZOffset: 7000

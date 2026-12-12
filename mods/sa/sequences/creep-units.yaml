@@ -1,233 +1,233 @@
 ant_bull_pirate:
 	idle:
-		Filename: bits/ant_bull_pirate.png
+		Filename: bits/actors/ant_bull_pirate.png
 		Facings: 8
 		ZOffset: 100
 	shoot:
-		Filename: bits/ant_bull_pirate.png
+		Filename: bits/actors/ant_bull_pirate.png
 		Start: 8
 		Length: 2
 		Facings: 8
 		Tick: 213
 		ZOffset: 100
 	move:
-		Filename: bits/ant_bull_pirate.png
+		Filename: bits/actors/ant_bull_pirate.png
 		Start: 24
 		Length: 3
 		Tick: 80
 		Facings: 8
 		ZOffset: 100
 	die:
-		Filename: bits/ant_bull_pirate.png
+		Filename: bits/actors/ant_bull_pirate.png
 		Start: 48
 		Length: 2
 		Tick: 9000
 		ZOffset: -5000
 	icon:
-		Filename: bits/empty.png
+		Filename: bits/misc/empty.png
 	icon-clicked:
-		Filename: bits/empty.png
+		Filename: bits/misc/empty.png
 	paralysis:
-		Filename: bits/PARALYSIS.png
+		Filename: bits/effects/PARALYSIS.png
 		Tick: 50
 		Length: 4
 		ZOffset: 1000
 
 ants_grenadier_pirate:
 	idle:
-		Filename: bits/ants_grenadier_pirate.png
+		Filename: bits/actors/ants_grenadier_pirate.png
 		Facings: 8
 		ZOffset: 1000
 	shoot:
-		Filename: bits/ants_grenadier_pirate.png
+		Filename: bits/actors/ants_grenadier_pirate.png
 		Start: 8
 		Length: 2
 		Facings: 8
 		Tick: 347
 		ZOffset: 100
 	move:
-		Filename: bits/ants_grenadier_pirate.png
+		Filename: bits/actors/ants_grenadier_pirate.png
 		Start: 24
 		Length: 3
 		Tick: 80
 		Facings: 8
 		ZOffset: 100
 	die:
-		Filename: bits/ants_grenadier_pirate.png
+		Filename: bits/actors/ants_grenadier_pirate.png
 		Start: 48
 		Length: 2
 		Tick: 9000
 		ZOffset: -5000
 	icon:
-		Filename: bits/empty.png
+		Filename: bits/misc/empty.png
 	icon-clicked:
-		Filename: bits/empty.png
+		Filename: bits/misc/empty.png
 	paralysis:
-		Filename: bits/PARALYSIS.png
+		Filename: bits/effects/PARALYSIS.png
 		Tick: 50
 		Length: 4
 		ZOffset: 1000
 
 ants_bazooka_pirate:
 	idle:
-		Filename: bits/ant_bazooka_pirate.png
+		Filename: bits/actors/ant_bazooka_pirate.png
 		Start: 0
 		Facings: 8
 		ZOffset: 1000
 	shoot:
-		Filename: bits/ant_bazooka_pirate.png
+		Filename: bits/actors/ant_bazooka_pirate.png
 		Start: 32
 		Length: 2
 		Facings: 8
 		Tick: 267
 		ZOffset: 100
 	move:
-		Filename: bits/ant_bazooka_pirate.png
+		Filename: bits/actors/ant_bazooka_pirate.png
 		Start: 8
 		Length: 3
 		Tick: 80
 		Facings: 8
 		ZOffset: 100
 	die:
-		Filename: bits/ant_bazooka_pirate.png
+		Filename: bits/actors/ant_bazooka_pirate.png
 		Start: 48
 		Length: 2
 		Tick: 9000
 		ZOffset: -5000
 	icon:
-		Filename: bits/empty.png
+		Filename: bits/misc/empty.png
 	icon-clicked:
-		Filename: bits/empty.png
+		Filename: bits/misc/empty.png
 	paralysis:
-		Filename: bits/PARALYSIS.png
+		Filename: bits/effects/PARALYSIS.png
 		Tick: 50
 		Length: 4
 		ZOffset: 1000
 
 moth:
 	idle:
-		Filename: bits/moth.png
+		Filename: bits/actors/moth.png
 		Length: 3
 		Tick: 80
 		Facings: 8
 		ZOffset: 3000
 	shoot:
-		Filename: bits/moth.png
+		Filename: bits/actors/moth.png
 		Length: 3
 		Facings: 8
 		Tick: 80
 		ZOffset: 3000
 	move:
-		Filename: bits/moth.png
+		Filename: bits/actors/moth.png
 		Length: 3
 		Tick: 80
 		Facings: 8
 		ZOffset: 3000
 	die:
-		Filename: bits/moth.png
+		Filename: bits/actors/moth.png
 		Start: 24
 		Length: 2
 		Tick: 9000
 		ZOffset: -5000
 	paralysis:
-		Filename: bits/PARALYSIS.png
+		Filename: bits/effects/PARALYSIS.png
 		Tick: 50
 		Length: 4
 		ZOffset: 3500
 
 dragonfly:
 	idle:
-		Filename: bits/dragonfly.png
+		Filename: bits/actors/dragonfly.png
 		Length: 3
 		Tick: 80
 		Facings: 8
 		ZOffset: 3000
 	shoot:
-		Filename: bits/dragonfly.png
+		Filename: bits/actors/dragonfly.png
 		Length: 3
 		Facings: 8
 		Tick: 80
 		ZOffset: 3000
 	move:
-		Filename: bits/dragonfly.png
+		Filename: bits/actors/dragonfly.png
 		Length: 3
 		Tick: 80
 		Facings: 8
 		ZOffset: 3000
 	die:
-		Filename: bits/dragonfly.png
+		Filename: bits/actors/dragonfly.png
 		Start: 24
 		Length: 2
 		Tick: 9000
 		ZOffset: -5000
 	paralysis:
-		Filename: bits/PARALYSIS.png
+		Filename: bits/effects/PARALYSIS.png
 		Tick: 50
 		Length: 4
 		ZOffset: 3500
 	name:
-		Filename: bits/empty.png
+		Filename: bits/misc/empty.png
 	portrait:
-		Filename: bits/empty.png
+		Filename: bits/misc/empty.png
 
 fly:
 	idle:
-		Filename: bits/fly.png
+		Filename: bits/actors/fly.png
 		Length: 3
 		Tick: 80
 		Facings: 8
 		ZOffset: 3000
 	shoot:
-		Filename: bits/fly.png
+		Filename: bits/actors/fly.png
 		Length: 3
 		Facings: 8
 		Tick: 80
 		ZOffset: 3000
 	move:
-		Filename: bits/fly.png
+		Filename: bits/actors/fly.png
 		Length: 3
 		Tick: 80
 		Facings: 8
 		ZOffset: 3000
 	die:
-		Filename: bits/fly.png
+		Filename: bits/actors/fly.png
 		Start: 24
 		Length: 2
 		Tick: 9000
 		ZOffset: -5000
 	paralysis:
-		Filename: bits/PARALYSIS.png
+		Filename: bits/effects/PARALYSIS.png
 		Tick: 50
 		Length: 4
 		ZOffset: 3500
 
 flying_machine:
 	idle:
-		Filename: bits/flying_machine.png
+		Filename: bits/actors/flying_machine.png
 		Length: 3
 		Tick: 80
 		Facings: 8
 		ZOffset: 3000
 	shoot:
-		Filename: bits/flying_machine.png
+		Filename: bits/actors/flying_machine.png
 		Length: 3
 		Facings: 8
 		Tick: 80
 		ZOffset: 3000
 	move:
-		Filename: bits/flying_machine.png
+		Filename: bits/actors/flying_machine.png
 		Length: 3
 		Tick: 80
 		Facings: 8
 		ZOffset: 3000
 	die:
-		Filename: bits/flying_machine.png
+		Filename: bits/actors/flying_machine.png
 		Start: 24
 		Length: 2
 		Tick: 9000
 		ZOffset: -5000
 	paralysis:
-		Filename: bits/PARALYSIS.png
+		Filename: bits/effects/PARALYSIS.png
 		Tick: 50
 		Length: 4
 		ZOffset: 3500

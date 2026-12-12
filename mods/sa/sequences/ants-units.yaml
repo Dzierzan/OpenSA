@@ -1,110 +1,110 @@
 ants_light:
 	idle:
-		Filename: bits/ants_light.png
+		Filename: bits/actors/ants_light.png
 		Facings: 8
 		ZOffset: 100
 	shoot:
-		Filename: bits/ants_light.png
+		Filename: bits/actors/ants_light.png
 		Start: 8
 		Length: 2
 		Facings: 8
 		Tick: 213
 		ZOffset: 100
 	move:
-		Filename: bits/ants_light.png
+		Filename: bits/actors/ants_light.png
 		Start: 24
 		Length: 3
 		Tick: 80
 		Facings: 8
 		ZOffset: 100
 	die:
-		Filename: bits/ants_light.png
+		Filename: bits/actors/ants_light.png
 		Start: 48
 		Length: 2
 		Tick: 9000
 		ZOffset: -5000
 	icon:
-		Filename: bits/icons.png
+		Filename: bits/ui/icons.png
 		Start: 0
 	icon-clicked:
-		Filename: bits/icons.png
+		Filename: bits/ui/icons.png
 		Start: 1
 	paralysis:
-		Filename: bits/PARALYSIS.png
+		Filename: bits/effects/PARALYSIS.png
 		Tick: 50
 		Length: 4
 		ZOffset: 1700
 
 ants_medium:
 	idle:
-		Filename: bits/ants_medium.png
+		Filename: bits/actors/ants_medium.png
 		Facings: 8
 		ZOffset: 100
 	shoot:
-		Filename: bits/ants_medium.png
+		Filename: bits/actors/ants_medium.png
 		Start: 8
 		Length: 2
 		Facings: 8
 		Tick: 347
 		ZOffset: 100
 	move:
-		Filename: bits/ants_medium.png
+		Filename: bits/actors/ants_medium.png
 		Start: 24
 		Length: 3
 		Tick: 80
 		Facings: 8
 		ZOffset: 100
 	die:
-		Filename: bits/ants_medium.png
+		Filename: bits/actors/ants_medium.png
 		Start: 48
 		Length: 2
 		Tick: 9000
 		ZOffset: -5000
 	icon:
-		Filename: bits/icons.png
+		Filename: bits/ui/icons.png
 		Start: 2
 	icon-clicked:
-		Filename: bits/icons.png
+		Filename: bits/ui/icons.png
 		Start: 3
 	paralysis:
-		Filename: bits/PARALYSIS.png
+		Filename: bits/effects/PARALYSIS.png
 		Tick: 50
 		Length: 4
 		ZOffset: 1700
 
 ants_heavy:
 	idle:
-		Filename: bits/ants_heavy.png
+		Filename: bits/actors/ants_heavy.png
 		Facings: 8
 		ZOffset: 100
 	shoot:
-		Filename: bits/ants_heavy.png
+		Filename: bits/actors/ants_heavy.png
 		Start: 8
 		Length: 2
 		Facings: 8
 		Tick: 267
 		ZOffset: 100
 	move:
-		Filename: bits/ants_heavy.png
+		Filename: bits/actors/ants_heavy.png
 		Start: 24
 		Length: 3
 		Tick: 80
 		Facings: 8
 		ZOffset: 100
 	die:
-		Filename: bits/ants_heavy.png
+		Filename: bits/actors/ants_heavy.png
 		Start: 48
 		Length: 2
 		Tick: 9000
 		ZOffset: -5000
 	icon:
-		Filename: bits/icons.png
+		Filename: bits/ui/icons.png
 		Start: 4
 	icon-clicked:
-		Filename: bits/icons.png
+		Filename: bits/ui/icons.png
 		Start: 5
 	paralysis:
-		Filename: bits/PARALYSIS.png
+		Filename: bits/effects/PARALYSIS.png
 		Tick: 50
 		Length: 4
 		ZOffset: 1700

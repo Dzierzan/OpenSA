@@ -1,79 +1,83 @@
 editor-overlay:
 	copy:
-		Filename: bits/copypaste.png
+		Filename: bits/misc/copypaste.png
 		Start: 0
 		Length: 1
 	paste:
-		Filename: bits/copypaste.png
+		Filename: bits/misc/copypaste.png
 		Start: 1
 		Length: 1
 
 shroud:
 	shroud:
-		Filename: bits/shroud.png
+		Filename: bits/misc/shroud.png
 		Length: 16
 	shroudfull:
-		Filename: bits/shroud.png
+		Filename: bits/misc/shroud.png
 		Start: 1
 	fog:
-		Filename: bits/shroud.png
+		Filename: bits/misc/shroud.png
 		Length: 16
 	fogfull:
-		Filename: bits/shroud.png
+		Filename: bits/misc/shroud.png
 		Start: 1
 
 clock:
 	idle:
-		Filename: bits/clock.png
+		Filename: bits/ui/clock.png
 		Length: 13
 		Offset: -2,43
 
 clock_empty:
 	idle:
-		Filename: bits/empty.png
+		Filename: bits/misc/empty.png
 
 mpspawn:
 	idle:
-		Filename: bits/mpspawn.png
+		Filename: bits/misc/mpspawn.png
 
 moveflsh:
 	idle:
-		Filename: bits/empty.png
+		Filename: bits/misc/empty.png
 
 colony_bit1:
 	idle:
-		Filename: bits/colonybits.png
+		Filename: bits/misc/colonybits.png
 		Tick: 100
-		Length: 7
+		Reverses: True
+		Length: 5
 		ZOffset: -900
 
 colony_bit2:
 	idle:
-		Filename: bits/colonybits.png
-		Start: 8
+		Filename: bits/misc/colonybits.png
+		Start: 5
 		Tick: 100
-		Length: 7
+		Reverses: True
+		Length: 5
 		ZOffset: -900
 
 colony_bit3:
 	idle:
-		Filename: bits/colonybits.png
-		Start: 16
+		Filename: bits/misc/colonybits.png
+		Start: 10
 		Tick: 100
-		Length: 7
+		Reverses: True
+		Length: 5
 		ZOffset: -900
 
 colony_bit4:
 	idle:
-		Filename: bits/colonybits.png
-		Start: 24
+		Filename: bits/misc/colonybits.png
+		Start: 15
 		Tick: 100
-		Length: 7
+		Reverses: True
+		Length: 5
 		ZOffset: -900
 
 green_colony_bit1:
 	idle:
-		Filename: bits/greencolonybits.png
+		Filename: bits/misc/greencolonybits.png
 		Start: 5
 		Tick: 100
 		Reverses: True
@@ -82,7 +86,7 @@ green_colony_bit1:
 
 green_colony_bit2:
 	idle:
-		Filename: bits/greencolonybits.png
+		Filename: bits/misc/greencolonybits.png
 		Start: 10
 		Tick: 100
 		Reverses: True
@@ -91,7 +95,7 @@ green_colony_bit2:
 
 green_colony_bit3:
 	idle:
-		Filename: bits/greencolonybits.png
+		Filename: bits/misc/greencolonybits.png
 		Start: 15
 		Tick: 100
 		Reverses: True
@@ -100,7 +104,7 @@ green_colony_bit3:
 
 green_colony_bit4:
 	idle:
-		Filename: bits/greencolonybits-small.png
+		Filename: bits/misc/greencolonybits-small.png
 		Start: 10
 		Tick: 100
 		Reverses: True
@@ -109,7 +113,7 @@ green_colony_bit4:
 
 green_colony_bit_small1:
 	idle:
-		Filename: bits/greencolonybits-small.png
+		Filename: bits/misc/greencolonybits-small.png
 		Tick: 100
 		Reverses: True
 		Length: 5
@@ -117,7 +121,7 @@ green_colony_bit_small1:
 
 green_colony_bit_small2:
 	idle:
-		Filename: bits/greencolonybits-small.png
+		Filename: bits/misc/greencolonybits-small.png
 		Start: 5
 		Tick: 100
 		Reverses: True
@@ -126,7 +130,7 @@ green_colony_bit_small2:
 
 green_colony_bit_small3:
 	idle:
-		Filename: bits/greencolonybits-small.png
+		Filename: bits/misc/greencolonybits-small.png
 		Start: 10
 		Tick: 100
 		Reverses: True
@@ -135,7 +139,7 @@ green_colony_bit_small3:
 
 green_colony_bit_small4:
 	idle:
-		Filename: bits/greencolonybits-small.png
+		Filename: bits/misc/greencolonybits-small.png
 		Start: 15
 		Tick: 100
 		Reverses: True
@@ -144,7 +148,7 @@ green_colony_bit_small4:
 
 pips:
 	groups:
-		Filename: bits/pips.png
+		Filename: bits/misc/pips.png
 		Length: 10
 
 rallypoint:
@@ -152,29 +156,29 @@ rallypoint:
 		ZOffset: 3072
 		Offset: 0,-20
 	flag-ants:
-		Filename: bits/rallyflags.png
+		Filename: bits/misc/rallyflags.png
 	flag-beetles:
-		Filename: bits/rallyflags.png
+		Filename: bits/misc/rallyflags.png
 		Start: 1
 	flag-spiders:
-		Filename: bits/rallyflags.png
+		Filename: bits/misc/rallyflags.png
 		Start: 2
 	flag-wasps:
-		Filename: bits/rallyflags.png
+		Filename: bits/misc/rallyflags.png
 		Start: 3
 	flag-scorpions:
-		Filename: bits/rallyflags.png
+		Filename: bits/misc/rallyflags.png
 		Start: 4
 	circles:
-		Filename: bits/empty.png
+		Filename: bits/misc/empty.png
 
 startcamera:
 	idle:
-		Filename: bits/camera.png
+		Filename: bits/misc/camera.png
 		ZOffset: 10000
 
 randomcolony:
 	idle:
-		Filename: bits/random-colony.png
+		Filename: bits/misc/random-colony.png
 		Offset: 48, 48
 		ZOffset: 10000

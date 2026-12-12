@@ -1,101 +1,101 @@
 beetles_light:
 	idle:
-		Filename: bits/beetles_light.png
+		Filename: bits/actors/beetles_light.png
 		Facings: 8
 	shoot:
-		Filename: bits/beetles_light.png
+		Filename: bits/actors/beetles_light.png
 		Start: 8
 		Length: 2
 		Facings: 8
 		Tick: 107
 	move:
-		Filename: bits/beetles_light.png
+		Filename: bits/actors/beetles_light.png
 		Start: 24
 		Length: 3
 		Tick: 80
 		Facings: 8
 	die:
-		Filename: bits/beetles_light.png
+		Filename: bits/actors/beetles_light.png
 		Start: 48
 		Length: 2
 		Tick: 9000
 		ZOffset: -5000
 	icon:
-		Filename: bits/icons.png
+		Filename: bits/ui/icons.png
 		Start: 6
 	icon-clicked:
-		Filename: bits/icons.png
+		Filename: bits/ui/icons.png
 		Start: 7
 	paralysis:
-		Filename: bits/PARALYSIS.png
+		Filename: bits/effects/PARALYSIS.png
 		Tick: 50
 		Length: 4
 		ZOffset: 1700
 
 beetles_medium:
 	idle:
-		Filename: bits/beetles_medium.png
+		Filename: bits/actors/beetles_medium.png
 		Facings: 8
 	shoot:
-		Filename: bits/beetles_medium.png
+		Filename: bits/actors/beetles_medium.png
 		Start: 8
 		Length: 2
 		Facings: 8
 		Tick: 133
 	move:
-		Filename: bits/beetles_medium.png
+		Filename: bits/actors/beetles_medium.png
 		Start: 24
 		Length: 3
 		Tick: 80
 		Facings: 8
 	die:
-		Filename: bits/beetles_medium.png
+		Filename: bits/actors/beetles_medium.png
 		Start: 48
 		Length: 2
 		Tick: 9000
 		ZOffset: -5000
 	icon:
-		Filename: bits/icons.png
+		Filename: bits/ui/icons.png
 		Start: 8
 	icon-clicked:
-		Filename: bits/icons.png
+		Filename: bits/ui/icons.png
 		Start: 9
 	paralysis:
-		Filename: bits/PARALYSIS.png
+		Filename: bits/effects/PARALYSIS.png
 		Tick: 50
 		Length: 4
 		ZOffset: 1700
 
 beetles_heavy:
 	idle:
-		Filename: bits/beetles_heavy.png
+		Filename: bits/actors/beetles_heavy.png
 		Facings: 8
 	shoot:
-		Filename: bits/beetles_heavy.png
+		Filename: bits/actors/beetles_heavy.png
 		Start: 8
 		Length: 2
 		Facings: 8
 		Tick: 80
 	move:
-		Filename: bits/beetles_heavy.png
+		Filename: bits/actors/beetles_heavy.png
 		Start: 24
 		Length: 3
 		Tick: 80
 		Facings: 8
 	die:
-		Filename: bits/beetles_heavy.png
+		Filename: bits/actors/beetles_heavy.png
 		Start: 48
 		Length: 2
 		Tick: 9000
 		ZOffset: -5000
 	icon:
-		Filename: bits/icons.png
+		Filename: bits/ui/icons.png
 		Start: 10
 	icon-clicked:
-		Filename: bits/icons.png
+		Filename: bits/ui/icons.png
 		Start: 11
 	paralysis:
-		Filename: bits/PARALYSIS.png
+		Filename: bits/effects/PARALYSIS.png
 		Tick: 50
 		Length: 4
 		ZOffset: 1700

@@ -1,130 +1,130 @@
 projectiles:
 	grenade:
-		Filename: bits/grenade.png
+		Filename: bits/projectiles/grenade.png
 		Length: 2
 		ZOffset: 6000
 	bazooka:
-		Filename: bits/rocket.png
+		Filename: bits/projectiles/rocket.png
 		Length: 4
 		Facings: -1
 		InterpolatedFacings: 64
 		ZOffset: 6000
 	cannon:
-		Filename: bits/cannon.png
+		Filename: bits/projectiles/cannon.png
 		ZOffset: 6000
 	missile:
-		Filename: bits/missile.png
+		Filename: bits/projectiles/missile.png
 		Length: 4
 		Facings: -1
 		InterpolatedFacings: 64
 		ZOffset: 6000
 	small_bullet:
-		Filename: bits/small_bullet.png
+		Filename: bits/projectiles/small_bullet.png
 		ZOffset: 6000
 	medium_bullet:
-		Filename: bits/medium_bullet.png
+		Filename: bits/projectiles/medium_bullet.png
 		ZOffset: 6000
 	gun_bullet:
-		Filename: bits/gun_bullet.png
+		Filename: bits/projectiles/gun_bullet.png
 		ZOffset: 6000
 	star:
-		Filename: bits/star.png
+		Filename: bits/projectiles/star.png
 		Length: 2
 		Tick: 50
 		ZOffset: 6000
 	arrow:
-		Filename: bits/arrow.png
+		Filename: bits/projectiles/arrow.png
 		Length: 1
 		Facings: -1
 		InterpolatedFacings: 64
 		ZOffset: 6000
 	spear:
-		Filename: bits/spear.png
+		Filename: bits/projectiles/spear.png
 		Length: 1
 		Facings: -1
 		InterpolatedFacings: 64
 		ZOffset: 6000
 	sonic:
-		Filename: bits/sonic.png
+		Filename: bits/projectiles/sonic.png
 		Length: 1
 		Facings: -1
 		InterpolatedFacings: 64
 		ZOffset: 6000
 	homing:
-		Filename: bits/homing.png
+		Filename: bits/projectiles/homing.png
 		Length: 1
 		Facings: -1
 		InterpolatedFacings: 64
 		ZOffset: 6000
 	freckles:
-		Filename: bits/freckles.png
+		Filename: bits/projectiles/freckles.png
 		Length: 1
 		ZOffset: 6000
 	popcorn:
-		Filename: bits/whip.png
+		Filename: bits/projectiles/whip.png
 		Length: 1
 		Facings: 1
 		InterpolatedFacings: 64
 		ZOffset: 6000
 	spike:
-		Filename: bits/thorn.png
+		Filename: bits/projectiles/thorn.png
 		Length: 1
 		Facings: -1
 		InterpolatedFacings: 64
 		ZOffset: 6000
 	puff:
-		Filename: bits/puff_projectile.png
+		Filename: bits/projectiles/puff_projectile.png
 		Length: 1
 		ZOffset: 6000
 	gobstopper:
-		Filename: bits/gobstopper.png
+		Filename: bits/projectiles/gobstopper.png
 		Length: 5
 		Tick: 60
 		ZOffset: 6000
 	breakbomb:
-		Filename: bits/breakbomb.png
+		Filename: bits/projectiles/breakbomb.png
 		Length: 4
 		Tick: 250
 		Facings: -1
 		InterpolatedFacings: 8
 		ZOffset: 6000
 	bouncebomb:
-		Filename: bits/bouncebomb.png
+		Filename: bits/projectiles/bouncebomb.png
 		Length: 6
 		Tick: 60
 		ZOffset: 6000
 	gas:
-		Filename: bits/gas.png
+		Filename: bits/projectiles/gas.png
 		Length: 6
 		Tick: 80
 		ZOffset: 6000
 		BlendMode: Additive
 	colonybit:
-		Filename: bits/colonybit.png
+		Filename: bits/projectiles/colonybit.png
 		Length: 4
 		Tick: 60
 		ZOffset: 6000
 	gumnutmissile:
-		Filename: bits/gumnutmissile.png
+		Filename: bits/projectiles/gumnutmissile.png
 		Length: 4
 		Facings: -1
 		InterpolatedFacings: 64
 		ZOffset: 6000
 	greencolonybit:
-		Filename: bits/greencolonybits.png
+		Filename: bits/projectiles/greencolonybit.png
 		Length: 4
 		Tick: 60
 		ZOffset: 6000
 
 smoke_trail:
 	idle:
-		Filename: bits/smoke_trail.png
+		Filename: bits/projectiles/smoke_trail.png
 		ZOffset: 6000
 		Length: 7
 
 gas_trail:
 	idle:
-		Filename: bits/gas.png
+		Filename: bits/projectiles/gas.png
 		Start: 12
 		ZOffset: 6000
 		Length: 6

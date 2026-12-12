@@ -64,8 +64,8 @@ Container@INGAME_ROOT:
 				Container@PLAYER_ROOT:
 				Container@PERF_ROOT:
 		GameOverTransition@GAME_OVER_TRANSITION:
-			WinImage: gameoverwin.png
-			LoseImage: gameover.png
+			WinImage: sa|bits/ui/gameoverwin.png
+			LoseImage: sa|bits/ui/gameover.png
 			FrameSize: 156, 32
 			SpinFrames: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9
 			FinalFrame: 0

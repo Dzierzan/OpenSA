@@ -1,11 +1,11 @@
 ^Palettes:
 	PaletteFromPng@OpenSA:
 		Name: OpenSA
-		Filename: bits/palette_OpenSA.png
+		Filename: bits/misc/palette_OpenSA.png
 		CursorPalette: true
 	PaletteFromPng@rallyflags:
 		Name: rallyflags
-		Filename: bits/palette_rallyflags.png
+		Filename: bits/misc/palette_rallyflags.png
 	OverlayPlayerColorPalette@player-blue:
 		BasePalette: OpenSA
 		RemapIndex: 8, 9, 22, 28, 29, 30, 31, 32, 47, 49, 50, 51, 95, 105, 110, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 147, 236, 241
@@ -16,19 +16,19 @@
 		RemapIndex: 8, 9, 22, 28, 29, 30, 31, 32, 47, 49, 50, 51, 95, 105, 110, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 147, 236, 241
 	PaletteFromPng@chrome:
 		Name: chrome
-		Filename: bits/palette_OpenSA.png
+		Filename: bits/misc/palette_OpenSA.png
 	PaletteFromPng@terrain:
 		Name: terrain
-		Filename: bits/palette_OpenSA.png
+		Filename: bits/misc/palette_OpenSA.png
 	PaletteFromPng@moveflash:
 		Name: moveflash
-		Filename: bits/palette_OpenSA.png
+		Filename: bits/misc/palette_OpenSA.png
 	PaletteFromPng@effect:
 		Name: effect
-		Filename: bits/palette_OpenSA.png
+		Filename: bits/misc/palette_OpenSA.png
 	PaletteFromPng@shroud:
 		Name: shroud
-		Filename: bits/palette.png
+		Filename: bits/misc/palette.png
 	PaletteFromPaletteWithAlpha@fog:
 		Name: fog
 		BasePalette: shroud

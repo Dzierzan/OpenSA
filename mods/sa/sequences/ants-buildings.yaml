@@ -1,17 +1,17 @@
 ants_colony:
 	idle-overlay:
-		Filename: bits/ants_colony.png
+		Filename: bits/actors/ants_colony.png
 		ZOffset: 2500
 	idle:
-		Filename: bits/ants_colony.png
+		Filename: bits/actors/ants_colony.png
 		Start: 1
 		ZOffset: -100
 	turret:
-		Filename: bits/ants_colony_turret.png
+		Filename: bits/actors/ants_colony_turret.png
 		Facings: 16
 		ZOffset: 2600
 	shoot:
-		Filename: bits/ants_colony_turret.png
+		Filename: bits/actors/ants_colony_turret.png
 		Start: 16
 		Length: 2
 		Facings: 16
@@ -20,19 +20,19 @@ ants_colony:
 
 ants_colony_turret:
 	idle-overlay:
-		Filename: bits/AntsColonyTurret.png
+		Filename: bits/actors/AntsColonyTurret.png
 		Start: 0
 		ZOffset: 1024
 	idle:
-		Filename: bits/AntsColonyTurret.png
+		Filename: bits/actors/AntsColonyTurret.png
 		Start: 1
 		ZOffset: -100
 	turret:
-		Filename: bits/ants_colony_turret.png
+		Filename: bits/actors/ants_colony_turret.png
 		Facings: 16
 		ZOffset: 1256
 	shoot:
-		Filename: bits/ants_colony_turret.png
+		Filename: bits/actors/ants_colony_turret.png
 		Start: 16
 		Length: 2
 		Facings: 16
