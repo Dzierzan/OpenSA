@@ -1,5 +1,6 @@
 ^SpecialUnit:
-	Inherits: ^CoreUnit
+	Inherits@1: ^CoreUnit
+	Inherits@2: ^Paralyzed
 	Voiced:
 		VoiceSet: SlapfighterVoice
 	Health:

@@ -230,7 +230,8 @@
 		OnTick: 10
 
 ^CoreNeutralUnit:
-	Inherits: ^CoreUnit
+	Inherits@1: ^CoreUnit
+	Inherits@2: ^Paralyzed
 	AttackWander:
 		WanderMoveRadius: 2
 		ReduceMoveRadiusDelay: 50
