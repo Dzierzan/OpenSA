@@ -128,7 +128,7 @@ gas:
 	ValidTargets: Ground, Paralyzed, Water, Air, Colony
 	ReloadDelay: 50
 	Range: 6c0
-	Report: sa|bits/sounds/GAS.ogg
+	Report: sa|bits/sounds/MUSHROOMFIRE.ogg
 	Projectile: Bullet
 		Speed: 175
 		Inaccuracy: 128
