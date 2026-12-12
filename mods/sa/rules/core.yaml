@@ -242,6 +242,8 @@
 		ValidOwnerNames: Creeps
 	RenderSprites:
 		Palette: OpenSA
+	Portrait:
+		Category: portrait-category-pirate
 
 ^CoreNeutralTowerCreep:
 	Inherits: ^CoreCreature
@@ -277,6 +279,8 @@
 	WithGrowAnimation:
 	RequiresSpecificOwners:
 		ValidOwnerNames: Creeps
+	Portrait:
+		Category: portrait-category-creep
 
 ^CoreTurret:
 	Turreted:
@@ -371,6 +375,8 @@
 		Type: CenterPosition
 	RevealsShroud:
 		Type: CenterPosition
+	Portrait:
+		Category: portrait-category-creep
 
 ^CoreDecoration:
 	Inherits: ^CoreVisibleActor

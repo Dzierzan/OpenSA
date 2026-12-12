@@ -31,6 +31,8 @@ beetles_light:
 		Tick: 50
 		Length: 4
 		ZOffset: 1700
+	portrait:
+		Filename: bits/portraits/beetles_light_3d.png
 
 beetles_medium:
 	idle:
@@ -65,6 +67,8 @@ beetles_medium:
 		Tick: 50
 		Length: 4
 		ZOffset: 1700
+	portrait:
+		Filename: bits/portraits/beetles_medium_3d.png
 
 beetles_heavy:
 	idle:
@@ -99,3 +103,5 @@ beetles_heavy:
 		Tick: 50
 		Length: 4
 		ZOffset: 1700
+	portrait:
+		Filename: bits/portraits/beetles_heavy_3d.png

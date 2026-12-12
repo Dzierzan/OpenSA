@@ -17,6 +17,8 @@ scorpions_colony:
 		Facings: 16
 		Tick: 160
 		ZOffset: 2600
+	portrait:
+		Filename: bits/misc/empty.png
 
 scorpions_colony_turret:
 	idle-overlay:
@@ -38,6 +40,8 @@ scorpions_colony_turret:
 		Facings: 16
 		Tick: 160
 		ZOffset: 1256
+	portrait:
+		Filename: bits/misc/empty.png
 
 scorpions_colony_turret_small:
 	idle-overlay:
@@ -59,3 +63,5 @@ scorpions_colony_turret_small:
 		Facings: 16
 		Tick: 160
 		ZOffset: 1256
+	portrait:
+		Filename: bits/misc/empty.png

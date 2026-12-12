@@ -76,6 +76,9 @@ spiders_colony:
 		RequiresCondition: !production
 	GrantConditionWhileProducing:
 		Condition: production
+	Portrait:
+		Category: portrait-category-spiders-colony
+		ShowName: false
 
 defeated_spiders_colony:
 	Inherits: ^CoreUnclaimedBuilding
@@ -132,7 +135,7 @@ spiders_colony_turret:
 	Inherits@1: ^CoreTurretBuilding
 	Inherits@2: ^AutoTargetDefaultColony
 	Tooltip:
-		Name: Spiders Colony Turret
+		Name: Spider Turret
 	Health:
 		HP: 50000
 	Building:
@@ -164,6 +167,8 @@ spiders_colony_turret:
 		Turrets: primary
 	Colony:
 		SpawnsActor: defeated_spiders_turret
+	Portrait:
+		Category: portrait-category-defense-turret
 
 defeated_spiders_turret:
 	Inherits: ^CoreUnclaimedTurretBuilding

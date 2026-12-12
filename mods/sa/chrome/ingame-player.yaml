@@ -367,7 +367,7 @@ Container@PLAYER_WIDGETS:
 			X: WINDOW_WIDTH - WIDTH
 			Y: 0
 			Width: 226
-			Height: 448
+			Height: 554
 			ImageCollection: sidebar
 			ImageName: background-sidebar
 			ClickThrough: false
@@ -409,6 +409,39 @@ Container@PLAYER_WIDGETS:
 							Width: 202
 							Height: 202
 							Skippable: false
+				Container@PORTRAIT_AREA:
+					Logic: ActorPortraitLogic
+					Children:
+						Label@CATEGORY:
+							X: 49
+							Y: 442
+							Width: 127
+							Height: 17
+							Font: SmallBold
+							Align: Center
+							TextColor: 1C8CC4
+							ContrastColorDark: 000000
+							ContrastColorLight: 000000
+							ContrastRadius: 1
+							Contrast: true
+						ActorPortrait@PORTRAIT:
+							ProductionPalette: PRODUCTION_PALETTE
+							X: 49
+							Y: 463
+							Width: 128
+							Height: 64
+						Label@NAME:
+							X: 49
+							Y: 530
+							Width: 127
+							Height: 17
+							Font: SmallBold
+							Align: Center
+							TextColor: 1C8CC4
+							ContrastColorDark: 000000
+							ContrastColorLight: 000000
+							ContrastRadius: 1
+							Contrast: true
 				Label@GAME_TIMER:
 					Logic: GameTimerLogic
 					X: 25
@@ -419,13 +452,13 @@ Container@PLAYER_WIDGETS:
 		Container@SIDEBAR_PRODUCTION:
 			Logic: IndividualProductionLogic
 			X: WINDOW_WIDTH - 226
-			Y: 332
+			Y: 329
 			Width: 226
 			Height: 250
 			Children:
 				LogicTicker@PRODUCTION_TICKER:
 				IndividualProductionPalette@PRODUCTION_PALETTE:
-					X: 25
+					X: 26
 					Y: 1
 					TooltipContainer: TOOLTIP_CONTAINER
 					ReadyText: READY
@@ -436,6 +469,7 @@ Container@PLAYER_WIDGETS:
 					MinimumRows: 1
 					MaximumRows: 6
 					ClockPalette: OpenSA
+					ClockPosition: -3, 60
 					NotBuildablePalette: shadow
 					HotkeyPrefix: Production
 					HotkeyCount: 24

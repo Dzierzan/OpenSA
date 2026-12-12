@@ -34,6 +34,8 @@ ants_light:
 		Tick: 50
 		Length: 4
 		ZOffset: 1700
+	portrait:
+		Filename: bits/portraits/ants_light_3d.png
 
 ants_medium:
 	idle:
@@ -71,6 +73,8 @@ ants_medium:
 		Tick: 50
 		Length: 4
 		ZOffset: 1700
+	portrait:
+		Filename: bits/portraits/ants_medium_3d.png
 
 ants_heavy:
 	idle:
@@ -108,3 +112,5 @@ ants_heavy:
 		Tick: 50
 		Length: 4
 		ZOffset: 1700
+	portrait:
+		Filename: bits/portraits/ants_heavy_3d.png

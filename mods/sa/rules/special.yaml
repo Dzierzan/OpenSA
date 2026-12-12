@@ -122,6 +122,8 @@
 	FirepowerMultiplier@FirepowerBooster_10:
 		RequiresCondition: firepower_10
 		Modifier: 200
+	Portrait:
+		Category: portrait-category-secret
 
 slapfighter:
 	Inherits: ^SpecialUnit
@@ -193,6 +195,8 @@ productionbooster:
 	-RallyPoint:
 	-FactionRallyPointFlag:
 	-CustomAppearsOnRadar:
+	Portrait:
+		Category: portrait-category-booster
 
 defeated_productionbooster:
 	Inherits: ^CoreUnclaimedBuilding
@@ -270,6 +274,8 @@ firepowerbooster:
 	-RallyPoint:
 	-FactionRallyPointFlag:
 	-CustomAppearsOnRadar:
+	Portrait:
+		Category: portrait-category-booster
 
 defeated_firepowerbooster:
 	Inherits: ^CoreUnclaimedBuilding
@@ -340,6 +346,8 @@ tesla_coil_turret:
 	AttackTurreted:
 	Colony:
 		SpawnsActor: defeated_tesla_coil_turret
+	Portrait:
+		Category: portrait-category-defense-turret
 
 defeated_tesla_coil_turret:
 	Inherits: ^CoreUnclaimedTurretBuilding

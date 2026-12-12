@@ -110,3 +110,5 @@ World:
 		Prerequisites: ~beetles_colony
 	Voiced:
 		VoiceSet: BeetlesVoice
+	Portrait:
+		Category: portrait-category-beetles-unit

@@ -126,3 +126,5 @@ World:
 		MoveSequence: move
 	Targetable:
 		TargetTypes: Ground, Wasp
+	Portrait:
+		Category: portrait-category-wasps-unit

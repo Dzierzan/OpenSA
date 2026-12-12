@@ -110,3 +110,5 @@ World:
 		Prerequisites: ~scorpions_colony
 	Voiced:
 		VoiceSet: ScorpionsVoice
+	Portrait:
+		Category: portrait-category-scorpions-unit

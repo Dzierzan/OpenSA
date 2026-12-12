@@ -63,6 +63,9 @@ namespace OpenRA.Mods.OpenSA.Widgets
 		public readonly string ClockSequence = "idle";
 		public readonly string ClockPalette = "chrome";
 
+		// Top-left corner of the progress clock, relative to the palette. All items share the same clock.
+		public readonly int2 ClockPosition = int2.Zero;
+
 		public readonly string NotBuildableAnimation = "clock";
 		public readonly string NotBuildableSequence = "idle";
 		public readonly string NotBuildablePalette = "chrome";
@@ -83,6 +86,7 @@ namespace OpenRA.Mods.OpenSA.Widgets
 		public int DisplayedIconCount { get; private set; }
 		public int TotalIconCount { get; private set; }
 		public event Action<int, int> OnIconCountChanged = (a, b) => { };
+		public event Action<ActorInfo, Player> OnIconClicked = (a, p) => { };
 
 		public ProductionIcon TooltipIcon { get; private set; }
 		public Func<ProductionIcon> GetTooltipIcon;
@@ -399,6 +403,9 @@ namespace OpenRA.Mods.OpenSA.Widgets
 			var cancelCount = modifiers.HasModifier(Modifiers.Ctrl) ? ((List<ProductionItem>)CurrentQueue.AllQueued()).Count : startCount;
 			var item = icon.Queued.FirstOrDefault();
 
+			if (btn == MouseButton.Left)
+				OnIconClicked(icon.Actor, CurrentQueue.Actor.Owner);
+
 			// No click sound when nothing happens, e.g. clicking the icon that is already in production
 			if (btn == MouseButton.Left)
 				HandleLeftClick(item, icon, startCount, modifiers);
@@ -543,7 +550,8 @@ namespace OpenRA.Mods.OpenSA.Widgets
 							* (clock.CurrentSequence.Length - 1) / first.TotalTime);
 					clock.Tick();
 
-					WidgetUtils.DrawSpriteCentered(clock.Image, icon.IconClockPalette, icon.Pos + iconOffset);
+					var clockCenter = RenderOrigin.ToVector2() + ClockPosition.ToVector2() + 0.5f * new Vector2(clock.Image.Size.X, clock.Image.Size.Y);
+					WidgetUtils.DrawSpriteCentered(clock.Image, icon.IconClockPalette, clockCenter);
 				}
 				else if (!buildableItems.Any(a => a.Name == icon.Name))
 					WidgetUtils.DrawSpriteCentered(cantBuild.Image, icon.IconDarkenPalette, icon.Pos + iconOffset);

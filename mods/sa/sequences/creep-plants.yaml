@@ -26,6 +26,8 @@ popcorn:
 		Length: 2
 		Tick: 9000
 		ZOffset: -5000
+	portrait:
+		Filename: bits/portraits/popcorn_3d.png
 
 venus:
 	idle:
@@ -61,6 +63,8 @@ venus:
 		Length: 2
 		Tick: 9000
 		ZOffset: -5000
+	portrait:
+		Filename: bits/portraits/venus_3d.png
 
 puff:
 	idle:
@@ -93,6 +97,8 @@ puff:
 		Length: 2
 		Tick: 9000
 		ZOffset: -5000
+	portrait:
+		Filename: bits/portraits/seedball_3d.png
 
 seed:
 	idle:
@@ -146,6 +152,8 @@ mushroom:
 		Length: 2
 		Tick: 9000
 		ZOffset: -5000
+	portrait:
+		Filename: bits/misc/empty.png
 
 thorn:
 	idle:
@@ -169,6 +177,8 @@ thorn:
 		Length: 2
 		Tick: 9000
 		ZOffset: -5000
+	portrait:
+		Filename: bits/portraits/thorn_bush_3d.png
 
 gumnut:
 	idle:
@@ -196,6 +206,8 @@ gumnut:
 		Length: 2
 		Tick: 9000
 		ZOffset: -5000
+	portrait:
+		Filename: bits/misc/empty.png
 
 freckle:
 	idle:
@@ -219,6 +231,8 @@ freckle:
 		Length: 2
 		Tick: 9000
 		ZOffset: -5000
+	portrait:
+		Filename: bits/portraits/freckles_3d.png
 
 lolly_blue:
 	idle:
@@ -236,6 +250,8 @@ lolly_blue:
 		Length: 3
 		Tick: 9000
 		ZOffset: -5000
+	portrait:
+		Filename: bits/portraits/lolly_3d.png
 
 lolly_orange:
 	idle:
@@ -253,6 +269,8 @@ lolly_orange:
 		Length: 3
 		Tick: 9000
 		ZOffset: -5000
+	portrait:
+		Filename: bits/portraits/lolly_3d.png
 
 lolly_white:
 	idle:
@@ -270,6 +288,8 @@ lolly_white:
 		Length: 3
 		Tick: 9000
 		ZOffset: -5000
+	portrait:
+		Filename: bits/portraits/lolly_3d.png
 
 lolly_red:
 	idle:
@@ -287,6 +307,8 @@ lolly_red:
 		Length: 3
 		Tick: 9000
 		ZOffset: -5000
+	portrait:
+		Filename: bits/portraits/lolly_3d.png
 
 anthole_candy:
 	idle:

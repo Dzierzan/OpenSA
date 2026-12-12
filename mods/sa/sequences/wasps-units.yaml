@@ -32,6 +32,8 @@ wasps_light:
 		Tick: 50
 		Length: 4
 		ZOffset: 1700
+	portrait:
+		Filename: bits/portraits/wasps_light_3d.png
 
 wasps_medium:
 	idle:
@@ -67,6 +69,8 @@ wasps_medium:
 		Tick: 50
 		Length: 4
 		ZOffset: 1700
+	portrait:
+		Filename: bits/portraits/wasps_medium_3d.png
 
 wasps_heavy:
 	idle:
@@ -102,3 +106,5 @@ wasps_heavy:
 		Tick: 50
 		Length: 4
 		ZOffset: 1700
+	portrait:
+		Filename: bits/portraits/wasps_heavy_3d.png

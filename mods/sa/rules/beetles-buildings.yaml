@@ -49,6 +49,9 @@ beetles_colony:
 		RequiresCondition: !production
 	GrantConditionWhileProducing:
 		Condition: production
+	Portrait:
+		Category: portrait-category-beetles-colony
+		ShowName: false
 
 defeated_beetles_colony:
 	Inherits: ^CoreUnclaimedBuilding
@@ -78,7 +81,7 @@ beetles_colony_turret:
 	Inherits@1: ^CoreTurretBuilding
 	Inherits@2: ^AutoTargetDefaultColony
 	Tooltip:
-		Name: Beetles Colony Turret
+		Name: Beetle Turret
 	Health:
 		HP: 50000
 	Building:
@@ -112,6 +115,8 @@ beetles_colony_turret:
 		Turrets: primary
 	Colony:
 		SpawnsActor: defeated_beetles_turret
+	Portrait:
+		Category: portrait-category-defense-turret
 
 defeated_beetles_turret:
 	Inherits: ^CoreUnclaimedTurretBuilding

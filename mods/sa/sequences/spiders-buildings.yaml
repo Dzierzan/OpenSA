@@ -19,6 +19,8 @@ spiders_colony:
 		Tick: 80
 		ZOffset: 2600
 		Offset: -1,0
+	portrait:
+		Filename: bits/misc/empty.png
 
 spiders_colony_turret:
 	idle-overlay:
@@ -42,3 +44,5 @@ spiders_colony_turret:
 		Tick: 80
 		ZOffset: 1256
 		Offset: -1,0
+	portrait:
+		Filename: bits/misc/empty.png

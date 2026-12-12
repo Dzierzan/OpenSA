@@ -17,6 +17,8 @@ beetles_colony:
 		Facings: 16
 		Tick: 40
 		ZOffset: 2600
+	portrait:
+		Filename: bits/misc/empty.png
 
 beetles_colony_turret:
 	idle-overlay:
@@ -37,3 +39,5 @@ beetles_colony_turret:
 		Length: 2
 		Facings: 16
 		ZOffset: 1256
+	portrait:
+		Filename: bits/misc/empty.png

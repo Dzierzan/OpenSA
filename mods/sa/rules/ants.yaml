@@ -110,3 +110,5 @@ World:
 		Prerequisites: ~ants_colony
 	Voiced:
 		VoiceSet: AntsVoice
+	Portrait:
+		Category: portrait-category-ants-unit

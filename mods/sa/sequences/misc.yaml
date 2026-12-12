@@ -25,8 +25,7 @@ shroud:
 clock:
 	idle:
 		Filename: bits/ui/clock.png
-		Length: 13
-		Offset: -2,43
+		Length: 44
 
 clock_empty:
 	idle:

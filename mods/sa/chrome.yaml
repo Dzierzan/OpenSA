@@ -13,7 +13,7 @@
 sidebar:
 	Inherits: ^Chrome
 	Regions:
-		background-sidebar: 0, 0, 226, 448
+		background-sidebar: 0, 0, 226, 554
 
 sidebar-button:
 	Inherits: ^Chrome
@@ -49,7 +49,7 @@ sidebar-bits:
 commandbar:
 	Inherits: ^Chrome
 	Regions:
-		background: 0, 466, 433, 46
+		background: 0, 658, 433, 46
 
 minimap-overlay:
 	Inherits: ^Chrome

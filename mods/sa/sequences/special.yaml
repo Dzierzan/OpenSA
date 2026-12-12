@@ -33,6 +33,8 @@ slapfighter:
 		Tick: 50
 		Length: 4
 		ZOffset: 1700
+	portrait:
+		Filename: bits/misc/empty.png
 
 spacefighter:
 	idle:
@@ -67,6 +69,8 @@ spacefighter:
 		Tick: 50
 		Length: 4
 		ZOffset: 1700
+	portrait:
+		Filename: bits/misc/empty.png
 
 productionbooster:
 	idle-overlay:
@@ -77,6 +81,8 @@ productionbooster:
 		Filename: bits/actors/productionbooster.png
 		ZOffset: -1024
 		Start: 1
+	portrait:
+		Filename: bits/misc/empty.png
 
 firepowerbooster:
 	idle-overlay:
@@ -87,6 +93,8 @@ firepowerbooster:
 		Filename: bits/actors/firepowerbooster.png
 		ZOffset: -1024
 		Start: 1
+	portrait:
+		Filename: bits/misc/empty.png
 
 tesla_coil_turret:
 	idle-overlay:
@@ -108,3 +116,5 @@ tesla_coil_turret:
 		Facings: 8
 		Tick: 40
 		ZOffset: 5256
+	portrait:
+		Filename: bits/misc/empty.png

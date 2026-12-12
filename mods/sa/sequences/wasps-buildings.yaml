@@ -17,6 +17,8 @@ wasps_colony:
 		Facings: 16
 		Tick: 80
 		ZOffset: 2600
+	portrait:
+		Filename: bits/misc/empty.png
 
 wasps_colony_turret:
 	idle-overlay:
@@ -38,3 +40,5 @@ wasps_colony_turret:
 		Facings: 16
 		Tick: 80
 		ZOffset: 1256
+	portrait:
+		Filename: bits/misc/empty.png

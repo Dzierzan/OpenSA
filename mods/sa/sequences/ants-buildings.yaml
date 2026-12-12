@@ -17,6 +17,8 @@ ants_colony:
 		Facings: 16
 		Tick: 80
 		ZOffset: 2600
+	portrait:
+		Filename: bits/misc/empty.png
 
 ants_colony_turret:
 	idle-overlay:
@@ -38,3 +40,5 @@ ants_colony_turret:
 		Facings: 16
 		Tick: 80
 		ZOffset: 1256
+	portrait:
+		Filename: bits/misc/empty.png

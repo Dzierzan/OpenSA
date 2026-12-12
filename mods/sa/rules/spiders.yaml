@@ -110,3 +110,5 @@ World:
 		Prerequisites: ~spiders_colony
 	Voiced:
 		VoiceSet: SpidersVoice
+	Portrait:
+		Category: portrait-category-spiders-unit

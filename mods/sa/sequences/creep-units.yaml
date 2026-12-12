@@ -32,6 +32,8 @@ ant_bull_pirate:
 		Tick: 50
 		Length: 4
 		ZOffset: 1000
+	portrait:
+		Filename: bits/portraits/ants_light_pirate_3d.png
 
 ants_grenadier_pirate:
 	idle:
@@ -67,6 +69,8 @@ ants_grenadier_pirate:
 		Tick: 50
 		Length: 4
 		ZOffset: 1000
+	portrait:
+		Filename: bits/portraits/ants_medium_pirate_3d.png
 
 ants_bazooka_pirate:
 	idle:
@@ -103,6 +107,8 @@ ants_bazooka_pirate:
 		Tick: 50
 		Length: 4
 		ZOffset: 1000
+	portrait:
+		Filename: bits/portraits/ants_heavy_pirate_3d.png
 
 moth:
 	idle:
@@ -134,6 +140,8 @@ moth:
 		Tick: 50
 		Length: 4
 		ZOffset: 3500
+	portrait:
+		Filename: bits/portraits/spawnmoth_3d.png
 
 dragonfly:
 	idle:
@@ -168,7 +176,7 @@ dragonfly:
 	name:
 		Filename: bits/misc/empty.png
 	portrait:
-		Filename: bits/misc/empty.png
+		Filename: bits/portraits/dragonfly_3d.png
 
 fly:
 	idle:
@@ -200,6 +208,8 @@ fly:
 		Tick: 50
 		Length: 4
 		ZOffset: 3500
+	portrait:
+		Filename: bits/portraits/fly_3d.png
 
 flying_machine:
 	idle:
@@ -231,3 +241,5 @@ flying_machine:
 		Tick: 50
 		Length: 4
 		ZOffset: 3500
+	portrait:
+		Filename: bits/portraits/flying_machine_3d.png

@@ -54,6 +54,9 @@ wasps_colony:
 		RequiresCondition: !production
 	GrantConditionWhileProducing:
 		Condition: production
+	Portrait:
+		Category: portrait-category-wasps-colony
+		ShowName: false
 
 defeated_wasps_colony:
 	Inherits@1: ^CoreUnclaimedBuilding
@@ -83,7 +86,7 @@ wasps_colony_turret:
 	Inherits@1: ^CoreTurretBuilding
 	Inherits@2: ^AutoTargetDefaultColony
 	Tooltip:
-		Name: Wasps Colony Turret
+		Name: Wasp Turret
 	Health:
 		HP: 50000
 	Building:
@@ -119,6 +122,8 @@ wasps_colony_turret:
 		Turrets: primary
 	Colony:
 		SpawnsActor: defeated_wasps_turret
+	Portrait:
+		Category: portrait-category-defense-turret
 
 defeated_wasps_turret:
 	Inherits: ^CoreUnclaimedTurretBuilding

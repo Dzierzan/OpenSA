@@ -112,3 +112,20 @@ label-opensa-map-generator-choice-plants-sparse =
     .label = Sparse
 label-opensa-map-generator-choice-plants-lush =
     .label = Lush
+
+## Sidebar portrait
+portrait-category-ants-unit = Ant Unit
+portrait-category-beetles-unit = Beetle Unit
+portrait-category-scorpions-unit = Scorpion Unit
+portrait-category-spiders-unit = Spider Unit
+portrait-category-wasps-unit = Wasp Unit
+portrait-category-ants-colony = Ant Colony
+portrait-category-beetles-colony = Beetle Colony
+portrait-category-scorpions-colony = Scorpion Colony
+portrait-category-spiders-colony = Spider Colony
+portrait-category-wasps-colony = Wasp Colony
+portrait-category-creep = Creep Unit
+portrait-category-pirate = Pirate Unit
+portrait-category-secret = Secret Unit
+portrait-category-booster = Booster
+portrait-category-defense-turret = Defense Turret

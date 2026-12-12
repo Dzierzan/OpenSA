@@ -54,6 +54,9 @@ scorpions_colony:
 		RequiresCondition: !production
 	GrantConditionWhileProducing:
 		Condition: production
+	Portrait:
+		Category: portrait-category-scorpions-colony
+		ShowName: false
 
 defeated_scorpions_colony:
 	Inherits@1: ^CoreUnclaimedBuilding
@@ -88,7 +91,7 @@ scorpions_colony_turret:
 	Inherits@1: ^CoreTurretBuilding
 	Inherits@2: ^AutoTargetDefaultColony
 	Tooltip:
-		Name: Scorpions Colony Turret
+		Name: Scorpion Turret
 	Health:
 		HP: 50000
 	Building:
@@ -115,6 +118,8 @@ scorpions_colony_turret:
 		LocalOffset: 0,-256,0
 	Colony:
 		SpawnsActor: defeated_scorpions_turret
+	Portrait:
+		Category: portrait-category-defense-turret
 
 defeated_scorpions_turret:
 	Inherits@1: ^CoreUnclaimedTurretBuilding
@@ -147,7 +152,7 @@ scorpions_colony_turret_small:
 	Inherits@1: ^CoreTurretBuilding
 	Inherits@2: ^AutoTargetDefaultColony
 	Tooltip:
-		Name: Scorpions Colony Turret
+		Name: Scorpion Turret
 	Selectable:
 		Bounds: 1024, 1824, 100, -175
 	Health:
@@ -172,6 +177,8 @@ scorpions_colony_turret_small:
 		LocalOffset: 700,0,500
 	Colony:
 		SpawnsActor: defeated_scorpions_turret_small
+	Portrait:
+		Category: portrait-category-defense-turret
 
 defeated_scorpions_turret_small:
 	Inherits@1: ^CoreUnclaimedTurretBuilding
