@@ -52,7 +52,7 @@ namespace OpenRA.Mods.OpenSA.EditorBrushes
 
 			Template = id;
 			TerrainTemplate = terrainInfo.Templates.First(t => t.Value.Id == id).Value;
-			cell = wr.Viewport.ViewToWorld(wr.Viewport.WorldToViewPx(Viewport.LastMousePos));
+			cell = TileGrid.Snap(wr.Viewport.ViewToWorld(wr.Viewport.WorldToViewPx(Viewport.LastMousePos)));
 			UpdatePreview();
 		}
 
@@ -87,7 +87,8 @@ namespace OpenRA.Mods.OpenSA.EditorBrushes
 			if (mi.Event != MouseInputEvent.Down && mi.Event != MouseInputEvent.Move)
 				return true;
 
-			var cell = worldRenderer.Viewport.ViewToWorld(mi.Location);
+			// Tiles only go on the 2x2 cell grid, so they never overlap each other.
+			var cell = TileGrid.Snap(worldRenderer.Viewport.ViewToWorld(mi.Location));
 			var isMoving = mi.Event == MouseInputEvent.Move;
 
 			if (mi.Modifiers.HasModifier(Modifiers.Shift))
@@ -156,7 +157,7 @@ namespace OpenRA.Mods.OpenSA.EditorBrushes
 
 		void IEditorBrush.TickRender(WorldRenderer wr, Actor self)
 		{
-			var currentCell = wr.Viewport.ViewToWorld(Viewport.LastMousePos);
+			var currentCell = TileGrid.Snap(wr.Viewport.ViewToWorld(Viewport.LastMousePos));
 			if (cell != currentCell)
 			{
 				cell = currentCell;

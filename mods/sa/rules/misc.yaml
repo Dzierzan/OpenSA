@@ -350,6 +350,7 @@ EditorWorld:
 		Sequence: copy
 	MarkerLayerOverlay:
 	EditorResourceLayer:
+	TilingPathGridSnap:
 	TilingPathTool:
 		DefaultStart: Water
 		DefaultInner: Water

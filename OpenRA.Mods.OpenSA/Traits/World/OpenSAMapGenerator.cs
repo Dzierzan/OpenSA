@@ -16,6 +16,7 @@ using System.Linq;
 using OpenRA.Mods.Common.MapGenerator;
 using OpenRA.Mods.Common.Terrain;
 using OpenRA.Mods.Common.Traits;
+using OpenRA.Mods.OpenSA.Terrain;
 using OpenRA.Support;
 using OpenRA.Traits;
 
@@ -114,13 +115,13 @@ namespace OpenRA.Mods.OpenSA.Traits.World
 			[FieldLoader.Ignore]
 			public readonly IReadOnlyList<MultiBrush> SegmentedBrushes;
 			[FieldLoader.Ignore]
-			public readonly IReadOnlyList<MultiBrush> LandBrushes;
+			public readonly FillCollection LandBrushes;
 			[FieldLoader.Ignore]
-			public readonly IReadOnlyList<MultiBrush> WaterBrushes;
+			public readonly FillCollection WaterBrushes;
 			[FieldLoader.Ignore]
-			public readonly IReadOnlyList<MultiBrush> RockBrushes;
+			public readonly FillCollection RockBrushes;
 			[FieldLoader.Ignore]
-			public readonly IReadOnlyList<MultiBrush> VegetationBrushes;
+			public readonly FillCollection VegetationBrushes;
 			[FieldLoader.Ignore]
 			public readonly IReadOnlyList<MultiBrush> PlantBrushes;
 
@@ -157,10 +158,10 @@ namespace OpenRA.Mods.OpenSA.Traits.World
 				}
 
 				SegmentedBrushes = LoadBrushes("SegmentedBrushes");
-				LandBrushes = LoadBrushes("LandBrushes");
-				WaterBrushes = LoadBrushes("WaterBrushes");
-				RockBrushes = LoadBrushes("RockBrushes");
-				VegetationBrushes = LoadBrushes("VegetationBrushes");
+				LandBrushes = new FillCollection(terrainInfo, my.NodeWithKey("LandBrushes").Value.Value);
+				WaterBrushes = new FillCollection(terrainInfo, my.NodeWithKey("WaterBrushes").Value.Value);
+				RockBrushes = new FillCollection(terrainInfo, my.NodeWithKey("RockBrushes").Value.Value);
+				VegetationBrushes = new FillCollection(terrainInfo, my.NodeWithKey("VegetationBrushes").Value.Value);
 				PlantBrushes = LoadBrushes("PlantBrushes");
 
 				PlayableTerrain = ParseTerrainIndexes("PlayableTerrain");
@@ -301,7 +302,6 @@ namespace OpenRA.Mods.OpenSA.Traits.World
 			// Use `random` to derive separate independent random number generators.
 			// Additions should be appended only, so that existing seeds stay stable.
 			var random = new MersenneTwister(param.Seed);
-			var pickAnyRandom = new MersenneTwister(random.Next());
 			var landRandom = new MersenneTwister(random.Next());
 			var elevationRandom = new MersenneTwister(random.Next());
 			var coastTilingRandom = new MersenneTwister(random.Next());
@@ -315,14 +315,8 @@ namespace OpenRA.Mods.OpenSA.Traits.World
 
 			terraformer.InitMap();
 
-			// Plain ground everywhere, then sprinkle in the other ground variants.
-			foreach (var mpos in map.AllCells.MapCoords)
-				map.Tiles[mpos] = terraformer.PickTile(pickAnyRandom, param.LandTile);
-
-			terraformer.PaintArea(
-				landRandom,
-				CellLayerUtils.Create(map, (MPos _) => MultiBrush.Replaceability.Any),
-				param.LandBrushes);
+			// Ground everywhere. All terrain is painted as whole 2x2 templates on the tile grid.
+			TileGrid.Fill(map, landRandom, param.LandBrushes, _ => true);
 
 			var elevation = terraformer.ElevationNoiseMatrix(
 				elevationRandom,
@@ -482,10 +476,8 @@ namespace OpenRA.Mods.OpenSA.Traits.World
 			return map;
 		}
 
-		/// <summary>
-		/// Trace the borders of plan (true regions on the right-hand side), tile them with the given
-		/// segment type and fill the inside of the regions with the given brushes.
-		/// </summary>
+		// Trace the borders of plan (true regions on the right-hand side), tile them with the given
+		// segment type and fill the inside of the regions with the given brushes.
 		static CellLayer<Terraformer.Side> PaintRegions(
 			Terraformer terraformer,
 			Map map,
@@ -494,29 +486,139 @@ namespace OpenRA.Mods.OpenSA.Traits.World
 			Matrix<bool> plan,
 			string segmentType,
 			int minimumThickness,
-			IReadOnlyList<MultiBrush> insideBrushes)
+			FillCollection insideBrushes)
 		{
+			plan = SnapPlanToTileGrid(plan);
 			var contours = CellLayerUtils.FromMatrixPoints(MatrixUtils.BordersToPoints(plan), map.Tiles);
-			var tilingPaths = contours
-				.Select(contour =>
-					TilingPath.QuickCreate(
-						map,
-						param.SegmentedBrushes,
-						contour,
-						Math.Max(1, (minimumThickness - 1) / 2),
-						segmentType,
-						segmentType)
-							.ExtendEdge(4))
-				.ToArray();
+			var tilings = new MultiBrush[contours.Length];
+			for (var i = 0; i < contours.Length; i++)
+			{
+				var tilingPath = TilingPath.QuickCreate(
+					map,
+					param.SegmentedBrushes,
+					contours[i],
+					Math.Max(1, (minimumThickness - 1) / 2),
+					segmentType,
+					segmentType)
+						.ExtendEdge(4);
+				tilingPath.Points = AlignPathStart(tilingPath.Points);
 
-			return terraformer.PaintLoopsAndFill(
-				random,
-				tilingPaths,
-				plan[0] ? Terraformer.Side.In : Terraformer.Side.Out,
-				null,
-				insideBrushes,
-				null,
-				0);
+				tilings[i] = tilingPath.Tile(random);
+				if (tilings[i] == null)
+					return null;
+			}
+
+			foreach (var tiling in tilings)
+				terraformer.PaintTiling(random, tiling, 0);
+
+			var sides = terraformer.InsideOutside(tilings, plan[0] ? Terraformer.Side.In : Terraformer.Side.Out);
+			TileGrid.Fill(map, random, insideBrushes, cpos => sides[cpos] == Terraformer.Side.In);
+			return sides;
+		}
+
+		// Edge templates are 2x2 with the edge through their middle, so on the tile grid the borders
+		// between terrain types run along odd cell lines. Reduce the plan to 2x2 blocks bounded by
+		// those lines (blocks start at odd cells), keeping a block only if all its cells are planned.
+		static Matrix<bool> SnapPlanToTileGrid(Matrix<bool> plan)
+		{
+			var size = plan.Size;
+			var blocks = new Matrix<bool>(size.X / 2 + 1, size.Y / 2 + 1);
+			for (var by = 0; by < blocks.Size.Y; by++)
+			{
+				for (var bx = 0; bx < blocks.Size.X; bx++)
+				{
+					var keep = true;
+					for (var y = 2 * by - 1; y <= 2 * by; y++)
+						for (var x = 2 * bx - 1; x <= 2 * bx; x++)
+							if (plan.ContainsXY(x, y) && !plan[x, y])
+								keep = false;
+
+					blocks[bx, by] = keep;
+				}
+			}
+
+			// Blocks touching only at a corner would need two edge templates on the same tile.
+			bool changed;
+			do
+			{
+				changed = false;
+				for (var by = 0; by < blocks.Size.Y - 1; by++)
+				{
+					for (var bx = 0; bx < blocks.Size.X - 1; bx++)
+					{
+						var topLeft = blocks[bx, by];
+						if (topLeft == blocks[bx + 1, by] || topLeft != blocks[bx + 1, by + 1] || topLeft == blocks[bx, by + 1])
+							continue;
+
+						if (topLeft)
+							blocks[bx, by] = blocks[bx + 1, by + 1] = false;
+						else
+							blocks[bx + 1, by] = blocks[bx, by + 1] = false;
+
+						changed = true;
+					}
+				}
+			}
+			while (changed);
+
+			var snapped = new Matrix<bool>(size);
+			for (var y = 0; y < size.Y; y++)
+				for (var x = 0; x < size.X; x++)
+					snapped[x, y] = blocks[(x + 1) / 2, (y + 1) / 2];
+
+			return snapped;
+		}
+
+		// The tiler places every template relative to the previous one, so the whole tiling lands on
+		// the tile grid when the first template does. A path heading left or right must start at
+		// (even, odd), one heading up or down at (odd, even).
+		static CPos[] AlignPathStart(CPos[] points)
+		{
+			if (points == null || points.Length < 2)
+				return points;
+
+			static bool IsValidStart(CPos point, CVec direction) =>
+				direction.Y == 0
+					? TileGrid.IsEven(point.X) && !TileGrid.IsEven(point.Y)
+					: direction.X == 0 && !TileGrid.IsEven(point.X) && TileGrid.IsEven(point.Y);
+
+			if (points[0] != points[^1])
+			{
+				var direction = points[1] - points[0];
+				if (IsValidStart(points[0], direction) || !IsValidStart(points[0] - direction, direction))
+					return points;
+
+				return [points[0] - direction, .. points];
+			}
+
+			// Loops: start at the first valid point, preferably on a straight.
+			var count = points.Length - 1;
+			var start = -1;
+			for (var i = 0; i < count; i++)
+			{
+				var direction = points[i + 1] - points[i];
+				if (!IsValidStart(points[i], direction))
+					continue;
+
+				if (start < 0)
+					start = i;
+
+				if (points[i] - points[(i + count - 1) % count] == direction)
+				{
+					start = i;
+					break;
+				}
+			}
+
+			if (start <= 0)
+				return points;
+
+			var rotated = new CPos[points.Length];
+			for (var i = 0; i < count; i++)
+				rotated[i] = points[(start + i) % count];
+
+			rotated[^1] = rotated[0];
+			return rotated;
 		}
 
 		/// <summary>

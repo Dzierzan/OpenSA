@@ -275,7 +275,7 @@
 					Label: label-opensa-map-generator-choice-plants-lush
 					Parameters:
 						Plants: 220
-	ClearMapGenerator@clear:
+	OpenSAClearMapGenerator@clear:
 		Type: clear
 		Name: map-generator-clear
 		Tilesets: CANDY, DESERT, NORMAL, SWAMP
@@ -285,16 +285,16 @@
 				Choice@Clear:
 					Label: label-clear-map-generator-choice-tile-clear
 					Parameters:
-						Tile: 32
+						Brushes: Clear
 				Choice@Water:
 					Label: label-clear-map-generator-choice-tile-water
 					Parameters:
-						Tile: 9
+						Brushes: Water
 				Choice@Rock:
 					Label: label-clear-map-generator-choice-tile-rock
 					Parameters:
-						Tile: 46
+						Brushes: Rock
 				Choice@Vegetation:
 					Label: label-clear-map-generator-choice-tile-vegetation
 					Parameters:
-						Tile: 78
+						Brushes: Vegetation

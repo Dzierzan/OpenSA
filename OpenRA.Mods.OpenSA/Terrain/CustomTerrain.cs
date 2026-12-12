@@ -221,11 +221,11 @@ namespace OpenRA.Mods.OpenSA.Terrain
 
 		void ITerrainInfoNotifyMapCreated.MapCreated(Map map)
 		{
-			// Randomize PickAny variants across tiles
+			// Randomize PickAny variants across tiles, on the same 2x2 grid the editor and map generators use.
 			var r = new MersenneTwister();
-			for (var j = map.Bounds.Top; j < map.Bounds.Bottom; j += 2)
+			for (var j = 0; j < map.MapSize.Height; j += 2)
 			{
-				for (var i = map.Bounds.Left; i < map.Bounds.Right; i += 2)
+				for (var i = 0; i < map.MapSize.Width; i += 2)
 				{
 					var tile = map.Tiles[new MPos(i, j)];
 					if (!Templates.TryGetValue(tile.Type, out var template) || !template.PickAny)
@@ -240,7 +240,8 @@ namespace OpenRA.Mods.OpenSA.Terrain
 					for (var f = 0; f < 4; f++)
 					{
 						var cell = new MPos(i + f % 2, j + f / 2);
-						map.Tiles[cell] = new TerrainTile(randomTile.Key, (byte)f);
+						if (map.Tiles.Contains(cell))
+							map.Tiles[cell] = new TerrainTile(randomTile.Key, (byte)f);
 					}
 				}
 			}
