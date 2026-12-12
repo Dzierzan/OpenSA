@@ -207,7 +207,7 @@ gumnut:
 		Tick: 9000
 		ZOffset: -5000
 	portrait:
-		Filename: bits/misc/empty.png
+		Filename: bits/portraits/gumnut_3d.png
 
 freckle:
 	idle:
