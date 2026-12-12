@@ -33,6 +33,7 @@
 		TargetTypes: Colony
 	HitShape:
 	Colony:
+		LostSound: sa|bits/sounds/POWERDOWN.ogg
 	VerticalSelectionDecorationsColony:
 	Selectable:
 		Priority: 10
