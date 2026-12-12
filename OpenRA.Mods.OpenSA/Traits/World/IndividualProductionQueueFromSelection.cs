@@ -61,8 +61,9 @@ namespace OpenRA.Mods.OpenSA.Traits.World
 					.FirstOrDefault(q => q.Enabled && types.Contains(q.Info.Type));
 			}
 
-			if (queue == null || !queue.BuildableItems().Any())
-				return;
+			// Clear the palette when nothing selected can produce
+			if (queue != null && !queue.BuildableItems().Any())
+				queue = null;
 
 			if (paletteWidget.Value != null)
 				paletteWidget.Value.CurrentQueue = queue;

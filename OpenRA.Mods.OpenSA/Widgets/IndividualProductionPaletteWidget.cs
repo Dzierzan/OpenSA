@@ -464,6 +464,7 @@ namespace OpenRA.Mods.OpenSA.Widgets
 		public void RefreshIcons()
 		{
 			icons = [];
+			eventBounds = Rectangle.Empty;
 			var producer = CurrentQueue != null ? CurrentQueue.MostLikelyProducer() : default;
 			if (CurrentQueue == null || producer.Trait == null)
 			{
