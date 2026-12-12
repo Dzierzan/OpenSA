@@ -51,7 +51,7 @@ projectiles:
 		InterpolatedFacings: 64
 		ZOffset: 6000
 	homing:
-		Filename: bits/Homing.png
+		Filename: bits/homing.png
 		Length: 1
 		Facings: -1
 		InterpolatedFacings: 64
