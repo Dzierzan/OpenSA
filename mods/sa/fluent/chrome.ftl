@@ -59,16 +59,6 @@ button-sa-command-bar-guard =
 
     Left-click icon then right-click on target unit.
 
-button-sa-command-bar-deploy =
-    .tooltip = Deploy
-    .tooltipdesc =
-    Selected units will perform their default deploy activity
-     - MCVs will unpack into a Construction Yard
-     - Thumpers will start or stop attracting worms
-     - Devastators will become immobilized and explode
-
-    Acts immediately on selected units.
-
 button-sa-command-bar-scatter =
     .tooltip = Scatter
     .tooltipdesc =

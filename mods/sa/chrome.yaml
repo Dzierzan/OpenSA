@@ -49,7 +49,7 @@ sidebar-bits:
 commandbar:
 	Inherits: ^Chrome
 	Regions:
-		background: 0, 658, 433, 46
+		background: 0, 658, 398, 46
 
 minimap-overlay:
 	Inherits: ^Chrome

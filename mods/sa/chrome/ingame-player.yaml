@@ -114,7 +114,7 @@ Container@PLAYER_WIDGETS:
 		Image@COMMAND_BAR_BACKGROUND:
 			X: 0
 			Y: WINDOW_HEIGHT - HEIGHT
-			Width: 416
+			Width: 381
 			Height: 43
 			ImageCollection: commandbar
 			ImageName: background
@@ -122,7 +122,7 @@ Container@PLAYER_WIDGETS:
 			Logic: CommandBarLogic
 			X: 4
 			Y: WINDOW_HEIGHT - HEIGHT + 9
-			Width: 286
+			Width: 251
 			Height: 46
 			Children:
 				LogicKeyListener@MODIFIER_OVERRIDES:
@@ -194,26 +194,8 @@ Container@PLAYER_WIDGETS:
 							Y: 2
 							ImageCollection: command-icons
 							ImageName: guard
-				Button@DEPLOY:
-					X: 140
-					Width: 33
-					Height: 32
-					VisualHeight: 0
-					Background: command-button
-					Key: Deploy
-					DisableKeyRepeat: true
-					DisableKeySound: true
-					TooltipText: button-sa-command-bar-deploy.tooltip
-					TooltipDesc: button-sa-command-bar-deploy.tooltipdesc
-					TooltipContainer: TOOLTIP_CONTAINER
-					Children:
-						Image@ICON:
-							X: 4
-							Y: 2
-							ImageCollection: command-icons
-							ImageName: deploy
 				Button@SCATTER:
-					X: 175
+					X: 140
 					Width: 33
 					Height: 32
 					VisualHeight: 0
@@ -231,7 +213,7 @@ Container@PLAYER_WIDGETS:
 							ImageCollection: command-icons
 							ImageName: scatter
 				Button@STOP:
-					X: 210
+					X: 175
 					Width: 33
 					Height: 32
 					VisualHeight: 0
@@ -249,7 +231,7 @@ Container@PLAYER_WIDGETS:
 							ImageCollection: command-icons
 							ImageName: stop
 				Button@QUEUE_ORDERS:
-					X: 245
+					X: 210
 					Width: 33
 					Height: 32
 					VisualHeight: 0
@@ -267,7 +249,7 @@ Container@PLAYER_WIDGETS:
 							ImageName: queue-orders
 		Container@STANCE_BAR:
 			Logic: StanceSelectorLogic
-			X: 290
+			X: 255
 			Y: WINDOW_HEIGHT - HEIGHT + 9
 			Width: 147
 			Height: 46
