@@ -251,7 +251,7 @@ lolly_blue:
 		Tick: 9000
 		ZOffset: -5000
 	portrait:
-		Filename: bits/portraits/lolly_3d.png
+		Filename: bits/portraits/lolly_blue_3d.png
 
 lolly_orange:
 	idle:
@@ -270,7 +270,7 @@ lolly_orange:
 		Tick: 9000
 		ZOffset: -5000
 	portrait:
-		Filename: bits/portraits/lolly_3d.png
+		Filename: bits/portraits/lolly_orange_3d.png
 
 lolly_white:
 	idle:
@@ -308,7 +308,7 @@ lolly_red:
 		Tick: 9000
 		ZOffset: -5000
 	portrait:
-		Filename: bits/portraits/lolly_3d.png
+		Filename: bits/portraits/lolly_red_3d.png
 
 anthole_candy:
 	idle:
