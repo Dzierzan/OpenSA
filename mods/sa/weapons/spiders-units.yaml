@@ -6,7 +6,7 @@ spiders_light:
 	InvalidTargets: Colony, Air
 	Projectile: InstantHit
 	Warhead@Damage: SpreadDamage
-		Damage: 550
+		Damage: 8
 		Spread: 1
 		ValidTargets: Ground, Paralyzed, Water
 		InvalidTargets: Air
@@ -14,13 +14,13 @@ spiders_light:
 spiders_medium:
 	ValidTargets: Ground, Paralyzed, Water, Air, Colony
 	Range: 14c0
-	ReloadDelay: 25
+	ReloadDelay: 19
 	Report: sa|bits/sounds/SNIPERFIRE.ogg
 	Projectile: InstantHit
-		Inaccuracy: 0c256
 	Warhead@Damage: SpreadDamage
-		Damage: 1450
-		Spread: 125
+		Damage: 30
+		Spread: 341
+		Falloff: 100, 100
 		ValidTargets: Ground, Paralyzed, Water, Air, Colony
 	Warhead@Effect: CreateEffect
 		Image: explosions
@@ -30,23 +30,24 @@ spiders_medium:
 spiders_heavy:
 	ValidTargets: Ground, Paralyzed, Water, Air, Colony
 	Range: 18c0
-	ReloadDelay: 40
+	ReloadDelay: 36
 	AfterFireSound: sa|bits/sounds/MISSILELOCK.ogg
 	AfterFireSoundDelay: 20
 	Report: sa|bits/sounds/MISSILELAUNCH.ogg
 	Projectile: Missile
-		MinimumLaunchSpeed: 25
-		MaximumLaunchSpeed: 100
-		Speed: 350
-		Acceleration: 12
-		RangeLimit: 40c0
-		Inaccuracy: 100
+		MinimumLaunchSpeed: 137
+		MaximumLaunchSpeed: 137
+		Speed: 683
+		Acceleration: 8
+		HorizontalRateOfTurn: 31
+		RangeLimit: 85c0
 		Image: projectiles
 		Sequences: missile
 		TrailImage: smoke_trail
 	Warhead@Damage: SpreadDamage
-		Damage: 3000
-		Spread: 256
+		Damage: 60
+		Spread: 1c0
+		Falloff: 100, 100
 		ValidTargets: Ground, Paralyzed, Water, Air, Colony
 	Warhead@Effect: CreateEffect
 		Image: explosions

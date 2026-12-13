@@ -4,15 +4,10 @@ ants_colony:
 	Tooltip:
 		Name: Ants Colony
 	Health:
-		HP: 100000
+		HP: 2500
 	Building:
 		Dimensions: 6,6
 		Footprint: =xxx== xxxxx= xxxxx= xxxxx= ==xx== ======
-	HitShape:
-		Type: Rectangle
-			TopLeft: -1536, -2048
-			BottomRight: 1536, 1024
-		TargetableOffsets: -819,-1024,0, -819,0,0, -819,1024,0, 819,-1024,0, 819,0,0, 819,1024,0, 2458,-1024,0, 2458,0,0, 2458,1024,0 # Y,X,Z
 	ColonyProduction:
 		Produces: Unit.Ants
 	ProductionQueue:
@@ -74,9 +69,10 @@ ants_colony:
 	Colony:
 		SpawnsActor: defeated_ants_colony
 	ChangesHealth:
-		Step: 100
+		Step: 10
 		StartIfBelow: 100
 		RequiresCondition: !production
+		Delay: 13
 	GrantConditionWhileProducing:
 		Condition: production
 	Portrait:
@@ -127,11 +123,6 @@ defeated_ants_colony:
 	Building:
 		Dimensions: 6,6
 		Footprint: =xxx== xxxxx= xxxxx= xxxxx= ==xx== ======
-	HitShape:
-		Type: Rectangle
-			TopLeft: -1536, -2048
-			BottomRight: 1536, 1024
-		TargetableOffsets: -819,-1024,0, -819,0,0, -819,1024,0, 819,-1024,0, 819,0,0, 819,1024,0, 2458,-1024,0, 2458,0,0, 2458,1024,0 # Y,X,Z - Y uses dark space magic. do NOT touch or kittens will die!
 
 ants_colony_turret:
 	Inherits@1: ^CoreTurretBuilding
@@ -139,7 +130,7 @@ ants_colony_turret:
 	Tooltip:
 		Name: Ant Turret
 	Health:
-		HP: 50000
+		HP: 1250
 	Building:
 		Dimensions: 1,1
 		Footprint: x

@@ -3,14 +3,14 @@ wasps_light:
 	ReloadDelay: 5
 	Range: 10c0
 	Projectile: Bullet
-		Speed: 562
-		Inaccuracy: 600
+		Speed: 853
+		Inaccuracy: 714
 		Image: projectiles
 		Sequences: small_bullet
 	Warhead@Damage: SpreadDamage
-		Spread: 125
-		Falloff: 100, 50, 25, 0
-		Damage: 782
+		Spread: 341
+		Falloff: 100, 100
+		Damage: 8
 		ValidTargets: Ground, Paralyzed, Water, Air, Colony
 	Warhead@Effect: CreateEffect
 		Image: explosions
@@ -19,18 +19,17 @@ wasps_light:
 		ValidTargets: Ground, Air, Paralyzed, Water, Colony
 
 wasps_medium:
-	ReloadDelay: 45
+	ReloadDelay: 41
 	Range: 15c0
 	Report: sa|bits/sounds/ARROW.ogg
 	InvalidTargets: Colony, Wasp, Plant
 	Projectile: Bullet
-		Speed: 562
-		Inaccuracy: 500
+		Speed: 683
 		Image: projectiles
 		Sequences: arrow
 	Warhead@Damage: SpreadDamage
-		Spread: 512
-		Falloff: 100, 50, 25, 0
+		Spread: 683
+		Falloff: 100, 100
 		Damage: 0
 		ValidTargets: Ground, Paralyzed, Water, Colony
 		InvalidTargets: Plant, Wasp
@@ -49,11 +48,11 @@ wasps_heavy:
 	ReloadDelay: 4
 	Range: 8c0
 	Projectile: Bullet
-		Speed: 200
-		Inaccuracy: 100
+		Speed: 239
 		Image: projectiles
 		Sequences: sonic
 	Warhead@Damage: SpreadDamage
-		Spread: 256
-		Damage: 1000
+		Spread: 491
+		Falloff: 100, 100
+		Damage: 20
 		ValidTargets: Ground, Air, Paralyzed, Water, Colony, Colony

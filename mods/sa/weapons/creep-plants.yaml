@@ -1,20 +1,20 @@
 popcorn:
 	ValidTargets: Ground, Paralyzed, Water, Air, Colony
-	ReloadDelay: 40
+	ReloadDelay: 38
 	Range: 6c0
 	Burst: 1
 	BurstDelays: 0
 	Projectile: Missile
-		Speed: 150
-		RangeLimit: 20c0
+		Speed: 171
+		RangeLimit: 21c0
 		HorizontalRateOfTurn: 52
 		VerticalRateOfTurn: 104
-		Inaccuracy: 100
 		Image: projectiles
 		Sequences: popcorn
 	Warhead@Damage: SpreadDamage
-		Spread: 125
-		Damage: 253
+		Spread: 491
+		Falloff: 100, 100
+		Damage: 5
 		ValidTargets: Ground, Paralyzed, Water, Air, Colony
 
 popcorn_sound:
@@ -29,24 +29,24 @@ venus:
 	InvalidTargets: Colony, Air
 	Projectile: InstantHit
 	Warhead@Damage: SpreadDamage
-		Damage: 5000
+		Damage: 100
 		Spread: 1
+		Falloff: 100, 100
 		ValidTargets: Ground, Paralyzed, Water
 
 spike:
 	ValidTargets: Ground, Paralyzed, Water, Air, Colony
-	ReloadDelay: 30
+	ReloadDelay: 20
 	Range: 6c0
 	Report: sa|bits/sounds/THORNBUSHFIRE.ogg
 	Projectile: Bullet
-		Speed: 450
-		Inaccuracy: 100
+		Speed: 512
 		Image: projectiles
 		Sequences: spike
 	Warhead@Damage: SpreadDamage
-		Spread: 256
-		Falloff: 100, 50, 25, 0
-		Damage: 900
+		Spread: 491
+		Falloff: 100, 100
+		Damage: 20
 		ValidTargets: Ground, Paralyzed, Water, Air, Colony
 	Warhead@Effect: CreateEffect
 		ImpactSounds: sa|bits/sounds/SNIPERHIT.ogg
@@ -70,8 +70,9 @@ gumnut:
 		Sequences: gumnutmissile
 		TrailImage: smoke_trail
 	Warhead@Damage: SpreadDamage
-		Damage: 1500
+		Damage: 30
 		Spread: 256
+		Falloff: 100, 100
 		ValidTargets: Ground, Paralyzed, Water, Air, Colony
 	Warhead@Effect: CreateEffect
 		Image: explosions
@@ -85,16 +86,16 @@ puff:
 	Range: 5c0
 	Report: sa|bits/sounds/PUFFBALLSPAWN.ogg
 	Projectile: Bullet
-		Speed: 170, 220
+		Speed: 154
 		Blockable: false
 		LaunchAngle: 170, 200
-		Inaccuracy: 100
+		Inaccuracy: 2101
 		Image: projectiles
 		Sequences: puff
 	Warhead@Damage: SpreadDamage
-		Spread: 256
-		Falloff: 100, 50, 25, 0
-		Damage: 500
+		Spread: 683
+		Falloff: 100, 100
+		Damage: 15
 		ValidTargets: Ground, Paralyzed, Water, Air, Colony
 	Warhead@Effect: CreateEffect
 		Image: explosions
@@ -115,7 +116,7 @@ puff_normal_seed:
 		Sequences: puff
 	Warhead@Damage: SpreadDamage
 		Spread: 0
-		Falloff: 100, 50, 25, 0
+		Falloff: 100, 100
 		Damage: 0
 		ValidTargets: Ground, Paralyzed
 	Warhead@Spawn: SpawnActor
@@ -137,7 +138,8 @@ gas:
 		TrailImage: gas_trail
 	Warhead@Damage: SpreadDamage
 		Spread: 256
-		Damage: 1000
+		Falloff: 100, 100
+		Damage: 20
 		ValidTargets: Ground, Paralyzed, Water, Air, Colony
 	Warhead@Effect: CreateEffect
 		Image: explosions
@@ -164,7 +166,8 @@ gas_cluster:
 		TrailImage: gas_trail
 	Warhead@Damage: SpreadDamage
 		Spread: 256
-		Damage: 256
+		Falloff: 100, 100
+		Damage: 5
 		ValidTargets: Ground, Paralyzed, Water, Air, Colony
 	Warhead@Effect: CreateEffect
 		Image: explosions
@@ -174,17 +177,18 @@ gas_cluster:
 
 freckles:
 	ValidTargets: Ground, Paralyzed, Water, Air, Colony
-	ReloadDelay: 10
+	ReloadDelay: 13
 	Range: 3c0
 	Projectile: Bullet
-		Speed: 80
+		Speed: 68
 		Blockable: false
 		LaunchAngle: 150
 		Image: projectiles
 		Sequences: freckles
 	Warhead@Damage: SpreadDamage
-		Spread: 256
-		Damage: 600
+		Spread: 683
+		Falloff: 100, 100
+		Damage: 15
 		ValidTargets: Ground, Paralyzed, Water, Air, Colony
 	Warhead@Effect: CreateEffect
 		Image: explosions
@@ -196,8 +200,8 @@ death_lolly:
 	ValidTargets: Ground, Paralyzed, Water, Air, Colony
 	Range: 5c0
 	Warhead@Damage: SpreadDamage
-		Damage: 4500
-		Spread: 3c0
+		Damage: 80
+		Spread: 1c0
 		Falloff: 100, 100
 		ValidTargets: Ground, Paralyzed, Water, Air, Colony
 	Warhead@Effect: CreateEffect

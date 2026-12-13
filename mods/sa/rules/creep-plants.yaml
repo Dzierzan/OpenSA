@@ -5,7 +5,7 @@ popcorn:
 	Tooltip:
 		Name: Popcorn Plant
 	Health:
-		HP: 30000
+		HP: 600
 	-AttackTurreted:
 	-Turreted:
 	AttackRadial:
@@ -71,7 +71,7 @@ venus:
 	Tooltip:
 		Name: Venus Flytrap
 	Health:
-		HP: 30000
+		HP: 600
 	Armament:
 		Weapon: venus
 	-WithTurretAttackAnimation:
@@ -85,7 +85,10 @@ puff:
 	Tooltip:
 		Name: Seed Ball
 	Health:
-		HP: 4500
+		HP: 100
+	ChangesHealth:
+		Step: 1
+		Delay: 25
 	-AttackTurreted:
 	-WithAttackAnimation:
 	WithSpawnsShrapnelAnimation:
@@ -94,15 +97,15 @@ puff:
 		Condition: seed_attack
 	SpawnsShrapnel@1:
 		Weapon: puff
-		Amount: 6
-		Delay: 20
+		Amount: 8
+		Delay: 15
 		AimChance: 0
 		LocalOffset: 0,0,0
 		PauseOnCondition: !seed_attack || injured || !grown
 	SpawnsShrapnel@2:
 		Weapon: puff_normal_seed
 		Amount: 1
-		Delay: 20
+		Delay: 15
 		AimChance: 0
 		LocalOffset: 0,0,0
 		PauseOnCondition: !seed_attack || injured || !grown
@@ -136,7 +139,7 @@ mushroom:
 	Tooltip:
 		Name: Posion Mushroom
 	Health:
-		HP: 35000
+		HP: 500
 	Armament:
 		Weapon: gas
 	-WithTurretAttackAnimation:
@@ -152,7 +155,10 @@ thorn:
 	Tooltip:
 		Name: Thorn Bush
 	Health:
-		HP: 35000
+		HP: 500
+	ChangesHealth:
+		Step: 2
+		Delay: 7
 	Armament:
 		Weapon: spike
 	-WithTurretAttackAnimation:
@@ -168,7 +174,7 @@ Gumnut:
 	Tooltip:
 		Name: Gumnut
 	Health:
-		HP: 35000
+		HP: 500
 	Armament:
 		Weapon: gumnut
 		FireDelay: 8
@@ -186,7 +192,10 @@ freckle:
 	Tooltip:
 		Name: Choc Freckle
 	Health:
-		HP: 50000
+		HP: 700
+	ChangesHealth:
+		Step: 2
+		Delay: 7
 	WithLoopedAttackSound:
 		Report: sa|bits/sounds/FRECKLEFIRE.ogg
 		Delay: 20
@@ -218,7 +227,10 @@ lolly_blue:
 	Tooltip:
 		Name: Death Lolly
 	Health:
-		HP: 13000
+		HP: 200
+	ChangesHealth:
+		Step: 4
+		Delay: 13
 	FireWarheadsOnDeath:
 		Weapon: death_lolly
 		EmptyWeapon: death_lolly

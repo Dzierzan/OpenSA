@@ -6,25 +6,24 @@ scorpions_light:
 	InvalidTargets: Colony, Air
 	Projectile: InstantHit
 	Warhead@Damage: SpreadDamage
-		Damage: 715
+		Damage: 12
 		Spread: 1
 		ValidTargets: Ground, Paralyzed, Water
 		InvalidTargets: Air
 
 scorpions_medium:
 	ValidTargets: Ground, Paralyzed, Water, Air, Colony
-	ReloadDelay: 30
+	ReloadDelay: 25
 	Range: 15c0
 	Report: sa|bits/sounds/SPEAR.ogg
 	Projectile: Bullet
-		Speed: 450
-		Inaccuracy: 500
+		Speed: 427
 		Image: projectiles
 		Sequences: spear
 	Warhead@Damage: SpreadDamage
-		Spread: 256
-		Falloff: 100, 50, 25, 0
-		Damage: 1470
+		Spread: 491
+		Falloff: 100, 100
+		Damage: 30
 		ValidTargets: Ground, Paralyzed, Water, Air, Colony
 	Warhead@Effect: CreateEffect
 		ImpactSounds: sa|bits/sounds/SNIPERHIT.ogg
@@ -32,18 +31,19 @@ scorpions_medium:
 
 scorpions_heavy:
 	ValidTargets: Ground, Paralyzed, Water, Air, Colony
-	ReloadDelay: 18
+	ReloadDelay: 10
 	Range: 12c0
 	Report: sa|bits/sounds/STARLAUNCH.ogg
 	Projectile: Missile
-		Speed: 400
-		Inaccuracy: 500
+		Speed: 512
+		HorizontalRateOfTurn: 31
+		RangeLimit: 39c0
 		Image: projectiles
 		Sequences: star
 	Warhead@Damage: SpreadDamage
-		Spread: 256
-		Falloff: 100, 50, 25, 0
-		Damage: 2200
+		Spread: 491
+		Falloff: 100, 100
+		Damage: 50
 		ValidTargets: Ground, Paralyzed, Water, Air, Colony
 	Warhead@Effect: CreateEffect
 		ImpactSounds: sa|bits/sounds/STARHIT.ogg

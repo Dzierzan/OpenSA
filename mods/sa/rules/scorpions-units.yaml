@@ -5,9 +5,9 @@ scorpions_light:
 	BotSquadStrength:
 		Strength: 6
 	Health:
-		HP: 17528
+		HP: 350
 	Mobile:
-		Speed: 98
+		Speed: 94
 	Buildable:
 		BuildDuration: 250
 		Description: Stings with a sting.\nMelee unit.\nCannot harm colonies or creep flyers.
@@ -26,9 +26,9 @@ scorpions_medium:
 	BotSquadStrength:
 		Strength: 10
 	Health:
-		HP: 8600
+		HP: 170
 	Mobile:
-		Speed: 82
+		Speed: 77
 	Buildable:
 		BuildDuration: 500
 		Description: Long range harpoon attack.\nLong range unit.
@@ -49,9 +49,9 @@ scorpions_heavy:
 	BotSquadStrength:
 		Strength: 18
 	Health:
-		HP: 12900
+		HP: 250
 	Mobile:
-		Speed: 105
+		Speed: 102
 	Buildable:
 		BuildDuration: 750
 		Description: Fires long range ninja stars at target.\nLong range unit.

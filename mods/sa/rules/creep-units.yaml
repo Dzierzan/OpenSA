@@ -3,15 +3,15 @@ ant_bull_pirate:
 	Tooltip:
 		Name: Bull Ant
 	Health:
-		HP: 5300
+		HP: 200
 	Mobile:
-		Speed: 105
+		Speed: 102
 	Buildable:
 		BuildDuration: 125
 	Voiced:
 		VoiceSet: AntsVoice
 	Armament:
-		Weapon: ants_light
+		Weapon: ant_bull_pirate
 		PauseOnCondition: paralyzed
 	PirateAnt:
 	AutoTarget:
@@ -24,15 +24,15 @@ ants_grenadier_pirate:
 	Tooltip:
 		Name: Pirate Grenadier
 	Health:
-		HP: 4400
+		HP: 160
 	Mobile:
-		Speed: 92
+		Speed: 68
 	Buildable:
 		BuildDuration: 200
 	Voiced:
 		VoiceSet: AntsVoice
 	Armament:
-		Weapon: ants_medium
+		Weapon: ants_grenadier_pirate
 		FireDelay: 10
 		LocalOffset: 500,500,0
 		PauseOnCondition: paralyzed
@@ -54,9 +54,9 @@ ants_bazooka_pirate:
 	Tooltip:
 		Name: Pirate Bazooka
 	Health:
-		HP: 7350
+		HP: 280
 	Mobile:
-		Speed: 78
+		Speed: 68
 	Buildable:
 		BuildDuration: 350
 	Armament:
@@ -75,9 +75,9 @@ dragonfly:
 	Tooltip:
 		Name: Dragonfly
 	Health:
-		HP: 25000
+		HP: 1200
 	Aircraft:
-		Speed: 105
+		Speed: 119
 	GrantPeriodicCondition@dragonflywave:
 		Condition: dragonflywave
 		ActiveDuration: 30
@@ -111,9 +111,9 @@ fly:
 	Tooltip:
 		Name: Desert Fly
 	Health:
-		HP: 16000
+		HP: 600
 	Aircraft:
-		Speed: 220
+		Speed: 239
 	PeriodicDischarge:
 		Weapon: fly_discharge
 		LocalOffset: 0,0,0
@@ -126,9 +126,9 @@ moth:
 	Tooltip:
 		Name: Spawn Moth
 	Health:
-		HP: 16000
+		HP: 600
 	Aircraft:
-		Speed: 220
+		Speed: 239
 	PeriodicDischarge@1:
 		Weapon: moth_discharge
 		LocalOffset: 0,0,0
@@ -145,10 +145,6 @@ moth:
 		Weapon: moth_discharge
 		LocalOffset: 0,0,0
 		RequiresCondition: !paralyzed
-	PeriodicDischarge@5:
-		Weapon: moth_discharge
-		LocalOffset: 0,0,0
-		RequiresCondition: !paralyzed
 	PeriodicDischarge@6:
 		Weapon: moth_normal_seed_discharge
 		LocalOffset: 0,0,0
@@ -161,15 +157,11 @@ flying_machine:
 	Tooltip:
 		Name: Flying Machine
 	Health:
-		HP: 25000
+		HP: 500
 	Aircraft:
-		Speed: 105
+		Speed: 137
 		CruiseAltitude: 0c128
 	PeriodicDischarge@1:
-		Weapon: flying_machine_discharge
-		LocalOffset: 0,0,0
-		RequiresCondition: !paralyzed
-	PeriodicDischarge@2:
 		Weapon: flying_machine_discharge
 		LocalOffset: 0,0,0
 		RequiresCondition: !paralyzed

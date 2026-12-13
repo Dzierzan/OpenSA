@@ -1,12 +1,12 @@
 ants_colony:
 	ValidTargets: Ground, Paralyzed, Water, Air, Colony, Colony
-	Range: 12c0
-	ReloadDelay: 6
+	Range: 10c0
+	ReloadDelay: 5
 	Projectile: InstantHit
-		Inaccuracy: 0c512
 	Warhead@Damage: SpreadDamage
-		Damage: 690
-		Spread: 125
+		Damage: 8
+		Spread: 341
+		Falloff: 100, 100
 		ValidTargets: Ground, Paralyzed, Water, Air, Colony, Colony
 	Warhead@Effect: CreateEffect
 		Image: explosions

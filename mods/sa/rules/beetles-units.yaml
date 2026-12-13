@@ -5,9 +5,9 @@ beetles_light:
 	BotSquadStrength:
 		Strength: 10
 	Health:
-		HP: 7600
+		HP: 150
 	Mobile:
-		Speed: 92
+		Speed: 85
 	Buildable:
 		BuildDuration: 200
 		Description: Attacks with heavy machine gun.\nClose range unit.
@@ -27,14 +27,14 @@ beetles_medium:
 	BotSquadStrength:
 		Strength: 9
 	Health:
-		HP: 20200
+		HP: 400
 	Mobile:
-		Speed: 87
+		Speed: 77
 	Buildable:
 		BuildDuration: 450
 		Description: Shoots shranpel around itself.\nClose range unit.
 	CustomAttackFrontal:
-		Armaments: primary, secondary, 3rd, 4th, 5th, 6th, 7th, 8th, 9th, 10th
+		Armaments: primary, secondary, 3rd, 4th, 5th, 6th, 7th, 8th
 		FacingTolerance: 0
 	Armament@1:
 		Name: primary
@@ -68,14 +68,6 @@ beetles_medium:
 		Name: 8th
 		Weapon: beetles_medium
 		PauseOnCondition: paralyzed
-	Armament@9:
-		Name: 9th
-		Weapon: beetles_medium
-		PauseOnCondition: paralyzed
-	Armament@10:
-		Name: 10th
-		Weapon: beetles_medium
-		PauseOnCondition: paralyzed
 	AutoTarget:
 		ScanRadius: 6
 
@@ -86,9 +78,9 @@ beetles_heavy:
 	BotSquadStrength:
 		Strength: 11
 	Health:
-		HP: 7600
+		HP: 150
 	Mobile:
-		Speed: 53
+		Speed: 51
 	Buildable:
 		BuildDuration: 700
 		Description: Long range heavy artillery attack.\nLong range unit.

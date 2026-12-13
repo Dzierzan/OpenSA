@@ -1,6 +1,6 @@
 dragonfly_left:
 	ValidTargets: Ground, Paralyzed, Water, Air, Colony
-	ReloadDelay: 5
+	ReloadDelay: 9
 	Range: 5c0
 	Projectile: GravityBomb
 		Velocity: -50, 50, 0
@@ -8,8 +8,9 @@ dragonfly_left:
 		Image: projectiles
 		Sequences: breakbomb
 	Warhead@Damage: SpreadDamage
-		Spread: 300
-		Damage: 8500
+		Spread: 683
+		Falloff: 100, 100
+		Damage: 160
 		ValidTargets: Ground, Paralyzed, Water, Air, Colony
 	Warhead@Effect: CreateEffect
 		Image: explosions
@@ -24,9 +25,7 @@ dragonfly_right:
 
 fly_discharge:
 	ValidTargets: Ground, Paralyzed, Water, Air, Colony
-	ReloadDelay: 50
-	Burst: 2
-	BurstDelays: 10
+	ReloadDelay: 5
 	Warhead: FireFragment
 		Weapon: fly
 		Offsets: 0,3c0,0
@@ -37,7 +36,7 @@ fly:
 	ReloadDelay: 50
 	Range: 5c0
 	Projectile: Bullet
-		Speed: 100
+		Speed: 102
 		LaunchAngle: 200
 		Image: projectiles
 		Sequences: bouncebomb
@@ -53,7 +52,7 @@ fly1:
 	Range: 5c0
 	Report: sa|bits/sounds/BOUNCE.ogg
 	Projectile: Bullet
-		Speed: 100
+		Speed: 102
 		LaunchAngle: 200
 		Image: projectiles
 		Sequences: bouncebomb
@@ -69,13 +68,14 @@ fly2:
 	Range: 5c0
 	Report: sa|bits/sounds/BOUNCE.ogg
 	Projectile: Bullet
-		Speed: 100
+		Speed: 102
 		LaunchAngle: 200
 		Image: projectiles
 		Sequences: bouncebomb
 	Warhead@Damage: SpreadDamage
-		Spread: 300
-		Damage: 4200
+		Spread: 683
+		Falloff: 100, 100
+		Damage: 80
 		ValidTargets: Ground, Paralyzed, Water, Air, Colony
 	Warhead@Effect: CreateEffect
 		Image: explosions
@@ -85,8 +85,9 @@ fly2:
 
 explode:
 	Warhead@Damage: SpreadDamage
-		Spread: 300
-		Damage: 4200
+		Spread: 683
+		Falloff: 100, 100
+		Damage: 80
 		ValidTargets: Ground, Paralyzed, Water, Air, Colony
 	Warhead@Effect: CreateEffect
 		Image: explosions
@@ -99,16 +100,16 @@ moth:
 	ReloadDelay: 50
 	Range: 6c0
 	Projectile: Bullet
-		Speed: 170, 220
+		Speed: 154
 		Blockable: false
 		LaunchAngle: 125, 175
-		Inaccuracy: 3000
+		Inaccuracy: 2101
 		Image: projectiles
 		Sequences: puff
 	Warhead@Damage: SpreadDamage
-		Spread: 256
-		Falloff: 100, 50, 25, 0
-		Damage: 500
+		Spread: 683
+		Falloff: 100, 100
+		Damage: 15
 		ValidTargets: Ground, Paralyzed, Water, Air, Colony
 	Warhead@Effect: CreateEffect
 		Image: explosions
@@ -118,7 +119,7 @@ moth:
 
 moth_discharge:
 	ValidTargets: Ground, Paralyzed, Water, Air, Colony
-	ReloadDelay: 20
+	ReloadDelay: 6
 	Warhead: FireFragment
 		Weapon: moth
 		Offsets: 0,5c0,0
@@ -137,18 +138,18 @@ flying_machine:
 	ReloadDelay: 100
 	Range: 10c0
 	Projectile: Bullet
-		Speed: 150
+		Speed: 154
 		LaunchAngle: 125, 200
-		Inaccuracy: 3000
+		Inaccuracy: 1365
 		BounceCount: 2
 		BounceSound: sa|bits/sounds/BOUNCE_Z.ogg
 		InvalidBounceTerrain: Water
 		Image: projectiles
 		Sequences: gobstopper
 	Warhead@Damage: SpreadDamage
-		Spread: 300
-		Falloff: 100, 50, 25, 0
-		Damage: 3000
+		Spread: 683
+		Falloff: 100, 100
+		Damage: 40
 		ValidTargets: Ground, Paralyzed, Water, Air, Colony
 	Warhead@Effect: CreateEffect
 		Image: explosions
@@ -158,7 +159,7 @@ flying_machine:
 
 flying_machine_discharge:
 	ValidTargets: Ground, Paralyzed, Water, Air, Colony
-	ReloadDelay: 20
+	ReloadDelay: 8
 	Warhead: FireFragment
 		Weapon: flying_machine
 		Offsets: 0,8c512,0

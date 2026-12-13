@@ -1,16 +1,15 @@
 scorpions_colony_nosound:
 	ValidTargets: Ground, Paralyzed, Water, Air, Colony
-	ReloadDelay: 30
+	ReloadDelay: 16
 	Range: 18c0
 	Projectile: Bullet
-		Speed: 450
-		Inaccuracy: 1000
+		Speed: 427
 		Image: projectiles
 		Sequences: spear
 	Warhead@Damage: SpreadDamage
-		Spread: 256
-		Falloff: 100, 50, 25, 0
-		Damage: 1470
+		Spread: 491
+		Falloff: 100, 100
+		Damage: 30
 		ValidTargets: Ground, Paralyzed, Water, Air, Colony
 	Warhead@Effect: CreateEffect
 		ImpactSounds: sa|bits/sounds/SNIPERHIT.ogg

@@ -6,26 +6,26 @@ ants_light:
 	InvalidTargets: Colony, Air
 	Projectile: InstantHit
 	Warhead@Damage: SpreadDamage
-		Damage: 300
+		Damage: 4
 		Spread: 1
 		ValidTargets: Ground, Paralyzed, Water
 		InvalidTargets: Air
 
 ants_medium:
 	ValidTargets: Ground, Paralyzed, Water, Air, Colony
-	ReloadDelay: 40
+	ReloadDelay: 30
 	Range: 6c0
 	Projectile: Bullet
-		Speed: 260
+		Speed: 341
 		Blockable: false
 		LaunchAngle: 100
-		Inaccuracy: 813
+		Inaccuracy: 642
 		Image: projectiles
 		Sequences: grenade
 	Warhead@Damage: SpreadDamage
-		Spread: 256
-		Falloff: 100, 50, 25, 0
-		Damage: 1470
+		Spread: 683
+		Falloff: 100, 100
+		Damage: 30
 		ValidTargets: Ground, Paralyzed, Water, Air, Colony
 	Warhead@Effect: CreateEffect
 		Image: explosions
@@ -36,21 +36,34 @@ ants_medium:
 ants_heavy:
 	ValidTargets: Ground, Paralyzed, Water, Air, Colony
 	Range: 9c0
-	ReloadDelay: 55
+	ReloadDelay: 40
 	Report: sa|bits/sounds/ROCKETLAUNCH.ogg
-	Projectile: Bullet
-		Speed: 350
+	Projectile: Missile
+		MinimumLaunchSpeed: 85
+		MaximumLaunchSpeed: 85
+		Speed: 1024
+		Acceleration: 14
+		HorizontalRateOfTurn: 0
 		Blockable: false
-		Inaccuracy: 100
 		Image: projectiles
 		Sequences: bazooka
 		TrailImage: smoke_trail
 	Warhead@Damage: SpreadDamage
-		Damage: 1950
-		Spread: 256
+		Damage: 40
+		Spread: 683
+		Falloff: 100, 100
 		ValidTargets: Ground, Paralyzed, Water, Air, Colony
 	Warhead@Effect: CreateEffect
 		Image: explosions
 		Explosions: big_explosion_2
 		ImpactSounds: sa|bits/sounds/EXPLOSION3.ogg
 		ValidTargets: Ground, Air, Paralyzed, Water, Colony
+
+ant_bull_pirate:
+	Inherits: ants_light
+	Warhead@Damage: SpreadDamage
+		Damage: 6
+
+ants_grenadier_pirate:
+	Inherits: ants_medium
+	ReloadDelay: 29

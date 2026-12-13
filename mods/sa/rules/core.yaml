@@ -32,6 +32,10 @@
 	Targetable:
 		TargetTypes: Colony
 	HitShape:
+		Type: Rectangle
+			TopLeft: -2048, -2560
+			BottomRight: 2048, 1536
+		TargetableOffsets: 1203,-256,0, 1203,256,0, 401,-256,0, 401,256,0 # Y,X,Z
 	Colony:
 		LostSound: sa|bits/sounds/POWERDOWN.ogg
 	VerticalSelectionDecorationsColony:
@@ -76,6 +80,10 @@
 	Tooltip:
 		Name: Unclaimed Colony
 	HitShape:
+		Type: Rectangle
+			TopLeft: -2048, -2560
+			BottomRight: 2048, 1536
+		TargetableOffsets: 1203,-256,0, 1203,256,0, 401,-256,0, 401,256,0 # Y,X,Z
 	Health:
 		HP: 50000
 	-HiddenUnderFog:
@@ -125,9 +133,10 @@
 	RevealsShroud:
 		Range: 18c0
 	ChangesHealth:
-		Step: 50
+		Step: 20
 		StartIfBelow: 100
 		DamageCooldown: 125
+		Delay: 25
 	FireWarheadsOnDeath:
 		Weapon: dieTurret
 		EmptyWeapon: dieTurret
@@ -259,8 +268,9 @@
 	RenderSprites:
 		Palette: OpenSA
 	ChangesHealth:
-		Step: 50
+		Step: 8
 		StartIfBelow: 100
+		Delay: 25
 	CustomAppearsOnRadar:
 	RadarColorFromFaction:
 	WithDeathAnimation:

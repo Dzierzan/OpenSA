@@ -5,9 +5,9 @@ wasps_light:
 	BotSquadStrength:
 		Strength: 12
 	Health:
-		HP: 5300
+		HP: 100
 	Mobile:
-		Speed: 197
+		Speed: 188
 	Buildable:
 		BuildDuration: 250
 		Description: Fast moving wasp with light machine gun.\nMedium range unit.
@@ -27,9 +27,9 @@ wasps_medium:
 	BotSquadStrength:
 		Strength: 6
 	Health:
-		HP: 11000
+		HP: 200
 	Mobile:
-		Speed: 134
+		Speed: 128
 	Buildable:
 		BuildDuration: 350
 		Description: Shoots arrows which paralyze units.\nLong range unit.\nCannot target colonies, plants or other wasp units.
@@ -53,9 +53,9 @@ wasps_heavy:
 	BotSquadStrength:
 		Strength: 23
 	Health:
-		HP: 15400
+		HP: 300
 	Mobile:
-		Speed: 155
+		Speed: 154
 	Buildable:
 		BuildDuration: 550
 		Description: Shoots rapid sonic beams.\nMedium range unit.

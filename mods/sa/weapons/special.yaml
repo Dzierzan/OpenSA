@@ -7,21 +7,18 @@ slapfighter:
 	Report: sa|bits/sounds/SLAPFIGHTFIRE.ogg
 	Projectile: Missile
 		LockOnProbability: 100 #Homing probability
-		MinimumLaunchSpeed: 50
-		MaximumLaunchSpeed: 125
-		Speed: 350
-		Acceleration: 30
-		RangeLimit: 40c0 #Run out of fuel after covering this distance
+		Speed: 341
+		RangeLimit: 50c0 #Run out of fuel after covering this distance
 		ExplodeWhenEmpty: true #Explode when running out of fuel
-		Inaccuracy: 100
 		Image: projectiles
 		Sequences: homing
 		TrailImage: smoke_trail
 		Palette: player
 		IsPlayerPalette: true
 	Warhead@Damage: SpreadDamage
-		Damage: 3000
-		Spread: 256
+		Damage: 10
+		Spread: 491
+		Falloff: 100, 100
 		ValidTargets: Ground, Paralyzed, Water, Air, Colony
 	Warhead@Effect: CreateEffect
 		Image: explosions
@@ -40,8 +37,9 @@ spacefigher:
 		ZOffset: 10000
 		Color: FE0303
 	Warhead@Damage: SpreadDamage
-		Damage: 1500
+		Damage: 30
 		Spread: 256
+		Falloff: 100, 100
 		ValidTargets: Ground, Paralyzed, Water, Air, Colony
 	Warhead@Effect: CreateEffect
 		Image: explosions
@@ -65,8 +63,9 @@ electricity:
 		SegmentLength: 0c512
 		ZOffset: 5000
 	Warhead@Damage: SpreadDamage
-		Damage: 1000
+		Damage: 20
 		Spread: 256
+		Falloff: 100, 100
 		ValidTargets: Ground, Paralyzed, Water, Air, Colony
 	Warhead@Effect: CreateEffect
 		Image: explosions

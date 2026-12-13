@@ -1,13 +1,13 @@
 spiders_colony:
 	ValidTargets: Ground, Paralyzed, Water, Air, Colony
-	Range: 13c0
-	ReloadDelay: 25
+	Range: 14c0
+	ReloadDelay: 12
 	Report: sa|bits/sounds/SNIPERFIRE.ogg
 	Projectile: InstantHit
-		Inaccuracy: 0c256
 	Warhead@Damage: SpreadDamage
-		Damage: 1450
-		Spread: 125
+		Damage: 30
+		Spread: 341
+		Falloff: 100, 100
 		ValidTargets: Ground, Paralyzed, Water, Air, Colony
 	Warhead@Effect: CreateEffect
 		Image: explosions

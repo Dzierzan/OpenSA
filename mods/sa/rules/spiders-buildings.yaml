@@ -4,15 +4,10 @@ spiders_colony:
 	Tooltip:
 		Name: Spiders Colony
 	Health:
-		HP: 100000
+		HP: 4000
 	Building:
 		Dimensions: 6,6
 		Footprint: =xxxx= =xxxxx xxxxxx xxxxxx xxxx== ==xx==
-	HitShape:
-		Type: Rectangle
-			TopLeft: -1536, -2048
-			BottomRight: 1536, 1024
-		TargetableOffsets: -819,-1024,0, -819,0,0, -819,1024,0, 819,-1024,0, 819,0,0, 819,1024,0, 2458,-1024,0, 2458,0,0, 2458,1024,0 # Y,X,Z
 	ColonyProduction:
 		Produces: Unit.Spiders
 	ProductionQueue:
@@ -71,9 +66,10 @@ spiders_colony:
 	Colony:
 		SpawnsActor: defeated_spiders_colony
 	ChangesHealth:
-		Step: 100
+		Step: 14
 		StartIfBelow: 100
 		RequiresCondition: !production
+		Delay: 13
 	GrantConditionWhileProducing:
 		Condition: production
 	Portrait:
@@ -125,11 +121,6 @@ defeated_spiders_colony:
 	Building:
 		Dimensions: 6,6
 		Footprint: =xxxx= =xxxxx xxxxxx xxxxxx xxxx== ==xx==
-	HitShape:
-		Type: Rectangle
-			TopLeft: -1536, -2048
-			BottomRight: 1536, 1024
-		TargetableOffsets: -819,-1024,0, -819,0,0, -819,1024,0, 819,-1024,0, 819,0,0, 819,1024,0, 2458,-1024,0, 2458,0,0, 2458,1024,0 # Y,X,Z - Y uses dark space magic. do NOT touch or kittens will die!
 
 spiders_colony_turret:
 	Inherits@1: ^CoreTurretBuilding
@@ -137,7 +128,7 @@ spiders_colony_turret:
 	Tooltip:
 		Name: Spider Turret
 	Health:
-		HP: 50000
+		HP: 2000
 	Building:
 		Dimensions: 1,1
 		Footprint: x

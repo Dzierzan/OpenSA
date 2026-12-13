@@ -4,7 +4,7 @@
 	Voiced:
 		VoiceSet: SlapfighterVoice
 	Health:
-		HP: 20000
+		HP: 400
 	Mobile:
 		Speed: 200
 	RevealsShroud:
@@ -164,7 +164,7 @@ productionbooster:
 	EditorOnlyTooltip:
 		Name: Production Booster. Increases unit production in all team colonies by 10%.
 	Health:
-		HP: 75000
+		HP: 3000
 	Selectable:
 		Bounds: 3072, 2048, 256, 0
 	Building:
@@ -187,8 +187,9 @@ productionbooster:
 		Condition: production-multiplier
 		RequiresCondition: !ownerless
 	ChangesHealth:
-		Step: 100
+		Step: 24
 		StartIfBelow: 100
+		Delay: 25
 	-ColonyProduction:
 	-ProductionQueue:
 	-ProductionCompleteSound:
@@ -243,7 +244,7 @@ firepowerbooster:
 	EditorOnlyTooltip:
 		Name: Firepower Booster. Increases firepower of all team units by 10%.
 	Health:
-		HP: 75000
+		HP: 3000
 	Selectable:
 		Bounds: 3072, 2048, 256, 0
 	Building:
@@ -266,8 +267,9 @@ firepowerbooster:
 		Condition: firepower-modifier
 		RequiresCondition: !ownerless
 	ChangesHealth:
-		Step: 100
+		Step: 24
 		StartIfBelow: 100
+		Delay: 25
 	-ColonyProduction:
 	-ProductionQueue:
 	-ProductionCompleteSound:
@@ -322,7 +324,7 @@ tesla_coil_turret:
 	Selectable:
 		Bounds: 1024, 1524, 225, -175
 	Health:
-		HP: 50000
+		HP: 2000
 	Building:
 		Dimensions: 1,1
 		Footprint: x

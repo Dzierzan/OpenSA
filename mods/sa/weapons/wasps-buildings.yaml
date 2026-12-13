@@ -1,16 +1,16 @@
 wasps_colony:
 	ValidTargets: Ground, Paralyzed, Water, Air, Colony
-	ReloadDelay: 4
-	Range: 12c0
+	ReloadDelay: 3
+	Range: 10c0
 	Projectile: Bullet
-		Speed: 600 #562
-		Inaccuracy: 500
+		Speed: 853
+		Inaccuracy: 714
 		Image: projectiles
 		Sequences: medium_bullet
 	Warhead@Damage: SpreadDamage
-		Spread: 256
-		Falloff: 100, 50, 25, 0
-		Damage: 782
+		Spread: 341
+		Falloff: 100, 100
+		Damage: 8
 		ValidTargets: Ground, Paralyzed, Water, Air, Colony
 	Warhead@Effect: CreateEffect
 		Image: explosions

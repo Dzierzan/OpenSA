@@ -1,12 +1,12 @@
 beetles_light:
 	ValidTargets: Ground, Paralyzed, Water, Air, Colony
 	Range: 6c0
-	ReloadDelay: 6
+	ReloadDelay: 5
 	Projectile: InstantHit
-		Inaccuracy: 0c300
 	Warhead@Damage: SpreadDamage
-		Damage: 782
-		Spread: 125
+		Damage: 8
+		Spread: 341
+		Falloff: 100, 100
 		ValidTargets: Ground, Paralyzed, Water, Air, Colony
 	Warhead@Effect: CreateEffect
 		Image: explosions
@@ -16,19 +16,19 @@ beetles_light:
 
 beetles_medium:
 	ValidTargets: Ground, Paralyzed, Water, Air, Colony
-	Range: 3c0
-	ReloadDelay: 25
+	Range: 4c0
+	ReloadDelay: 14
 	Report: sa|bits/sounds/SHRAPNELFIRE.ogg
 	Projectile: Bullet
-		Speed: 170, 220
+		Speed: 171
 		LaunchAngle: 170, 200 #62
-		Inaccuracy: 5000 #813
+		Inaccuracy: 1060
 		Image: projectiles
 		Sequences: grenade
 	Warhead@Damage: SpreadDamage
-		Spread: 256
-		Falloff: 100, 50, 25, 0
-		Damage: 850
+		Spread: 683
+		Falloff: 100, 100
+		Damage: 15
 		ValidTargets: Ground, Paralyzed, Water, Air, Colony
 	Warhead@Effect: CreateEffect
 		Image: explosions
@@ -38,17 +38,18 @@ beetles_medium:
 
 beetles_heavy:
 	ValidTargets: Ground, Paralyzed, Water, Air, Colony
-	ReloadDelay: 30
+	ReloadDelay: 29
 	Range: 14c0
 	Report: sa|bits/sounds/CANNON.ogg
 	Projectile: Bullet
-		Speed: 562
-		Inaccuracy: 1500
+		Speed: 683
+		Inaccuracy: 2489
 		Image: projectiles
 		Sequences: cannon
 	Warhead@Damage: SpreadDamage
-		Spread: 300
-		Damage: 1950
+		Spread: 1c0
+		Falloff: 100, 100
+		Damage: 40
 		ValidTargets: Ground, Paralyzed, Water, Air, Colony
 	Warhead@Effect: CreateEffect
 		Image: explosions

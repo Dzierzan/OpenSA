@@ -5,11 +5,11 @@ ants_light:
 	BotSquadStrength:
 		Strength: 2
 	Health:
-		HP: 5300
+		HP: 100
 	Mobile:
-		Speed: 105
+		Speed: 102
 	Buildable:
-		BuildDuration: 125
+		BuildDuration: 100
 		Description: Body crunching bite attack.\nMelee unit.\nCannot harm colonies or creep flyers.
 	Armament:
 		Weapon: ants_light
@@ -26,9 +26,9 @@ ants_medium:
 	BotSquadStrength:
 		Strength: 4
 	Health:
-		HP: 4400
+		HP: 80
 	Mobile:
-		Speed: 92
+		Speed: 85
 	Buildable:
 		BuildDuration: 200
 		Description: Throws grenades.\nClose range unit.
@@ -47,9 +47,9 @@ ants_heavy:
 	BotSquadStrength:
 		Strength: 6
 	Health:
-		HP: 7350
+		HP: 140
 	Mobile:
-		Speed: 78
+		Speed: 68
 	Buildable:
 		BuildDuration: 350
 		Description: Shoots heavy rockets.\nMedium/long range unit.
