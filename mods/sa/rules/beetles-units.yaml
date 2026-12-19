@@ -70,6 +70,9 @@ beetles_medium:
 		PauseOnCondition: paralyzed
 	AutoTarget:
 		ScanRadius: 6
+	RandomReloadDelay:
+		MinReloadDelay: 8
+		MaxReloadDelay: 20
 
 beetles_heavy:
 	Inherits: ^BeetlesUnit
@@ -92,6 +95,9 @@ beetles_heavy:
 		PauseOnCondition: paralyzed
 	AutoTarget:
 		ScanRadius: 13
+	RandomReloadDelay:
+		MinReloadDelay: 20
+		MaxReloadDelay: 37
 
 beetles.colorpicker:
 	Inherits: beetles_light

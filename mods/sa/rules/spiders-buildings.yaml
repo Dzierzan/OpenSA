@@ -75,6 +75,9 @@ spiders_colony:
 	Portrait:
 		Category: portrait-category-spiders-colony
 		ShowName: false
+	RandomReloadDelay:
+		MinReloadDelay: 5
+		MaxReloadDelay: 20
 
 defeated_spiders_colony:
 	Inherits: ^CoreUnclaimedBuilding
@@ -121,6 +124,9 @@ defeated_spiders_colony:
 	Building:
 		Dimensions: 6,6
 		Footprint: =xxxx= =xxxxx xxxxxx xxxxxx xxxx== ==xx==
+	RandomReloadDelay:
+		MinReloadDelay: 5
+		MaxReloadDelay: 20
 
 spiders_colony_turret:
 	Inherits@1: ^CoreTurretBuilding
@@ -160,6 +166,9 @@ spiders_colony_turret:
 		SpawnsActor: defeated_spiders_turret
 	Portrait:
 		Category: portrait-category-defense-turret
+	RandomReloadDelay:
+		MinReloadDelay: 5
+		MaxReloadDelay: 20
 
 defeated_spiders_turret:
 	Inherits: ^CoreUnclaimedTurretBuilding
@@ -185,3 +194,6 @@ defeated_spiders_turret:
 		Sequence: shoot
 	AttackTurreted:
 		Turrets: primary
+	RandomReloadDelay:
+		MinReloadDelay: 5
+		MaxReloadDelay: 20

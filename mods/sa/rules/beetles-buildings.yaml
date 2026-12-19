@@ -48,6 +48,9 @@ beetles_colony:
 	Portrait:
 		Category: portrait-category-beetles-colony
 		ShowName: false
+	RandomReloadDelay:
+		MinReloadDelay: 13
+		MaxReloadDelay: 37
 
 defeated_beetles_colony:
 	Inherits: ^CoreUnclaimedBuilding
@@ -67,6 +70,9 @@ defeated_beetles_colony:
 	Building:
 		Dimensions: 6,6
 		Footprint: ==xxx= =xxxx= xxxxxx xxxxxx =xxx== ==xx==
+	RandomReloadDelay:
+		MinReloadDelay: 13
+		MaxReloadDelay: 37
 
 beetles_colony_turret:
 	Inherits@1: ^CoreTurretBuilding
@@ -108,6 +114,9 @@ beetles_colony_turret:
 		SpawnsActor: defeated_beetles_turret
 	Portrait:
 		Category: portrait-category-defense-turret
+	RandomReloadDelay:
+		MinReloadDelay: 13
+		MaxReloadDelay: 37
 
 defeated_beetles_turret:
 	Inherits: ^CoreUnclaimedTurretBuilding
@@ -141,3 +150,6 @@ defeated_beetles_turret:
 		Sequence: shoot
 	AttackTurreted:
 		Turrets: primary
+	RandomReloadDelay:
+		MinReloadDelay: 13
+		MaxReloadDelay: 37

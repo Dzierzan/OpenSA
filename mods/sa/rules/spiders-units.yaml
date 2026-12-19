@@ -39,6 +39,9 @@ spiders_medium:
 		PauseOnCondition: paralyzed
 	AutoTarget:
 		ScanRadius: 13
+	RandomReloadDelay:
+		MinReloadDelay: 10
+		MaxReloadDelay: 27
 
 spiders_heavy:
 	Inherits: ^SpidersUnit
@@ -62,6 +65,9 @@ spiders_heavy:
 		PauseOnCondition: paralyzed
 	AutoTarget:
 		ScanRadius: 17
+	RandomReloadDelay:
+		MinReloadDelay: 18
+		MaxReloadDelay: 55
 
 spiders.colorpicker:
 	Inherits: spiders_heavy

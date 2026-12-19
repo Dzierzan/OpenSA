@@ -45,6 +45,9 @@ wasps_medium:
 		InvalidTargets: Colony
 	AutoTarget:
 		ScanRadius: 15
+	RandomReloadDelay:
+		MinReloadDelay: 23
+		MaxReloadDelay: 60
 
 wasps_heavy:
 	Inherits: ^WaspsUnit

@@ -166,6 +166,9 @@ thorn:
 	Plant:
 	EditorOnlyTooltip:
 		Name: Thorn Bush. Desert tileset hostile plant.
+	RandomReloadDelay:
+		MinReloadDelay: 10
+		MaxReloadDelay: 30
 
 Gumnut:
 	Inherits@1: ^AutoTargetDefault

@@ -41,6 +41,9 @@ ants_grenadier_pirate:
 		ScanRadius: 8
 		InitialStance: AttackAnything
 		InitialStanceAI: AttackAnything
+	RandomReloadDelay:
+		MinReloadDelay: 25
+		MaxReloadDelay: 32
 
 ants_flying_machine_pilot:
 	Inherits: ants_grenadier_pirate
@@ -69,6 +72,9 @@ ants_bazooka_pirate:
 		ScanRadius: 8
 		InitialStance: AttackAnything
 		InitialStanceAI: AttackAnything
+	RandomReloadDelay:
+		MinReloadDelay: 28
+		MaxReloadDelay: 52
 
 dragonfly:
 	Inherits: ^CoreCreepFlyer

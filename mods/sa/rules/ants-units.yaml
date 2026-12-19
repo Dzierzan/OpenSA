@@ -39,6 +39,9 @@ ants_medium:
 		PauseOnCondition: paralyzed
 	AutoTarget:
 		ScanRadius: 6
+	RandomReloadDelay:
+		MinReloadDelay: 25
+		MaxReloadDelay: 35
 
 ants_heavy:
 	Inherits: ^AntsUnit
@@ -60,6 +63,9 @@ ants_heavy:
 		PauseOnCondition: paralyzed
 	AutoTarget:
 		ScanRadius: 10
+	RandomReloadDelay:
+		MinReloadDelay: 28
+		MaxReloadDelay: 52
 
 ants.colorpicker:
 	Inherits: ants_light

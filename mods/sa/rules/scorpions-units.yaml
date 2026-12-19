@@ -41,6 +41,9 @@ scorpions_medium:
 		PauseOnCondition: paralyzed
 	AutoTarget:
 		ScanRadius: 17
+	RandomReloadDelay:
+		MinReloadDelay: 15
+		MaxReloadDelay: 35
 
 scorpions_heavy:
 	Inherits: ^ScorpionsUnit
@@ -64,6 +67,9 @@ scorpions_heavy:
 		PauseOnCondition: paralyzed
 	AutoTarget:
 		ScanRadius: 13
+	RandomReloadDelay:
+		MinReloadDelay: 6
+		MaxReloadDelay: 15
 
 scorpions.colorpicker:
 	Inherits: scorpions_light
