@@ -101,6 +101,7 @@ dragonfly:
 		Delay: 9
 		Rotate: true
 		UseZOffsetAsAbsoluteHeight: true
+		Chance: 69
 		PauseOnCondition: paralyzed || dragonflyreload || dragonflywave
 	SpawnsFragment@RIGHT_BOMB:
 		Offsets: 0, -5, 0
@@ -108,6 +109,7 @@ dragonfly:
 		Delay: 9
 		Rotate: true
 		UseZOffsetAsAbsoluteHeight: true
+		Chance: 69
 		PauseOnCondition: paralyzed || !dragonflyreload || dragonflywave
 	CustomAmbientSound:
 		SoundFiles: sa|bits/sounds/BOMBERBUZZ.ogg
@@ -124,6 +126,7 @@ fly:
 		Weapon: fly_discharge
 		LocalOffset: 0,0,0
 		RequiresCondition: !paralyzed
+		Chance: 39
 	CustomAmbientSound:
 		SoundFiles: sa|bits/sounds/FLYBUZZ.ogg
 
@@ -139,18 +142,7 @@ moth:
 		Weapon: moth_discharge
 		LocalOffset: 0,0,0
 		RequiresCondition: !paralyzed
-	PeriodicDischarge@2:
-		Weapon: moth_discharge
-		LocalOffset: 0,0,0
-		RequiresCondition: !paralyzed
-	PeriodicDischarge@3:
-		Weapon: moth_discharge
-		LocalOffset: 0,0,0
-		RequiresCondition: !paralyzed
-	PeriodicDischarge@4:
-		Weapon: moth_discharge
-		LocalOffset: 0,0,0
-		RequiresCondition: !paralyzed
+		Chance: 39
 	PeriodicDischarge@6:
 		Weapon: moth_normal_seed_discharge
 		LocalOffset: 0,0,0
@@ -171,6 +163,7 @@ flying_machine:
 		Weapon: flying_machine_discharge
 		LocalOffset: 0,0,0
 		RequiresCondition: !paralyzed
+		Chance: 39
 	CustomAmbientSound@LOOP:
 		SoundFiles: sa|bits/sounds/FLYINGMACHINE.ogg
 	CustomAmbientSound@STEAM:

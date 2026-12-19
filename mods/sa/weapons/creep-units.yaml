@@ -120,7 +120,19 @@ moth:
 moth_discharge:
 	ValidTargets: Ground, Paralyzed, Water, Air, Colony
 	ReloadDelay: 6
-	Warhead: FireFragment
+	Warhead@1: FireFragment
+		Weapon: moth
+		Offsets: 0,5c0,0
+		Rotate: True
+	Warhead@2: FireFragment
+		Weapon: moth
+		Offsets: 0,5c0,0
+		Rotate: True
+	Warhead@3: FireFragment
+		Weapon: moth
+		Offsets: 0,5c0,0
+		Rotate: True
+	Warhead@4: FireFragment
 		Weapon: moth
 		Offsets: 0,5c0,0
 		Rotate: True

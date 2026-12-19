@@ -34,7 +34,7 @@ namespace OpenRA.Mods.OpenSA.Traits
 		[Desc("Fragment spawn offset relative to actor's position.")]
 		public readonly WVec LocalOffset = WVec.Zero;
 
-		[Desc("Percentual chance the fragment is fired.")]
+		[Desc("Percent chance the fragments are fired each time the delay runs out.")]
 		public readonly int Chance = 100;
 
 		[Desc("Target offsets relative to actor center position + LocalOffset.")]
@@ -94,6 +94,9 @@ namespace OpenRA.Mods.OpenSA.Traits
 			ticks = Info.Delay.Length == 2
 					? world.SharedRandom.Next(Info.Delay[0], Info.Delay[1])
 					: Info.Delay[0];
+
+			if (Info.Chance < 100 && world.SharedRandom.Next(100) >= Info.Chance)
+				return;
 
 			var localoffset = body != null
 					? body.LocalToWorld(Info.LocalOffset.Rotate(body.QuantizeOrientation(self.Orientation)))

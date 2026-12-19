@@ -38,6 +38,9 @@ namespace OpenRA.Mods.OpenSA.Traits
 		[Desc("Explosion offset relative to actor's position.")]
 		public readonly WVec LocalOffset = WVec.Zero;
 
+		[Desc("Percent chance to fire a burst each time the reload runs out. On a miss it waits a full reload again.")]
+		public readonly int Chance = 100;
+
 		public override object Create(ActorInitializer init) { return new PeriodicDischarge(init.Self, this); }
 
 		public override void RulesetLoaded(Ruleset rules, ActorInfo ai)
@@ -98,6 +101,14 @@ namespace OpenRA.Mods.OpenSA.Traits
 
 			if (--fireDelay < 0)
 			{
+				// Roll once per burst, like the original's fire chance per check.
+				if (burst == weapon.Burst && info.Chance < 100 && self.World.SharedRandom.Next(100) >= info.Chance)
+				{
+					var missModifiers = self.TraitsImplementing<IReloadModifier>().Select(m => m.GetReloadModifier());
+					fireDelay = Util.ApplyPercentageModifiers(weapon.ReloadDelay, missModifiers);
+					return;
+				}
+
 				if (ammoPool != null && !ammoPool.TakeAmmo(self, 1))
 					return;
 
