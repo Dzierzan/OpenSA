@@ -6,6 +6,8 @@ beetles_colony:
 		Name: Beetles Colony
 	Health:
 		HP: 3500
+	Armor:
+		Type: BeetleColony
 	Building:
 		Dimensions: 6,6
 		Footprint: ==xxx= =xxxx= xxxxxx xxxxxx =xxx== ==xx==

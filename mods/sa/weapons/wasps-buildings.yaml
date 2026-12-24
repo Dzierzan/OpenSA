@@ -12,6 +12,8 @@ wasps_colony:
 		Falloff: 100, 100
 		Damage: 8
 		ValidTargets: Ground, Paralyzed, Water, Air, Colony
+		Versus:
+			WaspColony: 101
 	Warhead@Effect: CreateEffect
 		Image: explosions
 		Explosions: small_explosion

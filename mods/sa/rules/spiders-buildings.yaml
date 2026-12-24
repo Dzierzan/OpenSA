@@ -5,6 +5,8 @@ spiders_colony:
 		Name: Spiders Colony
 	Health:
 		HP: 4000
+	Armor:
+		Type: SpiderColony
 	Building:
 		Dimensions: 6,6
 		Footprint: =xxxx= =xxxxx xxxxxx xxxxxx xxxx== ==xx==

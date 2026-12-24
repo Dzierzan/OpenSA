@@ -25,6 +25,12 @@ scorpions_medium:
 		Falloff: 100, 100
 		Damage: 30
 		ValidTargets: Ground, Paralyzed, Water, Air, Colony
+		Versus:
+			AntColony: 110
+			BeetleColony: 110
+			SpiderColony: 110
+			ScorpionColony: 110
+			WaspColony: 120
 	Warhead@Effect: CreateEffect
 		ImpactSounds: sa|bits/sounds/SNIPERHIT.ogg
 		ValidTargets: Ground, Air, Paralyzed, Water, Colony
@@ -45,6 +51,12 @@ scorpions_heavy:
 		Falloff: 100, 100
 		Damage: 50
 		ValidTargets: Ground, Paralyzed, Water, Air, Colony
+		Versus:
+			AntColony: 119
+			BeetleColony: 115
+			SpiderColony: 118
+			ScorpionColony: 114
+			WaspColony: 132
 	Warhead@Effect: CreateEffect
 		ImpactSounds: sa|bits/sounds/STARHIT.ogg
 		ValidTargets: Ground, Air, Paralyzed, Water, Colony

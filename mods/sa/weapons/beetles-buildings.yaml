@@ -13,6 +13,12 @@ beetles_colony:
 		Falloff: 100, 100
 		Damage: 40
 		ValidTargets: Ground, Paralyzed, Water, Air, Colony
+		Versus:
+			AntColony: 179
+			BeetleColony: 122
+			SpiderColony: 160
+			ScorpionColony: 160
+			WaspColony: 200
 	Warhead@Effect: CreateEffect
 		Image: explosions
 		Explosions: big_explosion_2

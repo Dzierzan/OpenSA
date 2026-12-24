@@ -6,6 +6,8 @@ scorpions_colony:
 		Name: Scorpions Colony
 	Health:
 		HP: 4500
+	Armor:
+		Type: ScorpionColony
 	Building:
 		Dimensions: 6,6
 		Footprint: =xxxx= xxxxxx xxxxxx xxxxxx =xxxxx ===x==

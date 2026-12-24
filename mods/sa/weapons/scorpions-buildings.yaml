@@ -11,6 +11,11 @@ scorpions_colony_nosound:
 		Falloff: 100, 100
 		Damage: 30
 		ValidTargets: Ground, Paralyzed, Water, Air, Colony
+		Versus:
+			AntColony: 110
+			SpiderColony: 110
+			ScorpionColony: 110
+			WaspColony: 120
 	Warhead@Effect: CreateEffect
 		ImpactSounds: sa|bits/sounds/SNIPERHIT.ogg
 		ValidTargets: Ground, Air, Paralyzed, Water, Colony

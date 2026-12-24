@@ -22,7 +22,7 @@ beetles_medium:
 	Report: sa|bits/sounds/SHRAPNELFIRE.ogg
 	Projectile: Bullet
 		Speed: 171
-		LaunchAngle: 170, 200 #62
+		LaunchAngle: 170, 200
 		Inaccuracy: 1060
 		Image: projectiles
 		Sequences: grenade
@@ -31,6 +31,12 @@ beetles_medium:
 		Falloff: 100, 100
 		Damage: 15
 		ValidTargets: Ground, Paralyzed, Water, Air, Colony
+		Versus:
+			AntColony: 150
+			BeetleColony: 130
+			SpiderColony: 140
+			ScorpionColony: 140
+			WaspColony: 146
 	Warhead@Effect: CreateEffect
 		Image: explosions
 		Explosions: shrapnel_explosion
@@ -52,6 +58,12 @@ beetles_heavy:
 		Falloff: 100, 100
 		Damage: 40
 		ValidTargets: Ground, Paralyzed, Water, Air, Colony
+		Versus:
+			AntColony: 180
+			BeetleColony: 122
+			SpiderColony: 160
+			ScorpionColony: 160
+			WaspColony: 200
 	Warhead@Effect: CreateEffect
 		Image: explosions
 		Explosions: big_explosion_1

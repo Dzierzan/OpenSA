@@ -27,6 +27,12 @@ ants_medium:
 		Falloff: 100, 100
 		Damage: 30
 		ValidTargets: Ground, Paralyzed, Water, Air, Colony
+		Versus:
+			AntColony: 112
+			BeetleColony: 112
+			SpiderColony: 112
+			ScorpionColony: 112
+			WaspColony: 125
 	Warhead@Effect: CreateEffect
 		Image: explosions
 		Explosions: medium_explosion
@@ -57,6 +63,12 @@ ants_heavy:
 		Spread: 683
 		Falloff: 100, 100
 		ValidTargets: Ground, Paralyzed, Water, Air, Colony
+		Versus:
+			AntColony: 112
+			BeetleColony: 112
+			SpiderColony: 112
+			ScorpionColony: 112
+			WaspColony: 125
 	Warhead@Effect: CreateEffect
 		Image: explosions
 		Explosions: big_explosion_2

@@ -6,6 +6,8 @@ wasps_colony:
 		Name: Wasps Colony
 	Health:
 		HP: 5000
+	Armor:
+		Type: WaspColony
 	Building:
 		Dimensions: 6,6
 		Footprint: =xxxx= xxxxxx xxxxxx xxxxxx =xxxxx ======

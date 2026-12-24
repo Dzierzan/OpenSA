@@ -5,6 +5,8 @@ ants_colony:
 		Name: Ants Colony
 	Health:
 		HP: 2500
+	Armor:
+		Type: AntColony
 	Building:
 		Dimensions: 6,6
 		Footprint: =xxx== xxxxx= xxxxx= xxxxx= ==xx== ======
