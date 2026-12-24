@@ -3,6 +3,7 @@ beetles_light:
 	Range: 6c0
 	ReloadDelay: 5
 	Projectile: InstantHit
+		Inaccuracy: 0c256
 	Warhead@Damage: SpreadDamage
 		Damage: 8
 		Spread: 341

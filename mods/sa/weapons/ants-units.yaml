@@ -41,13 +41,17 @@ ants_heavy:
 	Projectile: Missile
 		MinimumLaunchSpeed: 85
 		MaximumLaunchSpeed: 85
+		MinimumLaunchAngle: 60
+		MaximumLaunchAngle: 60
 		Speed: 1024
-		Acceleration: 14
+		Acceleration: 50
 		HorizontalRateOfTurn: 0
 		Blockable: false
 		Image: projectiles
 		Sequences: bazooka
 		TrailImage: smoke_trail
+		LockOnProbability: 0
+		RangeLimit: 10c0
 	Warhead@Damage: SpreadDamage
 		Damage: 40
 		Spread: 683
@@ -67,3 +71,8 @@ ant_bull_pirate:
 ants_grenadier_pirate:
 	Inherits: ants_medium
 	ReloadDelay: 29
+
+ants_bazooka_pirate:
+	Inherits: ants_heavy
+	Warhead@Damage: SpreadDamage
+		Damage: 60

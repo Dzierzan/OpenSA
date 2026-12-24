@@ -37,7 +37,7 @@ scorpions_heavy:
 	Projectile: Missile
 		Speed: 512
 		HorizontalRateOfTurn: 31
-		RangeLimit: 39c0
+		RangeLimit: 20c0
 		Image: projectiles
 		Sequences: star
 	Warhead@Damage: SpreadDamage

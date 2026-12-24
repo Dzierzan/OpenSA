@@ -26,7 +26,7 @@ ants_grenadier_pirate:
 	Health:
 		HP: 160
 	Mobile:
-		Speed: 68
+		Speed: 85
 	Buildable:
 		BuildDuration: 200
 	Voiced:
@@ -126,7 +126,7 @@ fly:
 		Weapon: fly_discharge
 		LocalOffset: 0,0,0
 		RequiresCondition: !paralyzed
-		Chance: 39
+		Chance: 20
 	CustomAmbientSound:
 		SoundFiles: sa|bits/sounds/FLYBUZZ.ogg
 
@@ -138,15 +138,11 @@ moth:
 		HP: 600
 	Aircraft:
 		Speed: 239
-	PeriodicDischarge@1:
+	PeriodicDischarge:
 		Weapon: moth_discharge
 		LocalOffset: 0,0,0
 		RequiresCondition: !paralyzed
 		Chance: 39
-	PeriodicDischarge@6:
-		Weapon: moth_normal_seed_discharge
-		LocalOffset: 0,0,0
-		RequiresCondition: !paralyzed
 	CustomAmbientSound:
 		SoundFiles: sa|bits/sounds/MOTHFLUTTER.ogg
 
@@ -159,7 +155,7 @@ flying_machine:
 	Aircraft:
 		Speed: 137
 		CruiseAltitude: 0c128
-	PeriodicDischarge@1:
+	PeriodicDischarge:
 		Weapon: flying_machine_discharge
 		LocalOffset: 0,0,0
 		RequiresCondition: !paralyzed

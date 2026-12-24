@@ -5,6 +5,7 @@ spiders_light:
 	Report: sa|bits/sounds/ANTCRUNCH.ogg
 	InvalidTargets: Colony, Air
 	Projectile: InstantHit
+		Inaccuracy: 0c256
 	Warhead@Damage: SpreadDamage
 		Damage: 8
 		Spread: 1
@@ -37,10 +38,12 @@ spiders_heavy:
 	Projectile: Missile
 		MinimumLaunchSpeed: 137
 		MaximumLaunchSpeed: 137
+		MinimumLaunchAngle: 60
+		MaximumLaunchAngle: 60
 		Speed: 683
-		Acceleration: 8
+		Acceleration: 12
 		HorizontalRateOfTurn: 31
-		RangeLimit: 85c0
+		RangeLimit: 20c0
 		Image: projectiles
 		Sequences: missile
 		TrailImage: smoke_trail

@@ -117,6 +117,18 @@ moth:
 		ImpactSounds: sa|bits/sounds/EXPLOSION1.ogg
 		ValidTargets: Ground, Air, Paralyzed, Water, Colony
 
+moth_seed:
+	Inherits: moth
+	Warhead@Damage: SpreadDamage
+		Spread: 0
+		Damage: 0
+	Warhead@Spawn: SpawnActor
+		Actors: seed
+		ValidTargets: Ground
+		InternalOwner: Creeps
+		TerrainTypes: Clear, Rock, Vegetation
+	-Warhead@Effect:
+
 moth_discharge:
 	ValidTargets: Ground, Paralyzed, Water, Air, Colony
 	ReloadDelay: 6
@@ -136,12 +148,8 @@ moth_discharge:
 		Weapon: moth
 		Offsets: 0,5c0,0
 		Rotate: True
-
-moth_normal_seed_discharge:
-	ValidTargets: Ground, Paralyzed, Water, Air, Colony
-	ReloadDelay: 20
-	Warhead: FireFragment
-		Weapon: puff_normal_seed
+	Warhead@5: FireFragment
+		Weapon: moth_seed
 		Offsets: 0,5c0,0
 		Rotate: True
 
@@ -172,7 +180,11 @@ flying_machine:
 flying_machine_discharge:
 	ValidTargets: Ground, Paralyzed, Water, Air, Colony
 	ReloadDelay: 8
-	Warhead: FireFragment
+	Warhead@1: FireFragment
+		Weapon: flying_machine
+		Offsets: 0,8c512,0
+		Rotate: True
+	Warhead@2: FireFragment
 		Weapon: flying_machine
 		Offsets: 0,8c512,0
 		Rotate: True

@@ -58,14 +58,14 @@ gumnut:
 	ReloadDelay: 75
 	Report: sa|bits/sounds/MISSILELAUNCH2.ogg
 	Projectile: Missile
-		MinimumLaunchSpeed: 25
+		MinimumLaunchSpeed: 100
 		MaximumLaunchSpeed: 100
-		MinimumLaunchAngle: 1000
-		MaximumLaunchAngle: 100
-		Speed: 350
-		Acceleration: 12
+		MinimumLaunchAngle: 200
+		MaximumLaunchAngle: 200
+		Speed: 550
+		Acceleration: 16
+		HorizontalRateOfTurn: 31
 		RangeLimit: 15c0
-		Inaccuracy: 100
 		Image: projectiles
 		Sequences: gumnutmissile
 		TrailImage: smoke_trail
@@ -108,10 +108,10 @@ puff_normal_seed:
 	ReloadDelay: 20
 	Range: 5c0
 	Projectile: Bullet
-		Speed: 170, 220
+		Speed: 154
 		Blockable: false
 		LaunchAngle: 170, 200
-		Inaccuracy: 100
+		Inaccuracy: 2101
 		Image: projectiles
 		Sequences: puff
 	Warhead@Damage: SpreadDamage
