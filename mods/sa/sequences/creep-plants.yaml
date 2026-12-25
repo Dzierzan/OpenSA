@@ -20,6 +20,11 @@ popcorn:
 		Start: 9
 		Length: 6
 		Tick: 100
+	scratched-shoot:
+		Filename: bits/actors/popcorn.png
+		Start: 17
+		Length: 6
+		Tick: 100
 	die:
 		Filename: bits/actors/popcorn.png
 		Start: 15
