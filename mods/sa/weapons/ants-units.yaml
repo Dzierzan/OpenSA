@@ -44,20 +44,11 @@ ants_heavy:
 	Range: 9c0
 	ReloadDelay: 40
 	Report: sa|bits/sounds/ROCKETLAUNCH.ogg
-	Projectile: Missile
-		MinimumLaunchSpeed: 85
-		MaximumLaunchSpeed: 85
-		MinimumLaunchAngle: 60
-		MaximumLaunchAngle: 60
-		Speed: 1024
-		Acceleration: 50
-		HorizontalRateOfTurn: 0
-		Blockable: false
+	Projectile: Bullet
+		Speed: 350
 		Image: projectiles
 		Sequences: bazooka
 		TrailImage: smoke_trail
-		LockOnProbability: 0
-		RangeLimit: 10c0
 	Warhead@Damage: SpreadDamage
 		Damage: 40
 		Spread: 683
