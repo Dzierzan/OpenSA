@@ -99,6 +99,7 @@ puff:
 		Weapon: puff
 		Amount: 8
 		Delay: 15
+		FireDelay: 6
 		AimChance: 0
 		LocalOffset: 0,0,0
 		PauseOnCondition: !seed_attack || injured || !grown
@@ -106,6 +107,7 @@ puff:
 		Weapon: puff_normal_seed
 		Amount: 1
 		Delay: 15
+		FireDelay: 6
 		AimChance: 0
 		LocalOffset: 0,0,0
 		PauseOnCondition: !seed_attack || injured || !grown

@@ -10,6 +10,7 @@
 #endregion
 
 using System;
+using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
 using OpenRA.GameRules;
@@ -33,6 +34,9 @@ namespace OpenRA.Mods.OpenSA.Traits
 
 		[Desc("Delay between two spawns. Two values indicate a range.")]
 		public readonly ImmutableArray<int> Delay = [50];
+
+		[Desc("Ticks between the start of the animation and the shrapnel being thrown. Must be lower than Delay.")]
+		public readonly int FireDelay = 0;
 
 		[Desc("The percentage of aiming this shrapnel to a suitable target actor.")]
 		public readonly int AimChance = 0;
@@ -62,6 +66,9 @@ namespace OpenRA.Mods.OpenSA.Traits
 				throw new YamlException($"Weapons Ruleset does not contain an entry '{weaponToLower}'");
 
 			WeaponInfo = weaponInfo;
+
+			if (FireDelay > 0 && FireDelay >= Delay.Min())
+				throw new YamlException($"SpawnsShrapnel FireDelay ({FireDelay}) must be lower than Delay.");
 		}
 	}
 
@@ -72,6 +79,11 @@ namespace OpenRA.Mods.OpenSA.Traits
 
 		[VerifySync]
 		int ticks;
+
+		[VerifySync]
+		int fireTicks;
+
+		readonly List<ProjectileArgs> pendingShrapnel = [];
 
 		WithSpawnsShrapnelAnimation[] animations;
 
@@ -91,7 +103,14 @@ namespace OpenRA.Mods.OpenSA.Traits
 
 		void ITick.Tick(Actor self)
 		{
-			if (IsTraitDisabled || IsTraitPaused || !self.IsInWorld || --ticks > 0)
+			if (IsTraitDisabled || !self.IsInWorld)
+				return;
+
+			// Shrapnel already announced by the animation is thrown even if the trait got paused meanwhile
+			if (fireTicks > 0 && --fireTicks == 0)
+				ThrowShrapnel();
+
+			if (IsTraitPaused || --ticks > 0)
 				return;
 
 			ticks = Info.Delay.Length == 2
@@ -170,24 +189,44 @@ namespace OpenRA.Mods.OpenSA.Traits
 					PassiveTarget = shrapnelTarget.CenterPosition
 				};
 
-				if (args.Weapon.Projectile != null)
-				{
-					var projectile = args.Weapon.Projectile.Create(args);
-					if (projectile != null)
-						world.AddFrameEndTask(w => w.Add(projectile));
-
-					if (args.Weapon.Report != null && args.Weapon.Report.Any())
-						Game.Sound.Play(SoundType.World, args.Weapon.Report.Random(world.SharedRandom), position);
-				}
-
-				foreach (var animation in animations)
-					animation.Trigger(self);
+				pendingShrapnel.Add(args);
 			}
+
+			if (pendingShrapnel.Count == 0)
+				return;
+
+			foreach (var animation in animations)
+				animation.Trigger(self);
+
+			if (Info.FireDelay > 0)
+				fireTicks = Info.FireDelay;
+			else
+				ThrowShrapnel();
+		}
+
+		void ThrowShrapnel()
+		{
+			foreach (var args in pendingShrapnel)
+			{
+				if (args.Weapon.Projectile == null)
+					continue;
+
+				var projectile = args.Weapon.Projectile.Create(args);
+				if (projectile != null)
+					world.AddFrameEndTask(w => w.Add(projectile));
+
+				if (args.Weapon.Report != null && args.Weapon.Report.Any())
+					Game.Sound.Play(SoundType.World, args.Weapon.Report.Random(world.SharedRandom), args.Source);
+			}
+
+			pendingShrapnel.Clear();
 		}
 
 		protected override void TraitEnabled(Actor self)
 		{
 			ticks = 0;
+			fireTicks = 0;
+			pendingShrapnel.Clear();
 		}
 	}
 }
