@@ -3,7 +3,7 @@ scorpions_colony:
 	Inherits@2: ^CoreTurret
 	Inherits@3: ^AutoTargetDefaultColony
 	Tooltip:
-		Name: Scorpions Colony
+		Name: Scorpion Colony
 	Health:
 		HP: 4500
 	Armor:

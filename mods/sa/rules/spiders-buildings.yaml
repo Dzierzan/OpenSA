@@ -2,7 +2,7 @@ spiders_colony:
 	Inherits@1: ^CoreBuilding
 	Inherits@2: ^AutoTargetDefaultColony
 	Tooltip:
-		Name: Spiders Colony
+		Name: Spider Colony
 	Health:
 		HP: 4000
 	Armor:

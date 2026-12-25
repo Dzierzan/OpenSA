@@ -3,7 +3,7 @@ beetles_colony:
 	Inherits@2: ^CoreTurret
 	Inherits@3: ^AutoTargetDefaultColony
 	Tooltip:
-		Name: Beetles Colony
+		Name: Beetle Colony
 	Health:
 		HP: 3500
 	Armor:

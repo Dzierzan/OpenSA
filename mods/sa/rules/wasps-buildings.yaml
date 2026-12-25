@@ -3,7 +3,7 @@ wasps_colony:
 	Inherits@2: ^CoreTurret
 	Inherits@3: ^AutoTargetDefaultColony
 	Tooltip:
-		Name: Wasps Colony
+		Name: Wasp Colony
 	Health:
 		HP: 5000
 	Armor:

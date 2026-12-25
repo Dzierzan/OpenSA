@@ -2,7 +2,7 @@ ants_colony:
 	Inherits@1: ^CoreBuilding
 	Inherits@2: ^AutoTargetDefaultColony
 	Tooltip:
-		Name: Ants Colony
+		Name: Ant Colony
 	Health:
 		HP: 2500
 	Armor:
