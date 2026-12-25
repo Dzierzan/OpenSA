@@ -9,6 +9,7 @@
  */
 #endregion
 
+using System;
 using System.Linq;
 using OpenRA.Activities;
 using OpenRA.Mods.Common.Traits;
@@ -17,7 +18,8 @@ using OpenRA.Traits;
 
 namespace OpenRA.Mods.OpenSA.Traits.Attack
 {
-	[Desc("Random attack with a rotational movement.")]
+	[Desc("Random attack with a rotational movement.",
+		"Projectiles land as far away as the target is, up to the weapon's range.")]
 	public class AttackVortexInfo : AttackOmniInfo, Requires<IFacingInfo>
 	{
 		public readonly int RotationRate = 1;
@@ -29,10 +31,19 @@ namespace OpenRA.Mods.OpenSA.Traits.Attack
 	{
 		public new readonly AttackVortexInfo Info;
 
+		AutoTarget autoTarget;
+
 		public AttackVortex(Actor self, AttackVortexInfo info)
 			: base(self, info)
 		{
 			Info = info;
+		}
+
+		protected override void Created(Actor self)
+		{
+			autoTarget = self.TraitOrDefault<AutoTarget>();
+
+			base.Created(self);
 		}
 
 		public override Activity GetAttackActivity(
@@ -43,21 +54,23 @@ namespace OpenRA.Mods.OpenSA.Traits.Attack
 			bool forceAttack,
 			Color? targetLineColor = null)
 		{
-			return new SwitchTargets(this, newTarget);
+			return new SwitchTargets(this, newTarget, source == AttackSource.AutoTarget);
 		}
 
 		public class SwitchTargets : Activity
 		{
 			readonly AttackVortex attack;
 			readonly int directionalOffset;
-			readonly Target target;
+			readonly bool rescan;
 
+			Target target;
 			int rotationRate;
 
-			public SwitchTargets(AttackVortex attack, in Target target)
+			public SwitchTargets(AttackVortex attack, in Target target, bool rescan)
 			{
 				this.target = target;
 				this.attack = attack;
+				this.rescan = rescan;
 
 				directionalOffset = 360 / attack.Armaments.Count();
 			}
@@ -70,16 +83,27 @@ namespace OpenRA.Mods.OpenSA.Traits.Attack
 				if (attack.IsTraitPaused)
 					return false;
 
+				// Switch to a closer target if one shows up during the attack
+				if (rescan && attack.autoTarget != null)
+				{
+					var closerTarget = attack.autoTarget.ScanForTarget(self, false, true);
+					if (closerTarget.Type != TargetType.Invalid)
+						target = closerTarget;
+				}
+
 				if (!target.IsValidFor(self) || !attack.IsReachableTarget(target, false))
 					return true;
 
 				rotationRate += attack.Info.RotationRate;
 
+				var origin = self.CenterPosition;
+				var targetDistance = (target.Positions.ClosestToIgnoringPath(origin) - origin).HorizontalLength;
+
 				var d = 0;
 				foreach (var armament in attack.Armaments)
 				{
-					var range = armament.Info.ModifiedRange.Length;
-					var newTarget = self.CenterPosition + new WVec(range, 0, 0)
+					var range = Math.Min(targetDistance, armament.Info.ModifiedRange.Length);
+					var newTarget = origin + new WVec(range, 0, 0)
 						.Rotate(WRot.FromFacing(rotationRate))
 						.Rotate(WRot.FromYaw(WAngle.FromDegrees(d * directionalOffset)));
 
