@@ -210,8 +210,8 @@
 	WithDeathAnimation:
 		FallbackSequence: die
 	TurnOnIdle:
-		MinDelay: 200
-		MaxDelay: 500
+		MinDelay: 25
+		MaxDelay: 400
 	AttackMove:
 	Guard:
 	Guardable:
