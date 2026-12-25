@@ -87,6 +87,7 @@ namespace OpenRA.Mods.OpenSA.Widgets
 		public int TotalIconCount { get; private set; }
 		public event Action<int, int> OnIconCountChanged = (a, b) => { };
 		public event Action<ActorInfo, Player> OnIconClicked = (a, p) => { };
+		public event Action OnProductionCancelled = () => { };
 
 		public ProductionIcon TooltipIcon { get; private set; }
 		public Func<ProductionIcon> GetTooltipIcon;
@@ -367,6 +368,7 @@ namespace OpenRA.Mods.OpenSA.Widgets
 				TextNotificationsManager.AddTransientLine(World.LocalPlayer, CurrentQueue.Info.CancelledTextNotification);
 
 				World.IssueOrder(Order.CancelProduction(CurrentQueue.Actor, icon.Name, HandleCount));
+				OnProductionCancelled();
 			}
 			else
 			{
@@ -391,6 +393,7 @@ namespace OpenRA.Mods.OpenSA.Widgets
 			TextNotificationsManager.AddTransientLine(World.LocalPlayer, CurrentQueue.Info.CancelledTextNotification);
 
 			World.IssueOrder(Order.CancelProduction(CurrentQueue.Actor, icon.Name, handleCount));
+			OnProductionCancelled();
 
 			return true;
 		}

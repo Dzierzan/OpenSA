@@ -34,6 +34,7 @@ namespace OpenRA.Mods.OpenSA.Widgets
 		ActorInfo clickedInfo;
 		Player clickedOwner;
 		int clickedSelectionHash;
+		int? cancelledSelectionHash;
 		Player shownOwner;
 		Sprite sprite;
 		PaletteReference palette;
@@ -59,16 +60,24 @@ namespace OpenRA.Mods.OpenSA.Widgets
 			Game.RunAfterTick(() =>
 			{
 				var palette = Ui.Root.GetOrNull<IndividualProductionPaletteWidget>(ProductionPalette);
-				if (palette != null)
-					palette.OnIconClicked += (info, owner) =>
-					{
-						if (!info.HasTraitInfo<PortraitInfo>())
-							return;
+				if (palette == null)
+					return;
 
-						clickedInfo = info;
-						clickedOwner = owner;
-						clickedSelectionHash = world.Selection.Hash;
-					};
+				palette.OnIconClicked += (info, owner) =>
+				{
+					if (!info.HasTraitInfo<PortraitInfo>())
+						return;
+
+					clickedInfo = info;
+					clickedOwner = owner;
+					clickedSelectionHash = world.Selection.Hash;
+				};
+
+				palette.OnProductionCancelled += () =>
+				{
+					clickedInfo = null;
+					cancelledSelectionHash = world.Selection.Hash;
+				};
 			});
 		}
 
@@ -127,6 +136,10 @@ namespace OpenRA.Mods.OpenSA.Widgets
 					var producing = FindProducedActor(actor);
 					if (producing != null)
 						return (producing, actor.Owner);
+
+					// Stay empty after cancelling production, until the selection changes
+					if (world.Selection.Hash == cancelledSelectionHash)
+						return (null, null);
 
 					if (actor.Info.HasTraitInfo<PortraitInfo>())
 						return (actor.Info, actor.Owner);
