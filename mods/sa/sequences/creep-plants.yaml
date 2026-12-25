@@ -95,7 +95,7 @@ puff:
 		Filename: bits/actors/puff.png
 		Start: 9
 		Length: 6
-		Tick: 80
+		Tick: 120
 	die:
 		Filename: bits/actors/puff.png
 		Start: 15
