@@ -3,6 +3,11 @@ Author: Dzierzan
 Source: Self-made.
 Description: Sized up idle sprites (frames 0-7) to match the rest of Soldier's sprites.
 
+**ants_mortar_pirate.png, ants_mortar_pirate_3d.png**
+Author: Dzierzan, Claude
+Source: Made with Claude. Small edits by Dzierzan. 
+Description: Pirate Mortar unit and its sidebar portrait.
+
 **AntsColonyTurret.png**
 Author: Dzierzan, Gate 5 Creations
 Source: Self-made based on Ant Colony.
@@ -147,3 +152,8 @@ Description: Custom colony bits.
 Author: Dzierzan,
 Source: Self-made
 Description: Tesla Coil Turret.
+
+**mortar.png**
+Author: Dzierzan
+Source: Self-made
+Description: Projectile for Pirate Mortar unit.

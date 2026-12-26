@@ -18,16 +18,6 @@ Author: m_cel
 Source: https://freesound.org/people/m_cel/sounds/507906/
 Description: Colony being attack warning sound.
 
-**ANTCRUNCH.ogg**
-Author: Gate 5 Creations
-Source: Swarm Assault
-Description: For some reason this sound is heard across the whole map, so it was recorded and exported to wav to fix this problem.
-
-**BOUNCE.ogg**
-Author: Gate 5 Creations
-Source: Swarm Assault
-Description: For some reason this sound is different when loaded directly from GAME.SDF, so it was exported from .SDF.
-
 **TURRETPOWERDOWN.ogg**
 Author: Gate 5 Creations, Dzierzan
 Source: Swarm Assault
@@ -57,3 +47,8 @@ Description: Tesla coil tower sound.
 Author: Godowan
 Source: https://freesound.org/people/Godowan/sounds/240462/
 Description: Gas explosion sound.
+
+**MORTAR.ogg**
+Author: lemudcrab
+Source: https://freesound.org/people/LeMudCrab/sounds/163458/
+Description: Mortar projectile explosion sound.

@@ -76,6 +76,34 @@ ants_bazooka_pirate:
 		MinReloadDelay: 28
 		MaxReloadDelay: 52
 
+ants_mortar_pirate:
+	Inherits: ^CoreNeutralUnit
+	Tooltip:
+		Name: Pirate Mortar
+	Health:
+		HP: 280
+	Mobile:
+		Speed: 60
+	Buildable:
+		BuildDuration: 350
+	RevealsShroud:
+		Range: 14c0
+	Voiced:
+		VoiceSet: AntsVoice
+	Armament:
+		Weapon: ants_mortar_pirate
+		FireDelay: 8
+		LocalOffset: 0,0,270
+		PauseOnCondition: paralyzed
+	PirateAnt:
+	AutoTarget:
+		ScanRadius: 13
+		InitialStance: AttackAnything
+		InitialStanceAI: AttackAnything
+	RandomReloadDelay:
+		MinReloadDelay: 30
+		MaxReloadDelay: 50
+
 dragonfly:
 	Inherits: ^CoreCreepFlyer
 	Tooltip:

@@ -110,6 +110,43 @@ ants_bazooka_pirate:
 	portrait:
 		Filename: bits/portraits/ants_heavy_pirate_3d.png
 
+ants_mortar_pirate:
+	idle:
+		Filename: bits/actors/ants_mortar_pirate.png
+		Facings: 8
+		ZOffset: 100
+	shoot:
+		Filename: bits/actors/ants_mortar_pirate.png
+		Start: 8
+		Length: 2
+		Tick: 320
+		Facings: 8
+		ZOffset: 100
+	move:
+		Filename: bits/actors/ants_mortar_pirate.png
+		Start: 24
+		Length: 3
+		Tick: 80
+		Facings: 8
+		ZOffset: 100
+	die:
+		Filename: bits/actors/ants_mortar_pirate.png
+		Start: 48
+		Length: 2
+		Tick: 9000
+		ZOffset: -5000
+	icon:
+		Filename: bits/misc/empty.png
+	icon-clicked:
+		Filename: bits/misc/empty.png
+	paralysis:
+		Filename: bits/effects/PARALYSIS.png
+		Tick: 50
+		Length: 4
+		ZOffset: 1000
+	portrait:
+		Filename: bits/portraits/ants_mortar_pirate_3d.png
+
 moth:
 	idle:
 		Filename: bits/actors/moth.png

@@ -79,3 +79,31 @@ ants_bazooka_pirate:
 	Inherits: ants_heavy
 	Warhead@Damage: SpreadDamage
 		Damage: 60
+
+ants_mortar_pirate:
+	ValidTargets: Ground, Paralyzed, Water, Air, Colony
+	ReloadDelay: 45
+	Range: 12c0
+	Report: sa|bits/sounds/MORTAR.ogg
+	Projectile: Bullet
+		Speed: 480
+		Inaccuracy: 1000
+		LaunchAngle: 128
+		Image: projectiles
+		Sequences: mortar
+	Warhead@Damage: SpreadDamage
+		Spread: 1c0
+		Falloff: 100, 100
+		Damage: 60
+		ValidTargets: Ground, Paralyzed, Water, Air, Colony
+		Versus:
+			AntColony: 150
+			BeetleColony: 130
+			SpiderColony: 150
+			ScorpionColony: 150
+			WaspColony: 180
+	Warhead@Effect: CreateEffect
+		Image: explosions
+		Explosions: big_explosion_1
+		ImpactSounds: sa|bits/sounds/EXPLOSION2.ogg
+		ValidTargets: Ground, Air, Paralyzed, Water, Colony

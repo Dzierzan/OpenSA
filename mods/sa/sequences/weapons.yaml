@@ -115,6 +115,11 @@ projectiles:
 		Length: 4
 		Tick: 60
 		ZOffset: 6000
+	mortar:
+		Filename: bits/projectiles/mortar.png
+		Facings: -1
+		InterpolatedFacings: 64
+		ZOffset: 6000
 
 smoke_trail:
 	idle:
