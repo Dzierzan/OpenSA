@@ -1,5 +1,5 @@
 General:
-	Name: Swamp
+	Name: tileset-swamp-name
 	Id: SWAMP
 	EditorTemplateOrder: Terrain
 	IgnoreTileSpriteOffsets: True

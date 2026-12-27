@@ -1,8 +1,8 @@
 World:
 	Faction@Beetles:
-		Name: Beetles
+		Name: faction-beetles.name
 		InternalName: beetles
-		Description: Specialization: -25% breeding time for beetle units.
+		Description: faction-beetles.description
 	StartingUnits@Beetles:
 		Class: none
 		ClassName: options-starting-units.colony

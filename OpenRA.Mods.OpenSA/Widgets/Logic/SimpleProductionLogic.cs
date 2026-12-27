@@ -43,7 +43,6 @@ namespace OpenRA.Mods.OpenSA.Widgets.Logic
 			var descFont = Game.Renderer.Fonts[descLabel.Font];
 			var requiresFont = Game.Renderer.Fonts[requiresLabel.Font];
 			var formatBuildTime = new CachedTransform<int, string>(time => WidgetUtils.FormatTime(time, world.Timestep));
-			var requiresFormat = requiresLabel.Text;
 
 			ActorInfo lastActor = null;
 			var lastHotkey = Hotkey.Invalid;
@@ -65,7 +64,7 @@ namespace OpenRA.Mods.OpenSA.Widgets.Logic
 					return;
 
 				var tooltip = actor.TraitInfos<TooltipInfo>().FirstOrDefault(info => info.EnabledByDefault);
-				var name = tooltip != null ? tooltip.Name : actor.Name;
+				var name = tooltip != null ? FluentProvider.GetMessage(tooltip.Name) : actor.Name;
 				var buildable = actor.TraitInfo<BuildableInfo>();
 
 				var cost = 0;
@@ -117,7 +116,7 @@ namespace OpenRA.Mods.OpenSA.Widgets.Logic
 				timeLabel.TextColor = tooltipIcon.ProductionQueue.Info.LowPowerModifier > 100 ? Color.Red : Color.White;
 				var timeSize = font.Measure(timeLabel.Text);
 
-				descLabel.Text = buildable.Description.Replace("\\n", "\n");
+				descLabel.Text = string.IsNullOrEmpty(buildable.Description) ? "" : FluentProvider.GetMessage(buildable.Description);
 				var descSize = descFont.Measure(descLabel.Text);
 				descLabel.Bounds.Width = descSize.X;
 				descLabel.Bounds.Height = descSize.Y + descLabelPadding;
@@ -148,7 +147,7 @@ namespace OpenRA.Mods.OpenSA.Widgets.Logic
 			{
 				var actorTooltip = ai.TraitInfos<TooltipInfo>().FirstOrDefault(info => info.EnabledByDefault);
 				if (actorTooltip != null)
-					return actorTooltip.Name;
+					return FluentProvider.GetMessage(actorTooltip.Name);
 			}
 
 			return a;

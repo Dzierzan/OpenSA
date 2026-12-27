@@ -2,7 +2,7 @@
 mpspawn:
 	Interactable:
 	EditorOnlyTooltip:
-		Name: Multiplayer player starting point.
+		Name: actor-mpspawn-name
 	Immobile:
 		OccupiesSpace: false
 	RenderSpritesEditorOnly:
@@ -145,7 +145,7 @@ Player:
 		IconImage: slapfighter
 		Icon: icon
 		IconPalette: OpenSA
-		Description: Spawns Slapfighter debug unit.
+		Description: support-power-slapfighter-description
 		Cursor: attack
 		StartFullyCharged: True
 		EffectImage: explosions
@@ -160,7 +160,7 @@ Player:
 		IconImage: spacefighter
 		Icon: icon
 		IconPalette: OpenSA
-		Description: Spawns Spacefighter debug unit.
+		Description: support-power-spacefighter-description
 		Cursor: attack
 		StartFullyCharged: True
 		EffectImage: explosions
@@ -193,11 +193,11 @@ EditorPlayer:
 	ShroudRenderer:
 		Index: 0, 15, 3, 6, 12, 9, 11, 7, 14, 13, 1, 2, 4, 8, 5, 10
 	Faction@Random:
-		Name: Any
+		Name: faction-random.name
 		InternalName: Random
 		Side: Random
 		RandomFactionMembers: ants, beetles, scorpions, spiders, wasps
-		Description: Random Faction\nA random faction will be chosen when the game starts.
+		Description: faction-random.description
 	LoadWidgetAtGameStart:
 	Locomotor@Unit:
 		Name: unit
@@ -259,8 +259,6 @@ World:
 		ValidGround: Clear, Rock, Vegetation
 		Actors: anthole
 	FlyerCreeps:
-		CheckboxLabel: Flyers
-		CheckboxDescription: Allows spawning creep flyers.
 		CheckboxEnabled: True
 	CreepFlyerSpawner@dragonfly:
 		ActorTypes: dragonfly
@@ -283,8 +281,6 @@ World:
 		InitialSpawnDelay: 625, 1000
 		Tileset: CANDY
 	PlantCreeps:
-		CheckboxLabel: Plants
-		CheckboxDescription: Allows spawning creep plants.
 		CheckboxEnabled: True
 	PlantSpawner@NORMAL:
 		Minimum: 1
@@ -407,7 +403,7 @@ green_colony_bit_small4:
 STARTCAMERA:
 	Interactable:
 	EditorOnlyTooltip:
-		Name: Camera actor used for missions.
+		Name: actor-startcamera-name
 	Immobile:
 		OccupiesSpace: false
 	BodyOrientation:
@@ -422,7 +418,7 @@ STARTCAMERA:
 RANDOMCOLONY:
 	Interactable:
 	EditorOnlyTooltip:
-		Name: Spawns a random colony
+		Name: actor-randomcolony-name
 	Immobile:
 		OccupiesSpace: false
 	BodyOrientation:

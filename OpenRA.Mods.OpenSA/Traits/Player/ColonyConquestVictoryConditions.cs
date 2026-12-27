@@ -25,11 +25,13 @@ namespace OpenRA.Mods.OpenSA.Traits.Player
 		[Desc("Delay for the end game notification in milliseconds.")]
 		public readonly int NotificationDelay = 1500;
 
+		[FluentReference]
 		[Desc("Description of the objective.")]
-		public readonly string ColonyObjective = "Conquer all colonies and boosters!";
+		public readonly string ColonyObjective = "objective-conquer-colonies";
 
+		[FluentReference]
 		[Desc("Description of the objective.")]
-		public readonly string ConquestObjective = "Destroy all enemy units!";
+		public readonly string ConquestObjective = "objective-destroy-enemies";
 
 		[Desc("Disable the win/loss messages and audio notifications?")]
 		public readonly bool SuppressNotifications = false;
@@ -39,12 +41,20 @@ namespace OpenRA.Mods.OpenSA.Traits.Player
 
 	public class ColonyConquestVictoryConditions : ITick, INotifyWinStateChanged, INotifyTimeLimit, IWorldLoaded
 	{
+		[FluentReference("player")]
+		const string PlayerIsVictorious = "notification-player-is-victorious";
+
+		[FluentReference("player")]
+		const string PlayerIsDefeated = "notification-player-is-defeated";
+
 		readonly ColonyConquestVictoryConditionsInfo info;
 		readonly OpenRA.Player owner;
 		readonly MissionObjectives missionObjectives;
 		readonly bool shortGame;
 
 		OpenRA.Player[] enemies;
+		readonly string colonyObjective;
+		readonly string conquestObjective;
 		int colonyObjectiveID = -1;
 		int conquestObjectiveID = -1;
 
@@ -52,6 +62,8 @@ namespace OpenRA.Mods.OpenSA.Traits.Player
 		{
 			this.info = info;
 			owner = self.Owner;
+			colonyObjective = FluentProvider.GetMessage(info.ColonyObjective);
+			conquestObjective = FluentProvider.GetMessage(info.ConquestObjective);
 			missionObjectives = self.Trait<MissionObjectives>();
 			shortGame = self.Owner.World.WorldActor.Trait<MapOptions>().ShortGame;
 		}
@@ -71,10 +83,10 @@ namespace OpenRA.Mods.OpenSA.Traits.Player
 				return;
 
 			if (conquestObjectiveID < 0)
-				conquestObjectiveID = missionObjectives.Add(self.Owner, info.ConquestObjective, "Primary", inhibitAnnouncement: true);
+				conquestObjectiveID = missionObjectives.Add(self.Owner, conquestObjective, "Primary", inhibitAnnouncement: true);
 
 			if (colonyObjectiveID < 0)
-				colonyObjectiveID = missionObjectives.Add(self.Owner, info.ColonyObjective, "Primary", inhibitAnnouncement: true);
+				colonyObjectiveID = missionObjectives.Add(self.Owner, colonyObjective, "Primary", inhibitAnnouncement: true);
 
 			// Require neutral colonies to get captured first.
 			if (self.World.ActorsHavingTrait<DefeatedColony>().Any())
@@ -95,13 +107,13 @@ namespace OpenRA.Mods.OpenSA.Traits.Player
 			if (colonies.All(c => c.Owner == self.Owner || c.Owner.IsAlliedWith(self.Owner)))
 				missionObjectives.MarkCompleted(self.Owner, colonyObjectiveID);
 			else if (missionObjectives.Objectives[colonyObjectiveID].State == ObjectiveState.Completed)
-				colonyObjectiveID = missionObjectives.Add(self.Owner, info.ColonyObjective, "Primary", inhibitAnnouncement: true);
+				colonyObjectiveID = missionObjectives.Add(self.Owner, colonyObjective, "Primary", inhibitAnnouncement: true);
 
 			// Also require all units to be killed.
 			if (enemies.All(o => o.HasNoRequiredUnits(shortGame)))
 				missionObjectives.MarkCompleted(self.Owner, conquestObjectiveID);
 			else if (missionObjectives.Objectives[conquestObjectiveID].State == ObjectiveState.Completed)
-				conquestObjectiveID = missionObjectives.Add(self.Owner, info.ConquestObjective, "Primary", inhibitAnnouncement: true);
+				conquestObjectiveID = missionObjectives.Add(self.Owner, conquestObjective, "Primary", inhibitAnnouncement: true);
 		}
 
 		void INotifyTimeLimit.NotifyTimerExpired(Actor self)
@@ -135,7 +147,7 @@ namespace OpenRA.Mods.OpenSA.Traits.Player
 			if (info.SuppressNotifications)
 				return;
 
-			TextNotificationsManager.AddSystemLine(player.PlayerName + " are defeated.");
+			TextNotificationsManager.AddSystemLine(PlayerIsDefeated, "player", player.ResolvedPlayerName);
 			Game.RunAfterDelay(info.NotificationDelay, () =>
 			{
 				if (Game.IsCurrentWorld(player.World) && player == player.World.LocalPlayer)
@@ -148,7 +160,7 @@ namespace OpenRA.Mods.OpenSA.Traits.Player
 			if (info.SuppressNotifications)
 				return;
 
-			TextNotificationsManager.AddSystemLine(player.PlayerName + " are victorious.");
+			TextNotificationsManager.AddSystemLine(PlayerIsVictorious, "player", player.ResolvedPlayerName);
 			Game.RunAfterDelay(info.NotificationDelay, () =>
 			{
 				if (Game.IsCurrentWorld(player.World) && player == player.World.LocalPlayer)

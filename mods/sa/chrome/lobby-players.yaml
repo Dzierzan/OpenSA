@@ -88,7 +88,7 @@ Container@LOBBY_PLAYER_BIN:
 							X: 15
 							Width: 165
 							Height: 25
-							Text: Name
+							Text: label-lobby-players-name
 							LeftMargin: 24
 							MaxLength: 16
 							Visible: false
@@ -339,7 +339,7 @@ Container@LOBBY_PLAYER_BIN:
 							X: 15
 							Width: 165
 							Height: 25
-							Text: Name
+							Text: label-lobby-players-name
 							LeftMargin: 24
 							MaxLength: 16
 							Children:

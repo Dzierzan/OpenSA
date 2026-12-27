@@ -106,8 +106,8 @@ Container@PLAYER_WIDGETS:
 					IconSize: 60, 48
 					IconSpriteOffset: -1, -1
 					TooltipContainer: TOOLTIP_CONTAINER
-					ReadyText: READY
-					HoldText: ON HOLD
+					ReadyText: supportpowers-support-powers-palette.ready
+					HoldText: supportpowers-support-powers-palette.hold
 					HotkeyPrefix: SupportPower
 					HotkeyCount: 6
 					ClockPalette: shadow
@@ -345,7 +345,7 @@ Container@PLAYER_WIDGETS:
 					Width: PARENT_WIDTH - 30
 					Height: 25
 					Align: Right
-					Text: Audio Muted
+					Text: label-mute-indicator
 					Contrast: true
 		Image@SIDEBAR_BACKGROUND:
 			X: WINDOW_WIDTH - WIDTH
@@ -366,7 +366,7 @@ Container@PLAYER_WIDGETS:
 							Width: 70
 							Height: 70
 							Background:
-							TooltipText: Options
+							TooltipText: button-top-buttons-options-tooltip
 							TooltipContainer: TOOLTIP_CONTAINER
 							DisableWorldSounds: true
 							VisualHeight: 0
@@ -445,8 +445,8 @@ Container@PLAYER_WIDGETS:
 					X: 26
 					Y: 1
 					TooltipContainer: TOOLTIP_CONTAINER
-					ReadyText: READY
-					HoldText: ON HOLD
+					ReadyText: productionpalette-sidebar-production-palette.ready
+					HoldText: productionpalette-sidebar-production-palette.hold
 					IconSize: 58, 48
 					IconMargin: 2, 10
 					IconSpriteOffset: 0, 0
@@ -476,11 +476,11 @@ Container@PLAYER_WIDGETS:
 				DropDownButton@HPF_OVERLAY_LOCOMOTOR:
 					Width: PARENT_WIDTH
 					Height: 25
-					Text: Select Locomotor
+					Text: dropdownbutton-hpf-overlay-locomotor
 					Font: Regular
 				DropDownButton@HPF_OVERLAY_CHECK:
 					Y: 0 + 35
 					Width: PARENT_WIDTH
 					Height: 25
-					Text: Select BlockedByActor
+					Text: dropdownbutton-hpf-overlay-check
 					Font: Regular

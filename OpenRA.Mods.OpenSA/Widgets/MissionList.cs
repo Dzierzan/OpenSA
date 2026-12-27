@@ -19,6 +19,9 @@ namespace OpenRA.Mods.OpenSA.Widgets
 	// Missions in the order the mission browser lists them.
 	public static class MissionList
 	{
+		[FluentReference]
+		const string LooseMissions = "label-missions-title";
+
 		// A mission played by the local player, not a skirmish, multiplayer game or replay.
 		public static bool IsPlayingMission(World world)
 		{
@@ -63,7 +66,7 @@ namespace OpenRA.Mods.OpenSA.Widgets
 
 					if (previews.Count != 0)
 					{
-						groups.Add((kv.Key, previews));
+						groups.Add((FluentProvider.GetMessage(kv.Key), previews));
 						listed.UnionWith(previews.Select(p => p.Uid));
 					}
 				}
@@ -77,7 +80,7 @@ namespace OpenRA.Mods.OpenSA.Widgets
 				.ToList();
 
 			if (loosePreviews.Count != 0)
-				groups.Add(("Missions", loosePreviews));
+				groups.Add((FluentProvider.GetMessage(LooseMissions), loosePreviews));
 
 			return groups;
 		}

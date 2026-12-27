@@ -18,20 +18,22 @@ namespace OpenRA.Mods.OpenSA.LoadScreens
 {
 	public sealed class RandomImageLoadScreen : RandomSheetLoadScreen
 	{
+		[FluentReference]
+		const string Loading = "loadscreen-loading";
+
 		Vector2 logoPos;
 		Sprite logo;
 
 		Sheet lastSheet;
 		int lastDensity;
 
-		string message = "Loading...";
+		string message;
 
 		public override void Init(Manifest manifest, IReadOnlyFileSystem fileSystem)
 		{
 			base.Init(manifest, fileSystem);
 
-			if (Info.ContainsKey("Text"))
-				message = Info["Text"];
+			message = FluentProvider.GetMessage(Loading);
 		}
 
 		public override void DisplayInner(Renderer r, Sheet s, int density)

@@ -117,35 +117,35 @@ Background@MISSIONBROWSER_PANEL:
 			Y: PARENT_HEIGHT - 45
 			Width: 130
 			Height: 25
-			Text: Watch Intro
+			Text: button-missionbrowser-panel-start-intro-video
 			Font: Bold
 		Button@STOP_BRIEFING_VIDEO_BUTTON:
 			X: 20
 			Y: PARENT_HEIGHT - 45
 			Width: 130
 			Height: 25
-			Text: Stop Intro
+			Text: button-missionbrowser-panel-stop-intro-video
 			Font: Bold
 		Button@START_INFO_VIDEO_BUTTON:
 			X: 160
 			Y: PARENT_HEIGHT - 45
 			Width: 130
 			Height: 25
-			Text: Watch MKS logo
+			Text: button-missionbrowser-panel-start-logo-video
 			Font: Bold
 		Button@STOP_INFO_VIDEO_BUTTON:
 			X: 160
 			Y: PARENT_HEIGHT - 45
 			Width: 130
 			Height: 25
-			Text: Stop MKS logo
+			Text: button-missionbrowser-panel-stop-logo-video
 			Font: Bold
 		Button@INFORMATION_BUTTON:
 			X: PARENT_WIDTH - 140 - 130 - 130
 			Y: PARENT_HEIGHT - 45
 			Width: 120
 			Height: 25
-			Text: Information
+			Text: button-missionbrowser-panel-information
 			Font: Bold
 		Button@STARTGAME_BUTTON:
 			X: PARENT_WIDTH - 140 - 130

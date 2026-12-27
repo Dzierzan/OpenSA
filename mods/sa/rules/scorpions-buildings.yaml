@@ -3,7 +3,7 @@ scorpions_colony:
 	Inherits@2: ^CoreTurret
 	Inherits@3: ^AutoTargetDefaultColony
 	Tooltip:
-		Name: Scorpion Colony
+		Name: actor-scorpions-colony-name
 	Health:
 		HP: 4500
 	Armor:
@@ -90,7 +90,7 @@ scorpions_colony_turret:
 	Inherits@1: ^CoreTurretBuilding
 	Inherits@2: ^AutoTargetDefaultColony
 	Tooltip:
-		Name: Scorpion Turret
+		Name: actor-scorpions-colony-turret-name
 	Health:
 		HP: 2250
 	Building:
@@ -157,7 +157,7 @@ scorpions_colony_turret_small:
 	Inherits@1: ^CoreTurretBuilding
 	Inherits@2: ^AutoTargetDefaultColony
 	Tooltip:
-		Name: Scorpion Turret
+		Name: actor-scorpions-colony-turret-small-name
 	Selectable:
 		Bounds: 1024, 1824, 100, -175
 	Health:

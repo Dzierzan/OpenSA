@@ -1,4 +1,4 @@
-Swarm Assault Campaign:
+mission-group-swarm-assault:
 	001_Colony_Defence
 	002_Defend_Your_Colony
 	003_Take_Neutral_Colony
@@ -100,7 +100,7 @@ Swarm Assault Campaign:
 	099_Super_Colony
 	100_Farewell
 
-OpenSA Originals:
+mission-group-originals:
 	Custom_Mission_Sticks_And_Stones
 	Custom_Mission_Usual_Brawl
 	Custom_Mission_Tough_Enemies

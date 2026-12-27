@@ -3,7 +3,7 @@ beetles_colony:
 	Inherits@2: ^CoreTurret
 	Inherits@3: ^AutoTargetDefaultColony
 	Tooltip:
-		Name: Beetle Colony
+		Name: actor-beetles-colony-name
 	Health:
 		HP: 3500
 	Armor:
@@ -80,7 +80,7 @@ beetles_colony_turret:
 	Inherits@1: ^CoreTurretBuilding
 	Inherits@2: ^AutoTargetDefaultColony
 	Tooltip:
-		Name: Beetle Turret
+		Name: actor-beetles-colony-turret-name
 	Health:
 		HP: 1750
 	Building:

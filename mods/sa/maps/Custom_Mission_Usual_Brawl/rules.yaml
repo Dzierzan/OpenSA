@@ -1,6 +1,6 @@
 World:
 	MissionData:
-		Briefing: Map created by using Swarm Assault random map generator. Mission created by Dzierzan.
+		Briefing: briefing-random-map-by-dzierzan
 		StartVideo: sa|bits/videos/TeamLogoRed.vqa
 		WinVideo: sa|bits/videos/TeamWinRed.vqa
 

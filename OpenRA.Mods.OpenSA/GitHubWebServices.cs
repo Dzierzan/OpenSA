@@ -33,6 +33,9 @@ namespace OpenRA.Mods.OpenSA
 
 	public class GitHubWebServices : IGlobalModData
 	{
+		[FluentReference("version")]
+		const string Release = "label-news-release";
+
 		public readonly string LatestRelease = "https://api.github.com/repos/Dzierzan/OpenSA/releases/latest";
 		public readonly string GameNewsFileName = "news.json";
 
@@ -102,7 +105,7 @@ namespace OpenRA.Mods.OpenSA
 
 						var newsItem = new NewsItem
 						{
-							Title = $"Release {tagname}",
+							Title = FluentProvider.GetMessage(Release, "version", tagname),
 							Author = "Dzierzan",
 							DateTime = publishingDate,
 							Content = body

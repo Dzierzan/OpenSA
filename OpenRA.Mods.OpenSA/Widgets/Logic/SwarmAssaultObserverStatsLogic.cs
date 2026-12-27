@@ -29,6 +29,30 @@ namespace OpenRA.Mods.OpenSA.Widgets.Logic
 	[ChromeLogicArgsHotkeys("StatisticsBasicKey", "StatisticsEconomyKey", "StatisticsProductionKey", "StatisticsCombatKey", "StatisticsArmyKey")]
 	public class SwarmAssaultObserverStatsLogic : ChromeLogic
 	{
+		[FluentReference]
+		const string InformationNone = "options-observer-stats.none";
+
+		[FluentReference]
+		const string Basic = "options-observer-stats.basic";
+
+		[FluentReference]
+		const string Economy = "options-observer-stats.economy";
+
+		[FluentReference]
+		const string Production = "options-observer-stats.production";
+
+		[FluentReference]
+		const string Combat = "options-observer-stats.combat";
+
+		[FluentReference]
+		const string Army = "options-observer-stats.army";
+
+		[FluentReference("team")]
+		const string TeamNumber = "label-team-name";
+
+		[FluentReference]
+		const string NoTeam = "label-no-team";
+
 		readonly ContainerWidget basicStatsHeaders;
 		readonly ContainerWidget economyStatsHeaders;
 		readonly ContainerWidget productionStatsHeaders;
@@ -98,6 +122,7 @@ namespace OpenRA.Mods.OpenSA.Widgets.Logic
 			var statsDropDown = widget.Get<DropDownButtonWidget>("STATS_DROPDOWN");
 			StatsDropDownOption CreateStatsOption(string title, ObserverStatsPanel panel, ScrollItemWidget template, Action a)
 			{
+				title = FluentProvider.GetMessage(title);
 				return new StatsDropDownOption
 				{
 					Title = title,
@@ -117,25 +142,26 @@ namespace OpenRA.Mods.OpenSA.Widgets.Logic
 				};
 			}
 
+			var informationNone = FluentProvider.GetMessage(InformationNone);
 			var statsDropDownOptions = new StatsDropDownOption[]
 			{
 				new()
 				{
-					Title = "Information: None",
+					Title = informationNone,
 					IsSelected = () => activePanel == ObserverStatsPanel.None,
 					OnClick = () =>
 					{
-						statsDropDown.GetText = () => "Information: None";
+						statsDropDown.GetText = () => informationNone;
 						playerStatsPanel.Visible = false;
 						ClearStats();
 						activePanel = ObserverStatsPanel.None;
 					}
 				},
-				CreateStatsOption("Basic", ObserverStatsPanel.Basic, basicPlayerTemplate, () => DisplayStats(BasicStats)),
-				CreateStatsOption("Economy", ObserverStatsPanel.Economy, economyPlayerTemplate, () => DisplayStats(EconomyStats)),
-				CreateStatsOption("Production", ObserverStatsPanel.Production, productionPlayerTemplate, () => DisplayStats(ProductionStats)),
-				CreateStatsOption("Combat", ObserverStatsPanel.Combat, combatPlayerTemplate, () => DisplayStats(CombatStats)),
-				CreateStatsOption("Army", ObserverStatsPanel.Army, armyPlayerTemplate, () => DisplayStats(ArmyStats)),
+				CreateStatsOption(Basic, ObserverStatsPanel.Basic, basicPlayerTemplate, () => DisplayStats(BasicStats)),
+				CreateStatsOption(Economy, ObserverStatsPanel.Economy, economyPlayerTemplate, () => DisplayStats(EconomyStats)),
+				CreateStatsOption(Production, ObserverStatsPanel.Production, productionPlayerTemplate, () => DisplayStats(ProductionStats)),
+				CreateStatsOption(Combat, ObserverStatsPanel.Combat, combatPlayerTemplate, () => DisplayStats(CombatStats)),
+				CreateStatsOption(Army, ObserverStatsPanel.Army, armyPlayerTemplate, () => DisplayStats(ArmyStats)),
 			};
 
 			ScrollItemWidget SetupItem(StatsDropDownOption option, ScrollItemWidget template)
@@ -193,7 +219,7 @@ namespace OpenRA.Mods.OpenSA.Widgets.Logic
 					tt.IgnoreMouseOver = true;
 
 					var teamLabel = tt.Get<LabelWidget>("TEAM");
-					var teamText = team.Key == 0 ? "No Team" : "Team " + team.Key;
+					var teamText = team.Key == 0 ? FluentProvider.GetMessage(NoTeam) : FluentProvider.GetMessage(TeamNumber, "team", team.Key);
 					teamLabel.GetText = () => teamText;
 					tt.Bounds.Width = teamLabel.Bounds.Width = Game.Renderer.Fonts[tt.Font].Measure(tt.Get<LabelWidget>("TEAM").GetText()).X;
 
@@ -404,19 +430,14 @@ namespace OpenRA.Mods.OpenSA.Widgets.Logic
 			var client = player.World.LobbyInfo.ClientWithIndex(player.ClientIndex);
 			var playerName = template.Get<LabelWidget>("PLAYER");
 			var playerNameFont = Game.Renderer.Fonts[playerName.Font];
-			var suffixLength = new CachedTransform<string, int>(s => playerNameFont.Measure(s).X);
-			var name = new CachedTransform<(string Name, int Width), string>(c =>
-				WidgetUtils.TruncateText(c.Name, playerName.Bounds.Width - c.Width, playerNameFont));
-
-			playerName.GetText = () =>
+			var name = new CachedTransform<(WinState WinState, Session.ClientState ClientState), string>(c =>
 			{
-				var suffix = player.WinState == WinState.Undefined ? "" : " (" + player.WinState + ")";
-				if (client != null && client.State == Session.ClientState.Disconnected)
-					suffix = " (Gone)";
+				var suffix = WidgetUtils.WithSuffix("", c.WinState, c.ClientState);
+				var width = playerName.Bounds.Width - playerNameFont.Measure(suffix).X;
+				return WidgetUtils.TruncateText(player.ResolvedPlayerName, width, playerNameFont) + suffix;
+			});
 
-				var sl = suffixLength.Update(suffix);
-				return name.Update((player.PlayerName, sl)) + suffix;
-			};
+			playerName.GetText = () => name.Update((player.WinState, client?.State ?? Session.ClientState.Ready));
 
 			playerName.GetColor = () => player.Color;
 		}

@@ -1,7 +1,7 @@
 beetles_light:
 	Inherits: ^BeetlesUnit
 	Tooltip:
-		Name: Lady Bug
+		Name: actor-beetles-light.name
 	BotSquadStrength:
 		Strength: 10
 	Health:
@@ -10,7 +10,7 @@ beetles_light:
 		Speed: 85
 	Buildable:
 		BuildDuration: 200
-		Description: Attacks with heavy machine gun.\nClose range unit.
+		Description: actor-beetles-light.description
 	Armament:
 		Weapon: beetles_light
 		PauseOnCondition: paralyzed
@@ -23,7 +23,7 @@ beetles_light:
 beetles_medium:
 	Inherits: ^BeetlesUnit
 	Tooltip:
-		Name: Shrapnel
+		Name: actor-beetles-medium.name
 	BotSquadStrength:
 		Strength: 9
 	Health:
@@ -32,7 +32,7 @@ beetles_medium:
 		Speed: 77
 	Buildable:
 		BuildDuration: 450
-		Description: Shoots shranpel around itself.\nClose range unit.
+		Description: actor-beetles-medium.description
 	CustomAttackFrontal:
 		Armaments: primary, secondary, 3rd, 4th, 5th, 6th, 7th, 8th
 		FacingTolerance: 0
@@ -77,7 +77,7 @@ beetles_medium:
 beetles_heavy:
 	Inherits: ^BeetlesUnit
 	Tooltip:
-		Name: Cannon
+		Name: actor-beetles-heavy.name
 	BotSquadStrength:
 		Strength: 11
 	Health:
@@ -86,7 +86,7 @@ beetles_heavy:
 		Speed: 51
 	Buildable:
 		BuildDuration: 700
-		Description: Long range heavy artillery attack.\nLong range unit.
+		Description: actor-beetles-heavy.description
 	RevealsShroud:
 		Range: 14c0
 	Armament:

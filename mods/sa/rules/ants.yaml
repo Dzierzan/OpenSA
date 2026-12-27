@@ -1,8 +1,8 @@
 World:
 	Faction@Ants:
-		Name: Ants
+		Name: faction-ants.name
 		InternalName: ants
-		Description: Specialization: -25% breeding time for ant units.
+		Description: faction-ants.description
 	StartingUnits@Ants:
 		Class: none
 		ClassName: options-starting-units.colony

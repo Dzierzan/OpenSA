@@ -2,7 +2,7 @@ ants_colony:
 	Inherits@1: ^CoreBuilding
 	Inherits@2: ^AutoTargetDefaultColony
 	Tooltip:
-		Name: Ant Colony
+		Name: actor-ants-colony-name
 	Health:
 		HP: 2500
 	Armor:
@@ -130,7 +130,7 @@ ants_colony_turret:
 	Inherits@1: ^CoreTurretBuilding
 	Inherits@2: ^AutoTargetDefaultColony
 	Tooltip:
-		Name: Ant Turret
+		Name: actor-ants-colony-turret-name
 	Health:
 		HP: 1250
 	Building:

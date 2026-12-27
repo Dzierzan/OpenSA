@@ -1,5 +1,5 @@
 General:
-	Name: Candyland
+	Name: tileset-candyland-name
 	Id: CANDY
 	EditorTemplateOrder: Terrain
 	IgnoreTileSpriteOffsets: True

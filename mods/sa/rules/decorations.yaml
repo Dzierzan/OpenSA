@@ -7,7 +7,7 @@ plant_flower:
 	WithRandomSpriteBody:
 		Images: plant_flower_1, plant_flower_2, plant_flower_3
 	EditorOnlyTooltip:
-		Name: Normal tileset plant.
+		Name: meta-decoration-normal-name
 
 plant_broad_leaf_grass:
 	Inherits: ^CoreDecoration
@@ -16,7 +16,7 @@ plant_broad_leaf_grass:
 	WithRandomSpriteBody:
 		Images: plant_broad_leaf_grass_1, plant_broad_leaf_grass_2, plant_broad_leaf_grass_3
 	EditorOnlyTooltip:
-		Name: Normal tileset plant.
+		Name: meta-decoration-normal-name
 
 plant_brown_mushroom:
 	Inherits: ^CoreDecoration
@@ -25,7 +25,7 @@ plant_brown_mushroom:
 	WithRandomSpriteBody:
 		Images: plant_brown_mushroom_1, plant_brown_mushroom_2, plant_brown_mushroom_3
 	EditorOnlyTooltip:
-		Name: Normal tileset plant.
+		Name: meta-decoration-normal-name
 
 plant_toad_stool:
 	Inherits: ^CoreDecoration
@@ -34,7 +34,7 @@ plant_toad_stool:
 	WithRandomSpriteBody:
 		Images: plant_toad_stool_1, plant_toad_stool_2, plant_toad_stool_3
 	EditorOnlyTooltip:
-		Name: Normal tileset plant.
+		Name: meta-decoration-normal-name
 
 plant_desert_grass:
 	Inherits: ^CoreDecoration
@@ -43,7 +43,7 @@ plant_desert_grass:
 	WithRandomSpriteBody:
 		Images: plant_desert_grass_1, plant_desert_grass_2, plant_desert_grass_3
 	EditorOnlyTooltip:
-		Name: Desert tileset plant.
+		Name: meta-decoration-desert-name
 
 plant_serata:
 	Inherits: ^CoreDecoration
@@ -52,7 +52,7 @@ plant_serata:
 	WithRandomSpriteBody:
 		Images: plant_serata_1, plant_serata_2, plant_serata_3
 	EditorOnlyTooltip:
-		Name: Desert tileset plant.
+		Name: meta-decoration-desert-name
 
 plant_desert_flower:
 	Inherits: ^CoreDecoration
@@ -63,7 +63,7 @@ plant_desert_flower:
 	WithRandomSpriteBody:
 		Images: plant_desert_flower_1, plant_desert_flower_2, plant_desert_flower_3
 	EditorOnlyTooltip:
-		Name: Desert tileset plant.
+		Name: meta-decoration-desert-name
 
 plant_gumnut:
 	Inherits: ^CoreDecoration
@@ -72,7 +72,7 @@ plant_gumnut:
 	WithRandomSpriteBody:
 		Images: plant_gumnut_1, plant_gumnut_2, plant_gumnut_3
 	EditorOnlyTooltip:
-		Name: Desert tileset plant.
+		Name: meta-decoration-desert-name
 
 plant_clover:
 	Inherits: ^CoreDecoration
@@ -81,7 +81,7 @@ plant_clover:
 	WithRandomSpriteBody:
 		Images: plant_clover_1, plant_clover_2, plant_clover_3
 	EditorOnlyTooltip:
-		Name: Swamp tileset plant.
+		Name: meta-decoration-swamp-name
 
 plant_moon_mushroom:
 	Inherits: ^CoreDecoration
@@ -90,7 +90,7 @@ plant_moon_mushroom:
 	WithRandomSpriteBody:
 		Images: plant_moon_mushroom_1, plant_moon_mushroom_2, plant_moon_mushroom_3
 	EditorOnlyTooltip:
-		Name: Swamp tileset plant.
+		Name: meta-decoration-swamp-name
 
 plant_cherry_flower:
 	Inherits: ^CoreDecoration
@@ -101,7 +101,7 @@ plant_cherry_flower:
 	WithRandomSpriteBody:
 		Images: plant_cherry_flower_1, plant_cherry_flower_2, plant_cherry_flower_3
 	EditorOnlyTooltip:
-		Name: Swamp tileset plant.
+		Name: meta-decoration-swamp-name
 
 plant_moon_flower:
 	Inherits: ^CoreDecoration
@@ -110,7 +110,7 @@ plant_moon_flower:
 	WithRandomSpriteBody:
 		Images: plant_moon_flower_1, plant_moon_flower_2, plant_moon_flower_3
 	EditorOnlyTooltip:
-		Name: Swamp tileset plant.
+		Name: meta-decoration-swamp-name
 
 plant_smarty:
 	Inherits: ^CoreDecoration
@@ -121,7 +121,7 @@ plant_smarty:
 	WithRandomSpriteBody:
 		Images: plant_smarty_1, plant_smarty_2, plant_smarty_3
 	EditorOnlyTooltip:
-		Name: Candyland tileset plant.
+		Name: meta-decoration-candyland-name
 
 plant_jelly_bean:
 	Inherits: ^CoreDecoration
@@ -130,7 +130,7 @@ plant_jelly_bean:
 	WithRandomSpriteBody:
 		Images: plant_jelly_bean_1, plant_jelly_bean_2, plant_jelly_bean_3
 	EditorOnlyTooltip:
-		Name: Candyland tileset plant.
+		Name: meta-decoration-candyland-name
 
 plant_jaffa:
 	Inherits: ^CoreDecoration
@@ -139,7 +139,7 @@ plant_jaffa:
 	WithRandomSpriteBody:
 		Images: plant_jaffa_1, plant_jaffa_2, plant_jaffa_3
 	EditorOnlyTooltip:
-		Name: Candyland tileset plant.
+		Name: meta-decoration-candyland-name
 
 plant_choc_chip:
 	Inherits: ^CoreDecoration
@@ -150,4 +150,4 @@ plant_choc_chip:
 	WithRandomSpriteBody:
 		Images: plant_choc_chip_1, plant_choc_chip_2, plant_choc_chip_3
 	EditorOnlyTooltip:
-		Name: Candyland tileset plant.
+		Name: meta-decoration-candyland-name

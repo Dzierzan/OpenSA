@@ -1,18 +1,18 @@
 Player:
 	ModularBot@AntsAI:
-		Name: Ants AI
+		Name: bot-ants-ai
 		Type: ants-ai
 	ModularBot@BeetlesAI:
-		Name: Beetles AI
+		Name: bot-beetles-ai
 		Type: beetles-ai
 	ModularBot@WaspsAI:
-		Name: Wasps AI
+		Name: bot-wasps-ai
 		Type: wasps-ai
 	ModularBot@SpidersAI:
-		Name: Spiders AI
+		Name: bot-spiders-ai
 		Type: spiders-ai
 	ModularBot@ScorpionsAI:
-		Name: Scorpions AI
+		Name: bot-scorpions-ai
 		Type: scorpions-ai
 	GrantConditionOnBotOwner@AntsAI:
 		Condition: enable-ants-ai

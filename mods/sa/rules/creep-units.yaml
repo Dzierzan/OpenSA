@@ -1,7 +1,7 @@
 ant_bull_pirate:
 	Inherits: ^CoreNeutralUnit
 	Tooltip:
-		Name: Bull Ant
+		Name: actor-ant-bull-pirate-name
 	Health:
 		HP: 200
 	Mobile:
@@ -22,7 +22,7 @@ ant_bull_pirate:
 ants_grenadier_pirate:
 	Inherits: ^CoreNeutralUnit
 	Tooltip:
-		Name: Pirate Grenadier
+		Name: actor-ants-grenadier-pirate-name
 	Health:
 		HP: 160
 	Mobile:
@@ -55,7 +55,7 @@ ants_flying_machine_pilot:
 ants_bazooka_pirate:
 	Inherits: ^CoreNeutralUnit
 	Tooltip:
-		Name: Pirate Bazooka
+		Name: actor-ants-bazooka-pirate-name
 	Health:
 		HP: 280
 	Mobile:
@@ -79,7 +79,7 @@ ants_bazooka_pirate:
 ants_mortar_pirate:
 	Inherits: ^CoreNeutralUnit
 	Tooltip:
-		Name: Pirate Mortar
+		Name: actor-ants-mortar-pirate-name
 	Health:
 		HP: 280
 	Mobile:
@@ -107,7 +107,7 @@ ants_mortar_pirate:
 dragonfly:
 	Inherits: ^CoreCreepFlyer
 	Tooltip:
-		Name: Dragonfly
+		Name: actor-dragonfly-name
 	Health:
 		HP: 1200
 	Aircraft:
@@ -145,7 +145,7 @@ dragonfly:
 fly:
 	Inherits: ^CoreCreepFlyer
 	Tooltip:
-		Name: Desert Fly
+		Name: actor-fly-name
 	Health:
 		HP: 600
 	Aircraft:
@@ -161,7 +161,7 @@ fly:
 moth:
 	Inherits: ^CoreCreepFlyer
 	Tooltip:
-		Name: Spawn Moth
+		Name: actor-moth-name
 	Health:
 		HP: 600
 	Aircraft:
@@ -177,7 +177,7 @@ moth:
 flying_machine:
 	Inherits: ^CoreCreepFlyer
 	Tooltip:
-		Name: Flying Machine
+		Name: actor-flying-machine-name
 	Health:
 		HP: 500
 	Aircraft:

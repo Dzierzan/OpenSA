@@ -1,7 +1,7 @@
 ants_light:
 	Inherits: ^AntsUnit
 	Tooltip:
-		Name: Soldier
+		Name: actor-ants-light.name
 	BotSquadStrength:
 		Strength: 2
 	Health:
@@ -10,7 +10,7 @@ ants_light:
 		Speed: 102
 	Buildable:
 		BuildDuration: 100
-		Description: Body crunching bite attack.\nMelee unit.\nCannot harm colonies or creep flyers.
+		Description: actor-ants-light.description
 	Armament:
 		Weapon: ants_light
 		PauseOnCondition: paralyzed
@@ -22,7 +22,7 @@ ants_light:
 ants_medium:
 	Inherits: ^AntsUnit
 	Tooltip:
-		Name: Grenadier
+		Name: actor-ants-medium.name
 	BotSquadStrength:
 		Strength: 4
 	Health:
@@ -31,7 +31,7 @@ ants_medium:
 		Speed: 85
 	Buildable:
 		BuildDuration: 200
-		Description: Throws grenades.\nClose range unit.
+		Description: actor-ants-medium.description
 	Armament:
 		Weapon: ants_medium
 		FireDelay: 10
@@ -46,7 +46,7 @@ ants_medium:
 ants_heavy:
 	Inherits: ^AntsUnit
 	Tooltip:
-		Name: Bazooka
+		Name: actor-ants-heavy.name
 	BotSquadStrength:
 		Strength: 6
 	Health:
@@ -55,7 +55,7 @@ ants_heavy:
 		Speed: 68
 	Buildable:
 		BuildDuration: 350
-		Description: Shoots heavy rockets.\nMedium/long range unit.
+		Description: actor-ants-heavy.description
 	Armament:
 		Weapon: ants_heavy
 		FireDelay: 9

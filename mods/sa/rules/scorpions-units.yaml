@@ -1,7 +1,7 @@
 scorpions_light:
 	Inherits: ^ScorpionsUnit
 	Tooltip:
-		Name: Savage
+		Name: actor-scorpions-light.name
 	BotSquadStrength:
 		Strength: 6
 	Health:
@@ -10,7 +10,7 @@ scorpions_light:
 		Speed: 94
 	Buildable:
 		BuildDuration: 250
-		Description: Stings with a sting.\nMelee unit.\nCannot harm colonies or creep flyers.
+		Description: actor-scorpions-light.description
 	Armament:
 		Weapon: scorpions_light
 		PauseOnCondition: paralyzed
@@ -22,7 +22,7 @@ scorpions_light:
 scorpions_medium:
 	Inherits: ^ScorpionsUnit
 	Tooltip:
-		Name: Spear Gun
+		Name: actor-scorpions-medium.name
 	BotSquadStrength:
 		Strength: 10
 	Health:
@@ -31,7 +31,7 @@ scorpions_medium:
 		Speed: 77
 	Buildable:
 		BuildDuration: 500
-		Description: Long range harpoon attack.\nLong range unit.
+		Description: actor-scorpions-medium.description
 	RevealsShroud:
 		Range: 15c0
 	Armament:
@@ -48,7 +48,7 @@ scorpions_medium:
 scorpions_heavy:
 	Inherits: ^ScorpionsUnit
 	Tooltip:
-		Name: Ninja
+		Name: actor-scorpions-heavy.name
 	BotSquadStrength:
 		Strength: 18
 	Health:
@@ -57,7 +57,7 @@ scorpions_heavy:
 		Speed: 102
 	Buildable:
 		BuildDuration: 750
-		Description: Fires long range ninja stars at target.\nLong range unit.
+		Description: actor-scorpions-heavy.description
 	RevealsShroud:
 		Range: 12c0
 	Armament:

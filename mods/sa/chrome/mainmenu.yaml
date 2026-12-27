@@ -44,7 +44,7 @@ Container@MAINMENU:
 							Y: 22
 							Width: 200
 							Height: 30
-							Text: OpenSA
+							Text: mod-title
 							Align: Center
 							Font: Bold
 						Button@SINGLEPLAYER_BUTTON:
@@ -246,7 +246,7 @@ Container@MAINMENU:
 					Y: 15
 					Width: 400
 					Height: 25
-					Text: Insect News
+					Text: dropdownbutton-sa-news-bg-button
 					Font: Bold
 		Container@UPDATE_NOTICE:
 			X: (WINDOW_WIDTH - WIDTH) / 2
@@ -258,14 +258,14 @@ Container@MAINMENU:
 					Height: 25
 					Align: Center
 					Shadow: true
-					Text: You are running an outdated version of OpenSA.
+					Text: label-sa-update-notice-a
 				Label@B:
 					Y: 20
 					Width: PARENT_WIDTH
 					Height: 25
 					Align: Center
 					Shadow: true
-					Text: Download the latest version from www.github.com
+					Text: label-sa-update-notice-b
 		Container@PLAYER_PROFILE_CONTAINER:
 			Logic: LoadLocalPlayerProfileLogic
 			X: 25

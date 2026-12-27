@@ -18,11 +18,13 @@ namespace OpenRA.Mods.OpenSA.Traits.World
 	[Desc("Controls the 'Plants' checkbox in the lobby options.")]
 	public class PlantCreepsInfo : TraitInfo, ILobbyOptions
 	{
+		[FluentReference]
 		[Desc("Descriptive label for the plants checkbox in the lobby.")]
-		public readonly string CheckboxLabel = "Plants";
+		public readonly string CheckboxLabel = "checkbox-creep-plants.label";
 
+		[FluentReference]
 		[Desc("Tooltip description for the plants checkbox in the lobby.")]
-		public readonly string CheckboxDescription = "Random plants occur and attack the player.";
+		public readonly string CheckboxDescription = "checkbox-creep-plants.description";
 
 		[Desc("Default value of the plant checkbox in the lobby.")]
 		public readonly bool CheckboxEnabled = true;

@@ -18,11 +18,13 @@ namespace OpenRA.Mods.OpenSA.Traits.World
 	[Desc("Controls the 'Flyer' checkbox in the lobby options.")]
 	public class FlyerCreepsInfo : TraitInfo, ILobbyOptions
 	{
+		[FluentReference]
 		[Desc("Descriptive label for the plants checkbox in the lobby.")]
-		public readonly string CheckboxLabel = "Flyers";
+		public readonly string CheckboxLabel = "checkbox-creep-flyers.label";
 
+		[FluentReference]
 		[Desc("Tooltip description for the flyer checkbox in the lobby.")]
-		public readonly string CheckboxDescription = "Random flyers occur and drop bombs.";
+		public readonly string CheckboxDescription = "checkbox-creep-flyers.description";
 
 		[Desc("Default value of the flyer checkbox in the lobby.")]
 		public readonly bool CheckboxEnabled = true;

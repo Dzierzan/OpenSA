@@ -51,6 +51,12 @@ namespace OpenRA.Mods.OpenSA.Widgets.Logic
 		[FluentReference]
 		const string NotAvailable = "label-not-available";
 
+		[FluentReference]
+		const string Options = "button-missionbrowser-panel-mission-options";
+
+		[FluentReference]
+		const string Information = "button-missionbrowser-panel-information";
+
 		// Listed first, in this order; other options follow by DisplayOrder.
 		static readonly string[] DropdownOrder = ["difficulty", "gamespeed", "timelimit"];
 		static readonly string[] CheckboxOrder = ["explored", "cheats", "fog"];
@@ -129,7 +135,9 @@ namespace OpenRA.Mods.OpenSA.Widgets.Logic
 
 			var informationButton = widget.Get<ButtonWidget>("INFORMATION_BUTTON");
 			informationButton.IsVisible = () => hasBriefing && playingVideo == PlayingVideo.None;
-			informationButton.GetText = () => showBriefing ? "Options" : "Information";
+			var optionsText = FluentProvider.GetMessage(Options);
+			var informationText = FluentProvider.GetMessage(Information);
+			informationButton.GetText = () => showBriefing ? optionsText : informationText;
 			informationButton.OnClick = () =>
 			{
 				showBriefing = !showBriefing;

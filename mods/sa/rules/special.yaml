@@ -28,7 +28,7 @@
 		Offset: -200, 400, 0
 		ZOffset: -600
 	EditorOnlyTooltip:
-		Name: Special debug unit.
+		Name: meta-specialunit-name
 
 	ProductionTimeMultiplier@ProductionBooster_1:
 		Prerequisites: multiplier1
@@ -128,7 +128,7 @@
 slapfighter:
 	Inherits: ^SpecialUnit
 	Tooltip:
-		Name: Slapfight Fighter
+		Name: actor-slapfighter-name
 	Armament:
 		Name: primary
 		Weapon: slapfighter
@@ -138,7 +138,7 @@ slapfighter:
 spacefighter:
 	Inherits: ^SpecialUnit
 	Tooltip:
-		Name: Spacefighter
+		Name: actor-spacefighter-name
 	Armament:
 		Weapon: spacefigher
 		LocalOffset: 150,450,0,   150,-450,0
@@ -160,9 +160,9 @@ productionbooster:
 	Inherits: ^CoreBuilding
 	AppearsOnRadar:
 	Tooltip:
-		Name: Production Booster
+		Name: actor-productionbooster.name
 	EditorOnlyTooltip:
-		Name: Production Booster. Increases unit production in all team colonies by 10%.
+		Name: actor-productionbooster.editor-name
 	Health:
 		HP: 3000
 	Selectable:
@@ -202,7 +202,7 @@ productionbooster:
 defeated_productionbooster:
 	Inherits: ^CoreUnclaimedBuilding
 	Tooltip:
-		Name: Defeated Production Booster
+		Name: actor-defeated-productionbooster-name
 	Health:
 		HP: 75000
 	Selectable:
@@ -240,9 +240,9 @@ firepowerbooster:
 	Inherits: ^CoreBuilding
 	AppearsOnRadar:
 	Tooltip:
-		Name: Firepower Booster
+		Name: actor-firepowerbooster.name
 	EditorOnlyTooltip:
-		Name: Firepower Booster. Increases firepower of all team units by 10%.
+		Name: actor-firepowerbooster.editor-name
 	Health:
 		HP: 3000
 	Selectable:
@@ -282,7 +282,7 @@ firepowerbooster:
 defeated_firepowerbooster:
 	Inherits: ^CoreUnclaimedBuilding
 	Tooltip:
-		Name: Defeated Damage Booster
+		Name: actor-defeated-firepowerbooster-name
 	Health:
 		HP: 75000
 	Selectable:
@@ -320,7 +320,7 @@ tesla_coil_turret:
 	Inherits@1: ^CoreTurretBuilding
 	Inherits@2: ^AutoTargetDefaultColony
 	Tooltip:
-		Name: Tesla Coil Turret
+		Name: actor-tesla-coil-turret-name
 	Selectable:
 		Bounds: 1024, 1524, 225, -175
 	Health:
@@ -354,7 +354,7 @@ tesla_coil_turret:
 defeated_tesla_coil_turret:
 	Inherits: ^CoreUnclaimedTurretBuilding
 	Tooltip:
-		Name: Defeated Tesla Coil Turret
+		Name: actor-defeated-tesla-coil-turret-name
 	Building:
 		Dimensions: 1,1
 		Footprint: x

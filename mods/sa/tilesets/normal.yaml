@@ -1,5 +1,5 @@
 General:
-	Name: Normal
+	Name: tileset-normal-name
 	Id: NORMAL
 	EditorTemplateOrder: Terrain
 	IgnoreTileSpriteOffsets: True

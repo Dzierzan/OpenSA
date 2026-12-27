@@ -1,7 +1,7 @@
 spiders_light:
 	Inherits: ^SpidersUnit
 	Tooltip:
-		Name: Black widow
+		Name: actor-spiders-light.name
 	BotSquadStrength:
 		Strength: 5
 	Health:
@@ -10,7 +10,7 @@ spiders_light:
 		Speed: 137
 	Buildable:
 		BuildDuration: 200
-		Description: Body crunching bite attack.\nMelee unit.\nCannot harm colonies or creep flyers.
+		Description: actor-spiders-light.description
 	Armament:
 		Weapon: spiders_light
 		PauseOnCondition: paralyzed
@@ -22,7 +22,7 @@ spiders_light:
 spiders_medium:
 	Inherits: ^SpidersUnit
 	Tooltip:
-		Name: Sniper
+		Name: actor-spiders-medium.name
 	BotSquadStrength:
 		Strength: 10
 	Health:
@@ -31,7 +31,7 @@ spiders_medium:
 		Speed: 85
 	Buildable:
 		BuildDuration: 450
-		Description: Long range deadly sniper attack.\nLong range unit.
+		Description: actor-spiders-medium.description
 	RevealsShroud:
 		Range: 14c0
 	Armament:
@@ -46,7 +46,7 @@ spiders_medium:
 spiders_heavy:
 	Inherits: ^SpidersUnit
 	Tooltip:
-		Name: Missile
+		Name: actor-spiders-heavy.name
 	BotSquadStrength:
 		Strength: 17
 	Health:
@@ -55,7 +55,7 @@ spiders_heavy:
 		Speed: 85
 	Buildable:
 		BuildDuration: 550
-		Description: Fires long range cruise missiles.\nLong range unit.
+		Description: actor-spiders-heavy.description
 	RevealsShroud:
 		Range: 18c0
 	Armament:

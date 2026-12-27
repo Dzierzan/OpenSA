@@ -1,12 +1,12 @@
 Player:
 	ModularBot@EasyAI:
-		Name: Easy AI
+		Name: bot-easy-ai
 		Type: easy
 	ModularBot@MediumAI:
-		Name: Medium AI
+		Name: bot-medium-ai
 		Type: medium
 	ModularBot@HardAI:
-		Name: Hard AI
+		Name: bot-hard-ai
 		Type: hard
 	GrantConditionOnBotOwner@EasyAI:
 		Condition: enable-easy-ai

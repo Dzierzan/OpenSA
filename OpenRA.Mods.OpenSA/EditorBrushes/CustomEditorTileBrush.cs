@@ -175,6 +175,9 @@ namespace OpenRA.Mods.OpenSA.EditorBrushes
 
 	sealed class CustomPaintTileEditorAction : IEditorAction
 	{
+		[FluentReference("id")]
+		const string AddedTile = "notification-added-tile";
+
 		public string Text { get; }
 
 		readonly ushort template;
@@ -192,7 +195,7 @@ namespace OpenRA.Mods.OpenSA.EditorBrushes
 
 			var terrainInfo = (ITemplatedTerrainInfo)map.Rules.TerrainInfo;
 			terrainTemplate = terrainInfo.Templates[template];
-			Text = $"Added tile {terrainTemplate.Id}";
+			Text = FluentProvider.GetMessage(AddedTile, "id", terrainTemplate.Id);
 		}
 
 		public void Execute()
@@ -244,6 +247,9 @@ namespace OpenRA.Mods.OpenSA.EditorBrushes
 
 	sealed class CustomFloodFillEditorAction : IEditorAction
 	{
+		[FluentReference("id")]
+		const string FilledTile = "notification-filled-tile";
+
 		public string Text { get; }
 
 		readonly ushort template;
@@ -261,7 +267,7 @@ namespace OpenRA.Mods.OpenSA.EditorBrushes
 
 			var terrainInfo = (ITemplatedTerrainInfo)map.Rules.TerrainInfo;
 			terrainTemplate = terrainInfo.Templates[template];
-			Text = $"Filled with tile {terrainTemplate.Id}";
+			Text = FluentProvider.GetMessage(FilledTile, "id", terrainTemplate.Id);
 		}
 
 		public void Execute()

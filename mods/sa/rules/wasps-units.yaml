@@ -1,7 +1,7 @@
 wasps_light:
 	Inherits: ^WaspsUnit
 	Tooltip:
-		Name: Assault
+		Name: actor-wasps-light.name
 	BotSquadStrength:
 		Strength: 12
 	Health:
@@ -10,7 +10,7 @@ wasps_light:
 		Speed: 188
 	Buildable:
 		BuildDuration: 250
-		Description: Fast moving wasp with light machine gun.\nMedium range unit.
+		Description: actor-wasps-light.description
 	Armament:
 		Weapon: wasps_light
 		LocalOffset: 500,0,0
@@ -23,7 +23,7 @@ wasps_light:
 wasps_medium:
 	Inherits: ^WaspsUnit
 	Tooltip:
-		Name: Parasite
+		Name: actor-wasps-medium.name
 	BotSquadStrength:
 		Strength: 6
 	Health:
@@ -32,7 +32,7 @@ wasps_medium:
 		Speed: 128
 	Buildable:
 		BuildDuration: 350
-		Description: Shoots arrows which paralyze units.\nLong range unit.\nCannot target colonies, plants or other wasp units.
+		Description: actor-wasps-medium.description
 	RevealsShroud:
 		Range: 15c0
 	Armament:
@@ -52,7 +52,7 @@ wasps_medium:
 wasps_heavy:
 	Inherits: ^WaspsUnit
 	Tooltip:
-		Name: Sonic
+		Name: actor-wasps-heavy.name
 	BotSquadStrength:
 		Strength: 23
 	Health:
@@ -61,7 +61,7 @@ wasps_heavy:
 		Speed: 154
 	Buildable:
 		BuildDuration: 550
-		Description: Shoots rapid sonic beams.\nMedium range unit.
+		Description: actor-wasps-heavy.description
 	Armament:
 		Weapon: wasps_heavy
 		LocalOffset: 1000,0,0

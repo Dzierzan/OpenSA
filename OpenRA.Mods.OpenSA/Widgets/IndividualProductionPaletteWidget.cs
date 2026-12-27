@@ -77,8 +77,10 @@ namespace OpenRA.Mods.OpenSA.Widgets
 
 		public readonly bool DrawTime = true;
 
+		[FluentReference]
 		public readonly string ReadyText = "";
 
+		[FluentReference]
 		public readonly string HoldText = "";
 
 		public readonly string InfiniteSymbol = "\u221E";

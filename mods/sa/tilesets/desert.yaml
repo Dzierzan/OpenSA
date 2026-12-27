@@ -1,5 +1,5 @@
 General:
-	Name: Desert
+	Name: tileset-desert-name
 	Id: DESERT
 	EditorTemplateOrder: Terrain
 	IgnoreTileSpriteOffsets: True

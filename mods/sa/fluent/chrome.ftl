@@ -2,6 +2,9 @@
 mod-title = OpenSA
 mod-windowtitle = OpenSA
 
+## RandomImageLoadScreen
+loadscreen-loading = Loading...
+
 ## settings.yaml
 button-panel-accessibility = Accessibility
 
@@ -118,3 +121,32 @@ button-sa-stance-bar-holdfire =
     Set the selected units to Hold Fire stance:
      - Units will not fire upon enemies
      - Units will not move or pursue enemies
+
+## ingame-observer.yaml
+button-observer-widgets-options = Options (Esc)
+label-economy-stats-colonies-header = Colonies
+label-combat-stats-killed-header = Killed
+label-combat-stats-lost-header = Lost
+
+## mainmenu.yaml
+dropdownbutton-sa-news-bg-button = Insect News
+label-sa-update-notice-a = You are running an outdated version of OpenSA.
+label-sa-update-notice-b = Download the latest version from www.github.com
+label-news-release = Release { $version }
+
+## mainmenu-prerelease-notification.yaml
+label-mainmenu-prerelease-notification-prompt-title = OpenSA developer preview
+label-mainmenu-prerelease-notification-prompt-text-a = This is the pre-alpha build of the OpenSA mod.
+label-mainmenu-prerelease-notification-prompt-text-b = Be informed that some features or missions are either missing or incomplete.
+label-mainmenu-prerelease-notification-prompt-text-c = Thank you for understanding and enjoy the mod!
+button-mainmenu-prerelease-notification-continue = I understand
+
+## missionbrowser.yaml
+button-missionbrowser-panel-start-intro-video = Watch Intro
+button-missionbrowser-panel-stop-intro-video = Stop Intro
+button-missionbrowser-panel-start-logo-video = Watch MKS logo
+button-missionbrowser-panel-stop-logo-video = Stop MKS logo
+button-missionbrowser-panel-information = Information
+
+## TerrainDebugOverlay
+description-terrain-debug-overlay = Toggles the terrain debug overlay.

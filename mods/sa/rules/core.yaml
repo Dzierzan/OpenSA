@@ -78,7 +78,7 @@
 ^CoreUnclaimedBuilding:
 	Inherits: ^CoreVisibleActor
 	Tooltip:
-		Name: Unclaimed Colony
+		Name: meta-coreunclaimedbuilding-name
 	HitShape:
 		Type: Rectangle
 			TopLeft: -2048, -2560
@@ -154,7 +154,7 @@
 	Inherits: ^CoreVisibleActor
 	Interactable:
 	Tooltip:
-		Name: Unclaimed Turret
+		Name: meta-coreunclaimedturretbuilding-name
 	-HiddenUnderFog:
 	FrozenUnderFog:
 	Building:

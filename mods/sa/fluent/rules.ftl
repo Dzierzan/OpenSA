@@ -3,8 +3,25 @@ dropdown-map-pirates =
     .label = Pirates
     .description = Allows spawning pirates on the battlefield.
 
+checkbox-creep-flyers =
+    .label = Flyers
+    .description = Allows spawning creep flyers.
+
+checkbox-creep-plants =
+    .label = Plants
+    .description = Allows spawning creep plants.
+
+dropdown-difficulty =
+    .label = Difficulty
+    .description = The difficulty of the mission
+
 options-difficulty =
+    .easy = Easy
     .normal = Normal
+    .hard = Hard
+
+objective-conquer-colonies = Conquer all colonies and boosters!
+objective-destroy-enemies = Destroy all enemy units!
 
 notification-game-speed-changed = { $player } changed the game speed to { $speed }.
 
@@ -13,6 +30,12 @@ options-starting-units =
 
 ## Mission browser
 briefing-none = { "" }
+briefing-created-by-hooet = Mission created by Hooet.
+briefing-created-by-dzierzan = Mission created by Dzierzan.
+briefing-random-map-by-dzierzan = Map created by using Swarm Assault random map generator. Mission created by Dzierzan.
+briefing-created-by-numberjuan77 = Mission created by NumberJuan77. https://youtu.be/nIXNhM3B0-A
+mission-group-swarm-assault = Swarm Assault Campaign
+mission-group-originals = OpenSA Originals
 
 ## map-generators.yaml
 map-generator-opensa = Map Generator
@@ -131,3 +154,250 @@ portrait-category-pirate = Pirate Unit
 portrait-category-secret = Secret Unit
 portrait-category-booster = Booster
 portrait-category-defense-turret = Defense Turret
+
+## core.yaml
+meta-coreunclaimedbuilding-name = Unclaimed Colony
+meta-coreunclaimedturretbuilding-name = Unclaimed Turret
+
+## ants.yaml
+faction-ants =
+    .name = Ants
+    .description = Specialization: -25% breeding time for ant units.
+
+## ants-buildings.yaml
+actor-ants-colony-name = Ant Colony
+actor-ants-colony-turret-name = Ant Turret
+
+## ants-units.yaml
+actor-ants-light =
+    .name = Soldier
+    .description =
+    Body crunching bite attack.
+    Melee unit.
+    Cannot harm colonies or creep flyers.
+
+actor-ants-medium =
+    .name = Grenadier
+    .description =
+    Throws grenades.
+    Close range unit.
+
+actor-ants-heavy =
+    .name = Bazooka
+    .description =
+    Shoots heavy rockets.
+    Medium/long range unit.
+
+## beetles.yaml
+faction-beetles =
+    .name = Beetles
+    .description = Specialization: -25% breeding time for beetle units.
+
+## beetles-buildings.yaml
+actor-beetles-colony-name = Beetle Colony
+actor-beetles-colony-turret-name = Beetle Turret
+
+## beetles-units.yaml
+actor-beetles-light =
+    .name = Lady Bug
+    .description =
+    Attacks with heavy machine gun.
+    Close range unit.
+
+actor-beetles-medium =
+    .name = Shrapnel
+    .description =
+    Shoots shrapnel around itself.
+    Close range unit.
+
+actor-beetles-heavy =
+    .name = Cannon
+    .description =
+    Long range heavy artillery attack.
+    Long range unit.
+
+## wasps.yaml
+faction-wasps =
+    .name = Wasps
+    .description = Specialization: -25% breeding time for wasp units.
+
+## wasps-buildings.yaml
+actor-wasps-colony-name = Wasp Colony
+actor-wasps-colony-turret-name = Wasp Turret
+
+## wasps-units.yaml
+actor-wasps-light =
+    .name = Assault
+    .description =
+    Fast moving wasp with light machine gun.
+    Medium range unit.
+
+actor-wasps-medium =
+    .name = Parasite
+    .description =
+    Shoots arrows which paralyze units.
+    Long range unit.
+    Cannot target colonies, plants or other wasp units.
+
+actor-wasps-heavy =
+    .name = Sonic
+    .description =
+    Shoots rapid sonic beams.
+    Medium range unit.
+
+## spiders.yaml
+faction-spiders =
+    .name = Spiders
+    .description = Specialization: -25% breeding time for spider units.
+
+## spiders-buildings.yaml
+actor-spiders-colony-name = Spider Colony
+actor-spiders-colony-turret-name = Spider Turret
+
+## spiders-units.yaml
+actor-spiders-light =
+    .name = Black widow
+    .description =
+    Body crunching bite attack.
+    Melee unit.
+    Cannot harm colonies or creep flyers.
+
+actor-spiders-medium =
+    .name = Sniper
+    .description =
+    Long range deadly sniper attack.
+    Long range unit.
+
+actor-spiders-heavy =
+    .name = Missile
+    .description =
+    Fires long range cruise missiles.
+    Long range unit.
+
+## scorpions.yaml
+faction-scorpions =
+    .name = Scorpions
+    .description = Specialization: -25% breeding time for scorpion units.
+
+## scorpions-buildings.yaml
+actor-scorpions-colony-name = Scorpion Colony
+actor-scorpions-colony-turret-name = Scorpion Turret
+actor-scorpions-colony-turret-small-name = Scorpion Turret
+
+## scorpions-units.yaml
+actor-scorpions-light =
+    .name = Savage
+    .description =
+    Stings with a sting.
+    Melee unit.
+    Cannot harm colonies or creep flyers.
+
+actor-scorpions-medium =
+    .name = Spear Gun
+    .description =
+    Long range harpoon attack.
+    Long range unit.
+
+actor-scorpions-heavy =
+    .name = Ninja
+    .description =
+    Fires long range ninja stars at target.
+    Long range unit.
+
+## creep-units.yaml
+actor-ant-bull-pirate-name = Bull Ant
+actor-ants-grenadier-pirate-name = Pirate Grenadier
+actor-ants-bazooka-pirate-name = Pirate Bazooka
+actor-ants-mortar-pirate-name = Pirate Mortar
+actor-dragonfly-name = Dragonfly
+actor-fly-name = Desert Fly
+actor-moth-name = Spawn Moth
+actor-flying-machine-name = Flying Machine
+
+## creep-plants.yaml
+actor-popcorn =
+    .name = Popcorn Plant
+    .editor-name = Popcorn Plant. Normal tileset hostile plant.
+
+actor-venus =
+    .name = Venus Flytrap
+    .editor-name = Venus Flytrap. Normal tileset hostile plant.
+
+actor-puff =
+    .name = Seed Ball
+    .editor-name = Seed Ball. Swamp tileset hostile plant.
+
+actor-mushroom =
+    .name = Poison Mushroom
+    .editor-name = Poison Mushroom. Swamp tileset hostile plant.
+
+actor-thorn =
+    .name = Thorn Bush
+    .editor-name = Thorn Bush. Desert tileset hostile plant.
+
+actor-gumnut =
+    .name = Gumnut
+    .editor-name = Gumnut. Desert tileset hostile plant.
+
+actor-freckle =
+    .name = Choc Freckle
+    .editor-name = Choc Freckle. Candyland tileset hostile plant.
+
+actor-lolly-blue =
+    .name = Death Lolly
+    .editor-name = Death Lolly. Candyland tileset hostile plant.
+
+## decorations.yaml
+meta-decoration-normal-name = Normal tileset plant.
+meta-decoration-desert-name = Desert tileset plant.
+meta-decoration-swamp-name = Swamp tileset plant.
+meta-decoration-candyland-name = Candyland tileset plant.
+
+## special.yaml
+meta-specialunit-name = Special debug unit.
+actor-slapfighter-name = Slapfight Fighter
+actor-spacefighter-name = Spacefighter
+
+actor-productionbooster =
+    .name = Production Booster
+    .editor-name = Production Booster. Increases unit production in all team colonies by 10%.
+
+actor-defeated-productionbooster-name = Defeated Production Booster
+
+actor-firepowerbooster =
+    .name = Firepower Booster
+    .editor-name = Firepower Booster. Increases firepower of all team units by 10%.
+
+actor-defeated-firepowerbooster-name = Defeated Damage Booster
+actor-tesla-coil-turret-name = Tesla Coil Turret
+actor-defeated-tesla-coil-turret-name = Defeated Tesla Coil Turret
+
+## misc.yaml
+actor-mpspawn-name = Multiplayer player starting point.
+support-power-slapfighter-description = Spawns Slapfighter debug unit.
+support-power-spacefighter-description = Spawns Spacefighter debug unit.
+
+faction-random =
+    .name = Any
+    .description =
+    Random Faction
+    A random faction will be chosen when the game starts.
+
+actor-startcamera-name = Camera actor used for missions.
+actor-randomcolony-name = Spawns a random colony
+
+## ai.yaml, ai-campaign.yaml
+bot-easy-ai = Easy AI
+bot-medium-ai = Medium AI
+bot-hard-ai = Hard AI
+bot-ants-ai = Ants AI
+bot-beetles-ai = Beetles AI
+bot-wasps-ai = Wasps AI
+bot-spiders-ai = Spiders AI
+bot-scorpions-ai = Scorpions AI
+
+## tilesets
+tileset-candyland-name = Candyland
+tileset-desert-name = Desert
+tileset-normal-name = Normal
+tileset-swamp-name = Swamp

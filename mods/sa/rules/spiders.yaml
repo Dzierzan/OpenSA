@@ -1,8 +1,8 @@
 World:
 	Faction@Spiders:
-		Name: Spiders
+		Name: faction-spiders.name
 		InternalName: spiders
-		Description: Specialization: -25% breeding time for spider units.
+		Description: faction-spiders.description
 	StartingUnits@Spiders:
 		Class: none
 		ClassName: options-starting-units.colony

@@ -31,7 +31,9 @@ namespace OpenRA.Mods.OpenSA.Traits.Render
 	class TerrainDebugOverlay : IWorldLoaded, IChatCommand, IRenderAnnotations
 	{
 		const string CommandName = "debugterrain";
-		const string CommandDesc = "Toggles the terrain debug overlay.";
+
+		[FluentReference]
+		const string CommandDesc = "description-terrain-debug-overlay";
 
 		public bool Enabled;
 

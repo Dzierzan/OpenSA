@@ -1,6 +1,6 @@
 World:
 	MissionData:
-		Briefing: Mission created by Dzierzan.
+		Briefing: briefing-created-by-dzierzan
 		StartVideo: sa|bits/videos/TeamLogoRed.vqa
 		WinVideo: sa|bits/videos/TeamWinRed.vqa
 

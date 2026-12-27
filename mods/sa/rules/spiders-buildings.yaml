@@ -2,7 +2,7 @@ spiders_colony:
 	Inherits@1: ^CoreBuilding
 	Inherits@2: ^AutoTargetDefaultColony
 	Tooltip:
-		Name: Spider Colony
+		Name: actor-spiders-colony-name
 	Health:
 		HP: 4000
 	Armor:
@@ -134,7 +134,7 @@ spiders_colony_turret:
 	Inherits@1: ^CoreTurretBuilding
 	Inherits@2: ^AutoTargetDefaultColony
 	Tooltip:
-		Name: Spider Turret
+		Name: actor-spiders-colony-turret-name
 	Health:
 		HP: 2000
 	Building:
