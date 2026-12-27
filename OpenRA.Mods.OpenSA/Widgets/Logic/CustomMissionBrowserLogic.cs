@@ -11,7 +11,6 @@
 
 using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 using System.Threading;
 using OpenRA.Graphics;
@@ -151,48 +150,10 @@ namespace OpenRA.Mods.OpenSA.Widgets.Logic
 			var allPreviews = new List<MapPreview>();
 			missionList.RemoveChildren();
 
-			// Add a group for each campaign
-			if (modData.Manifest.Missions.Length > 0)
+			foreach (var (groupTitle, previews) in MissionList.GetGroups(modData))
 			{
-				var stringPool = new HashSet<string>(); // Reuse common strings in YAML
-				var yaml = MiniYaml.Merge(modData.Manifest.Missions.Select(
-					m => MiniYaml.FromStream(modData.DefaultFileSystem.Open(m), m, stringPool: stringPool)));
-
-				foreach (var kv in yaml)
-				{
-					var missionMapPaths = kv.Value.Nodes.Select(n => n.Key).ToList();
-
-					var previews = modData.MapCache
-						.Where(p => p.Class == MapClassification.System && p.Status == MapStatus.Available)
-						.Select(p => new
-						{
-							Preview = p,
-							Index = missionMapPaths.IndexOf(Path.GetFileName(p.Path))
-						})
-						.Where(x => x.Index != -1)
-						.OrderBy(x => x.Index)
-						.Select(x => x.Preview)
-						.ToList();
-
-					if (previews.Count != 0)
-					{
-						CreateMissionGroup(kv.Key, previews, onExit);
-						allPreviews.AddRange(previews);
-					}
-				}
-			}
-
-			// Add an additional group for loose missions
-			var loosePreviews = modData.MapCache
-				.Where(p => p.Status == MapStatus.Available &&
-					p.Visibility.HasFlag(MapVisibility.MissionSelector) &&
-					!allPreviews.Any(a => a.Uid == p.Uid))
-				.ToList();
-
-			if (loosePreviews.Count != 0)
-			{
-				CreateMissionGroup("Missions", loosePreviews, onExit);
-				allPreviews.AddRange(loosePreviews);
+				CreateMissionGroup(groupTitle, previews, onExit);
+				allPreviews.AddRange(previews);
 			}
 
 			if (allPreviews.Count > 0)

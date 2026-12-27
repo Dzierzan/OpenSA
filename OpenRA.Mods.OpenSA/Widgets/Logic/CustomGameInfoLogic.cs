@@ -144,8 +144,7 @@ namespace OpenRA.Mods.OpenSA.Widgets.Logic
 		{
 			Game.LoadWidget(world, "LOBBY_OPTIONS_PANEL", optionsPanelContainer, new WidgetArgs()
 			{
-				{ "getMap", () => modData.MapCache[world.Map.Uid] },
-				{ "configurationDisabled", () => true }
+				{ "getMap", () => modData.MapCache[world.Map.Uid] }
 			});
 		}
 

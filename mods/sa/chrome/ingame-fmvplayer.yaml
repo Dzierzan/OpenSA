@@ -18,3 +18,8 @@ ColorBlock@FMVPLAYER:
 			Height: 240
 			AspectRatio: 1.2
 			DrawOverlay: False
+
+ColorBlock@MISSION_LOADING_COVER:
+	Width: WINDOW_WIDTH
+	Height: WINDOW_HEIGHT
+	Color: 000000

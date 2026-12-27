@@ -12,6 +12,9 @@ checkbox-mission-win-video = Play mission victory video
 label-interface-section-header = Interface
 checkbox-control-stats = Show control statistics
 
+## ingame-menu.yaml
+button-ingame-menu-next-mission = Next Mission
+
 ## ingame-player.yaml
 label-control-stats-production-bonus = Your colonies have { $percent }% faster production
 label-control-stats-firepower-bonus = Your units do { $percent }% more damage
