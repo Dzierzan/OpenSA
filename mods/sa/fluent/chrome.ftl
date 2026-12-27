@@ -12,6 +12,10 @@ checkbox-mission-win-video = Play mission victory video
 label-interface-section-header = Interface
 checkbox-control-stats = Show control statistics
 
+## hotkeys/game.yaml
+hotkey-description-increasegamespeed = Increase game speed
+hotkey-description-decreasegamespeed = Decrease game speed
+
 ## ingame-menu.yaml
 button-ingame-menu-next-mission = Next Mission
 

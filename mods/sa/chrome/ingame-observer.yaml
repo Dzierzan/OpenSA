@@ -12,7 +12,7 @@ Container@OBSERVER_WIDGETS:
 			Key: escape
 			DisableWorldSounds: true
 		Container@GAME_TIMER_BLOCK:
-			Logic: GameTimerLogic
+			Logic: CustomGameTimerLogic
 			X: (WINDOW_WIDTH - WIDTH) / 2
 			Width: 100
 			Height: 55

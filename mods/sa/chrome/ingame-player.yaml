@@ -3,8 +3,10 @@ Container@PLAYER_WIDGETS:
 	Children:
 		Container@CHAT_ROOT:
 		LogicKeyListener@PLAYER_KEYHANDLER:
-			Logic: RemoveFromControlGroupHotkeyLogic
+			Logic: RemoveFromControlGroupHotkeyLogic, GameSpeedHotkeyLogic
 				RemoveFromControlGroupKey: RemoveFromControlGroup
+				IncreaseKey: IncreaseGameSpeed
+				DecreaseKey: DecreaseGameSpeed
 		ControlGroups@CONTROLGROUPS:
 			SelectGroupKeyPrefix: ControlGroupSelect
 			CreateGroupKeyPrefix: ControlGroupCreate
@@ -425,7 +427,7 @@ Container@PLAYER_WIDGETS:
 							ContrastRadius: 1
 							Contrast: true
 				Label@GAME_TIMER:
-					Logic: GameTimerLogic
+					Logic: CustomGameTimerLogic
 					X: 25
 					Y: 14
 					Width: PARENT_WIDTH

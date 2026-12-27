@@ -6,6 +6,8 @@ dropdown-map-pirates =
 options-difficulty =
     .normal = Normal
 
+notification-game-speed-changed = { $player } changed the game speed to { $speed }.
+
 options-starting-units =
     .colony = Colony
 

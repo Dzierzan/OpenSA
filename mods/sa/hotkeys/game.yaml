@@ -1,0 +1,9 @@
+IncreaseGameSpeed: EQUALS
+	Description: hotkey-description-increasegamespeed
+	Types: World
+	Contexts: player
+
+DecreaseGameSpeed: MINUS
+	Description: hotkey-description-decreasegamespeed
+	Types: World
+	Contexts: player

@@ -38,6 +38,7 @@ anthole:
 
 Player:
 	Inherits: ^CorePlayer
+	GameSpeedOrders:
 	# Developer debug menu
 	DeveloperMode:
 	# Enable mission objectives, required to win or lose mission.
@@ -228,6 +229,7 @@ World:
 	ScreenShaker:
 	BuildingInfluence:
 	KeepSimulatingAfterGameOver:
+	GameSpeedManager:
 	IndividualProductionQueueFromSelection:
 		ProductionPaletteWidget: PRODUCTION_PALETTE
 	SpawnMapActors:

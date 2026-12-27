@@ -181,6 +181,7 @@ FluentMessages:
 
 Hotkeys:
 	common|hotkeys/game.yaml
+	sa|hotkeys/game.yaml
 	common|hotkeys/observer.yaml
 	sa|hotkeys/production.yaml
 	common|hotkeys/production-common.yaml

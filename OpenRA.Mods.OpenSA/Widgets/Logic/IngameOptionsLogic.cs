@@ -14,6 +14,8 @@ using System.Collections.Generic;
 using System.Linq;
 using OpenRA.Mods.Common.Widgets;
 using OpenRA.Mods.Common.Widgets.Logic;
+using OpenRA.Mods.OpenSA.Traits.Player;
+using OpenRA.Mods.OpenSA.Traits.World;
 using OpenRA.Traits;
 using OpenRA.Widgets;
 
@@ -22,6 +24,7 @@ namespace OpenRA.Mods.OpenSA.Widgets.Logic
 	// Engine copy of LobbyOptionsLogic for the ingame menu. The options can be changed once a mission is over.
 	// The server no longer accepts option orders then, so the local lobby info is changed directly:
 	// Restart sends it to the new server and Next Mission reads its options from it.
+	// The game speed can also be changed while playing, which sends an order so that it changes for everyone.
 	public class IngameOptionsLogic : ChromeLogic
 	{
 		[FluentReference]
@@ -48,10 +51,22 @@ namespace OpenRA.Mods.OpenSA.Widgets.Logic
 				.ToArray();
 
 			var isMission = MissionList.IsPlayingMission(world);
-			bool IsDisabled(LobbyOption option) => !isMission || !world.IsGameOver || states[option.Id].IsLocked;
+			var speedManager = world.WorldActor.Trait<GameSpeedManager>();
+			bool IsLiveSpeed(LobbyOption option) => option.Id == GameSpeedManager.OptionId && speedManager.CanChangeSpeed();
+			bool IsDisabled(LobbyOption option) => !IsLiveSpeed(option) && (!isMission || !world.IsGameOver || states[option.Id].IsLocked);
 
 			void SetValue(LobbyOption option, string value)
 			{
+				if (IsLiveSpeed(option))
+				{
+					world.IssueOrder(new Order(GameSpeedOrders.Set, world.LocalPlayer.PlayerActor, false) { TargetString = value });
+					return;
+				}
+
+				// The game may have ended while the dropdown was open.
+				if (IsDisabled(option))
+					return;
+
 				var state = states[option.Id];
 				state.Value = state.PreferredValue = value;
 			}
