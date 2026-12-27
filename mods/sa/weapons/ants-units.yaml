@@ -86,7 +86,7 @@ ants_mortar_pirate:
 	Range: 12c0
 	Report: sa|bits/sounds/MORTAR.ogg
 	Projectile: Bullet
-		Speed: 480
+		Speed: 450
 		Inaccuracy: 1000
 		LaunchAngle: 128
 		Image: projectiles
@@ -94,14 +94,14 @@ ants_mortar_pirate:
 	Warhead@Damage: SpreadDamage
 		Spread: 1c0
 		Falloff: 100, 100
-		Damage: 60
+		Damage: 50
 		ValidTargets: Ground, Paralyzed, Water, Air, Colony
 		Versus:
-			AntColony: 150
+			AntColony: 140
 			BeetleColony: 130
 			SpiderColony: 150
 			ScorpionColony: 150
-			WaspColony: 180
+			WaspColony: 160
 	Warhead@Effect: CreateEffect
 		Image: explosions
 		Explosions: big_explosion_1
