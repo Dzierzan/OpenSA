@@ -25,6 +25,11 @@ namespace OpenRA.Mods.OpenSA.Traits.Attack
 
 	public class CustomAttackFrontal : AttackFrontal
 	{
+		// Last attack started by AutoTarget
+		Activity autoAttack;
+
+		public Target AutoAttackTarget { get; private set; }
+
 		public CustomAttackFrontal(Actor self, CustomAttackFrontalInfo info)
 			: base(self, info) { }
 
@@ -34,7 +39,19 @@ namespace OpenRA.Mods.OpenSA.Traits.Attack
 			if (source != AttackSource.Default && NoChaseTarget.IsNoChaseTarget(newTarget))
 				allowMove = false;
 
-			return base.GetAttackActivity(self, source, newTarget, allowMove, forceAttack, targetLineColor);
+			var activity = base.GetAttackActivity(self, source, newTarget, allowMove, forceAttack, targetLineColor);
+			if (source == AttackSource.AutoTarget)
+			{
+				autoAttack = activity;
+				AutoAttackTarget = newTarget;
+			}
+
+			return activity;
+		}
+
+		public bool IsAutoAttacking(Actor self)
+		{
+			return autoAttack != null && self.CurrentActivity == autoAttack;
 		}
 
 		public bool HasTargetInRange(Actor self, in Target target)

@@ -227,6 +227,9 @@
 		WanderMoveRadiusShares: 45, 30, 10
 		MinMoveDelay: 1000
 		MaxMoveDelay: 2500
+	WandersWhenHelpless:
+		MinWanderRadius: 2
+		MaxWanderRadius: 4
 	GrantConditionOnBotOwner:
 		Condition: bot-wanders
 		Bots: beetles-ai, ants-ai, wasps-ai, spiders-ai, scorpions-ai, easy-ai, medium-ai, hard-ai
