@@ -209,9 +209,7 @@
 	RadarColorFromFaction:
 	WithDeathAnimation:
 		FallbackSequence: die
-	TurnOnIdle:
-		MinDelay: 25
-		MaxDelay: 400
+	CustomTurnOnIdle:
 	AttackMove:
 	Guard:
 	Guardable:
@@ -338,7 +336,7 @@
 		RequiresCondition: paralyzed
 	CustomAttackFrontal:
 		RequiresCondition: !paralyzed
-	TurnOnIdle:
+	CustomTurnOnIdle:
 		RequiresCondition: !paralyzed
 
 ^Paralyzed_Flyer:
