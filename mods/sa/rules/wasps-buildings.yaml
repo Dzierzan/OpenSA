@@ -81,7 +81,7 @@ wasps_colony_turret:
 	Tooltip:
 		Name: actor-wasps-colony-turret-name
 	Health:
-		HP: 2500
+		HP: 2000
 	Building:
 		Dimensions: 1,1
 		Footprint: x

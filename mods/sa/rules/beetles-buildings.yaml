@@ -82,7 +82,7 @@ beetles_colony_turret:
 	Tooltip:
 		Name: actor-beetles-colony-turret-name
 	Health:
-		HP: 1750
+		HP: 2000
 	Building:
 		Dimensions: 1,1
 		Footprint: x

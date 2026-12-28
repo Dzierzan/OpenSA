@@ -92,7 +92,7 @@ scorpions_colony_turret:
 	Tooltip:
 		Name: actor-scorpions-colony-turret-name
 	Health:
-		HP: 2250
+		HP: 2000
 	Building:
 		Dimensions: 2,2
 		Footprint: xx xx
@@ -161,7 +161,7 @@ scorpions_colony_turret_small:
 	Selectable:
 		Bounds: 1024, 1824, 100, -175
 	Health:
-		HP: 2250
+		HP: 2000
 	Building:
 		Dimensions: 1,1
 		Footprint: x

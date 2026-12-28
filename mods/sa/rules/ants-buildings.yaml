@@ -132,7 +132,7 @@ ants_colony_turret:
 	Tooltip:
 		Name: actor-ants-colony-turret-name
 	Health:
-		HP: 1250
+		HP: 2000
 	Building:
 		Dimensions: 1,1
 		Footprint: x
