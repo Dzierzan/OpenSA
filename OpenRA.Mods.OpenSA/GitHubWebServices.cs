@@ -21,7 +21,7 @@ using OpenRA.Support;
 
 namespace OpenRA.Mods.OpenSA
 {
-	public enum ModVersionStatus { NotChecked, Latest, Outdated, Unknown, PlaytestAvailable }
+	public enum ModVersionStatus { NotChecked, Latest, Outdated, Unknown }
 
 	public class NewsItem
 	{
@@ -79,8 +79,6 @@ namespace OpenRA.Mods.OpenSA
 						if (!int.TryParse(digits, out var parsedVersion))
 							Log.Write("debug", "Error parsing tag name.");
 
-						var prerelease = json["prerelease"].Value<bool>();
-
 						if (!int.TryParse(Game.ModData.Manifest.Metadata.Version, out var version))
 							Log.Write("debug", "Error parsing version number.");
 
@@ -88,7 +86,7 @@ namespace OpenRA.Mods.OpenSA
 						if (Game.ModData.Manifest.Metadata.Version == "{DEV_VERSION}")
 							status = ModVersionStatus.Unknown;
 						else if (parsedVersion > version)
-							status = prerelease ? ModVersionStatus.PlaytestAvailable : ModVersionStatus.Outdated;
+							status = ModVersionStatus.Outdated;
 						else if (parsedVersion == version)
 							status = ModVersionStatus.Latest;
 

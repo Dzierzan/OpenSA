@@ -147,7 +147,6 @@ ChromeLayout:
 	common|chrome/confirmation-dialogs.yaml
 	sa|chrome/editor.yaml
 	common|chrome/replaybrowser.yaml
-	sa|chrome/mainmenu-prerelease-notification.yaml
 	sa|chrome/mainmenu.yaml
 	common|chrome/gamesave-browser.yaml
 	common|chrome/load-game-browser.yaml

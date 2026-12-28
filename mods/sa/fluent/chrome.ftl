@@ -134,13 +134,6 @@ label-sa-update-notice-a = You are running an outdated version of OpenSA.
 label-sa-update-notice-b = Download the latest version from www.github.com
 label-news-release = Release { $version }
 
-## mainmenu-prerelease-notification.yaml
-label-mainmenu-prerelease-notification-prompt-title = OpenSA developer preview
-label-mainmenu-prerelease-notification-prompt-text-a = This is the pre-alpha build of the OpenSA mod.
-label-mainmenu-prerelease-notification-prompt-text-b = Be informed that some features or missions are either missing or incomplete.
-label-mainmenu-prerelease-notification-prompt-text-c = Thank you for understanding and enjoy the mod!
-button-mainmenu-prerelease-notification-continue = I understand
-
 ## missionbrowser.yaml
 button-missionbrowser-panel-start-intro-video = Watch Intro
 button-missionbrowser-panel-stop-intro-video = Stop Intro
