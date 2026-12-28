@@ -10,4 +10,4 @@ World:
 	-PlantSpawner@NORMAL:
 
 ^CoreUnit:
-	-Wanders@PLAYER:
+	-CustomWanders@PLAYER:

@@ -216,17 +216,17 @@
 	MustBeDestroyed:
 		RequiredForShortGame: false
 	UpdatesPlayerStatistics:
-	AttackWander@BOT:
-		WanderMoveRadius: 2
-		ReduceMoveRadiusDelay: 50
-		MinMoveDelay: 250
-		MaxMoveDelay: 1000
+	CustomAttackWanders@BOT:
+		WanderMoveRadius: 1, 2, 3, 4, 5
+		WanderMoveRadiusShares: 38, 38, 18, 5, 1
+		MinMoveDelay: 500
+		MaxMoveDelay: 1250
 		RequiresCondition: bot-wanders
-	Wanders@PLAYER:
-		WanderMoveRadius: 1
-		ReduceMoveRadiusDelay: 5
-		MinMoveDelay: 2000
-		MaxMoveDelay: 4000
+	CustomWanders@PLAYER:
+		WanderMoveRadius: 1, 2, 3
+		WanderMoveRadiusShares: 45, 30, 10
+		MinMoveDelay: 1000
+		MaxMoveDelay: 2500
 	GrantConditionOnBotOwner:
 		Condition: bot-wanders
 		Bots: beetles-ai, ants-ai, wasps-ai, spiders-ai, scorpions-ai, easy-ai, medium-ai, hard-ai
