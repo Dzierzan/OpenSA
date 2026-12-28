@@ -240,11 +240,11 @@
 ^CoreNeutralUnit:
 	Inherits@1: ^CoreUnit
 	Inherits@2: ^Paralyzed
-	AttackWander:
-		WanderMoveRadius: 2
-		ReduceMoveRadiusDelay: 50
-		MinMoveDelay: 150
-		MaxMoveDelay: 500
+	CustomAttackWanders:
+		WanderMoveRadius: 1, 2, 3, 4, 5
+		WanderMoveRadiusShares: 38, 38, 18, 5, 1
+		MinMoveDelay: 250
+		MaxMoveDelay: 1000
 	RequiresSpecificOwners:
 		ValidOwnerNames: Creeps
 	RenderSprites:
