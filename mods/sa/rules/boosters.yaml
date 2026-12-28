@@ -1,0 +1,159 @@
+productionbooster:
+	Inherits: ^CoreBuilding
+	AppearsOnRadar:
+	Tooltip:
+		Name: actor-productionbooster.name
+	EditorOnlyTooltip:
+		Name: actor-productionbooster.editor-name
+	Health:
+		HP: 3000
+	Selectable:
+		Bounds: 3072, 2048, 256, 0
+	Building:
+		Footprint: xxx xxx
+		Dimensions: 3,2
+		LocalCenterOffset: -280,-150,0
+	HitShape:
+		UseTargetableCellsOffsets: False
+		TargetableOffsets: 800,-650,0,   800,200,0,   800,1024,0,   -600,-650,0,   -600,200,0,   -600,1024,0
+		Type: Rectangle
+			TopLeft: -1156, -904
+			BottomRight: 1600, 1104
+	WithIdleOverlay:
+	Colony:
+		SpawnsActor: defeated_productionbooster
+		LostSound: sa|bits/sounds/TURRETPOWERDOWN.ogg
+	GrantConditionOnNeutralOwner:
+		Condition: ownerless
+	GrantExternalConditionToOwner@ProductionMultiplier:
+		Condition: production-multiplier
+		RequiresCondition: !ownerless
+	ChangesHealth:
+		Step: 24
+		StartIfBelow: 100
+		Delay: 25
+	-ColonyProduction:
+	-ProductionQueue:
+	-ProductionCompleteSound:
+	-RallyPoint:
+	-FactionRallyPointFlag:
+	-CustomAppearsOnRadar:
+	Portrait:
+		Category: portrait-category-booster
+
+defeated_productionbooster:
+	Inherits: ^CoreUnclaimedBuilding
+	Tooltip:
+		Name: actor-defeated-productionbooster-name
+	Health:
+		HP: 75000
+	Selectable:
+		Bounds: 3072, 2048, 256, 0
+	Building:
+		Footprint: xxx xxx
+		Dimensions: 3,2
+		LocalCenterOffset: -280,-150,0
+	HitShape:
+		UseTargetableCellsOffsets: False
+		TargetableOffsets: 800,-650,0,   800,200,0,   800,1024,0,   -600,-650,0,   -600,200,0,   -600,1024,0 # Y,X,Z
+		Type: Rectangle
+			TopLeft: -1156, -904
+			BottomRight: 1600, 1104
+	WithIdleOverlay:
+	RenderSprites:
+		Image: productionbooster
+	DefeatedColony:
+		SpawnsActor: productionbooster
+		BitFireDelay: 50
+		NumberOfBits: 7
+		MinRange: 3
+		MaxRange: 7
+		ResurrectHealth: 25
+		Weapon: green_colony_bit
+		CaptureSound: sa|bits/sounds/TURRETPOWERUP.ogg
+		ColonyExplosionSound: sa|bits/sounds/TURRETEXPLOSION.ogg
+		Explode: dieTurret
+	AppearsOnRadar:
+	-CustomAppearsOnRadar:
+	-RadarColorFromFaction:
+	-Interactable:
+
+firepowerbooster:
+	Inherits: ^CoreBuilding
+	AppearsOnRadar:
+	Tooltip:
+		Name: actor-firepowerbooster.name
+	EditorOnlyTooltip:
+		Name: actor-firepowerbooster.editor-name
+	Health:
+		HP: 3000
+	Selectable:
+		Bounds: 3072, 2048, 256, 0
+	Building:
+		Footprint: xxx xxx
+		Dimensions: 3,2
+		LocalCenterOffset: -180,-300,0
+	HitShape:
+		UseTargetableCellsOffsets: False
+		TargetableOffsets: 1024,-650,0,   1024,200,0,   1024,1024,0,   -700,-650,0,   -700,200,0,   -700,1024,0 # Y,X,Z
+		Type: Rectangle
+			TopLeft: -1256, -904
+			BottomRight: 1600, 1104
+	WithIdleOverlay:
+	Colony:
+		SpawnsActor: defeated_firepowerbooster
+		LostSound: sa|bits/sounds/TURRETPOWERDOWN.ogg
+	GrantConditionOnNeutralOwner:
+		Condition: ownerless
+	GrantExternalConditionToOwner@FirepowerModifier:
+		Condition: firepower-modifier
+		RequiresCondition: !ownerless
+	ChangesHealth:
+		Step: 24
+		StartIfBelow: 100
+		Delay: 25
+	-ColonyProduction:
+	-ProductionQueue:
+	-ProductionCompleteSound:
+	-RallyPoint:
+	-FactionRallyPointFlag:
+	-CustomAppearsOnRadar:
+	Portrait:
+		Category: portrait-category-booster
+
+defeated_firepowerbooster:
+	Inherits: ^CoreUnclaimedBuilding
+	Tooltip:
+		Name: actor-defeated-firepowerbooster-name
+	Health:
+		HP: 75000
+	Selectable:
+		Bounds: 3072, 2048, 256, 0
+	Building:
+		Footprint: xxx xxx
+		Dimensions: 3,2
+		LocalCenterOffset: -180,-300,0
+	HitShape:
+		UseTargetableCellsOffsets: False
+		TargetableOffsets: 1024,-650,0,   1024,200,0,   1024,1024,0,   -700,-650,0,   -700,200,0,   -700,1024,0 # Y,X,Z
+		Type: Rectangle
+			TopLeft: -1256, -904
+			BottomRight: 1600, 1104
+	WithIdleOverlay:
+	RenderSprites:
+		Image: firepowerbooster
+	DefeatedColony:
+		SpawnsActor: firepowerbooster
+		BitFireDelay: 50
+		NumberOfBits: 7
+		MinRange: 3
+		MaxRange: 7
+		ResurrectHealth: 25
+		Weapon: green_colony_bit
+		CaptureSound: sa|bits/sounds/TURRETPOWERUP.ogg
+		ColonyExplosionSound: sa|bits/sounds/TURRETEXPLOSION.ogg
+		Explode: dieTurret
+	AppearsOnRadar:
+	-CustomAppearsOnRadar:
+	-RadarColorFromFaction:
+	-Interactable:

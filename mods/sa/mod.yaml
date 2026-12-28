@@ -39,6 +39,7 @@ Rules:
 	sa|rules/scorpions-buildings.yaml
 	sa|rules/scorpions-units.yaml
 	sa|rules/ai.yaml
+	sa|rules/boosters.yaml
 	sa|rules/special.yaml
 	sa|rules/creep-units.yaml
 	sa|rules/creep-plants.yaml
@@ -59,6 +60,7 @@ Sequences:
 	sa|sequences/spiders-units.yaml
 	sa|sequences/scorpions-buildings.yaml
 	sa|sequences/scorpions-units.yaml
+	sa|sequences/boosters.yaml
 	sa|sequences/special.yaml
 	sa|sequences/creep-units.yaml
 	sa|sequences/creep-plants.yaml

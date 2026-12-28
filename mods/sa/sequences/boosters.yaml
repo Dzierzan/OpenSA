@@ -1,0 +1,23 @@
+productionbooster:
+	idle-overlay:
+		Filename: bits/actors/productionbooster.png
+		Start: 0
+		ZOffset: 1024
+	idle:
+		Filename: bits/actors/productionbooster.png
+		ZOffset: -1024
+		Start: 1
+	portrait:
+		Filename: bits/misc/empty.png
+
+firepowerbooster:
+	idle-overlay:
+		Filename: bits/actors/firepowerbooster.png
+		Start: 0
+		ZOffset: 1024
+	idle:
+		Filename: bits/actors/firepowerbooster.png
+		ZOffset: -1024
+		Start: 1
+	portrait:
+		Filename: bits/misc/empty.png
