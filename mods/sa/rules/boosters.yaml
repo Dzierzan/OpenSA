@@ -6,7 +6,7 @@ productionbooster:
 	EditorOnlyTooltip:
 		Name: actor-productionbooster.editor-name
 	Health:
-		HP: 3000
+		HP: 2200
 	Selectable:
 		Bounds: 3072, 2048, 256, 0
 	Building:
@@ -29,7 +29,7 @@ productionbooster:
 		Condition: production-multiplier
 		RequiresCondition: !ownerless
 	ChangesHealth:
-		Step: 24
+		Step: 20
 		StartIfBelow: 100
 		Delay: 25
 	-ColonyProduction:
@@ -86,7 +86,7 @@ firepowerbooster:
 	EditorOnlyTooltip:
 		Name: actor-firepowerbooster.editor-name
 	Health:
-		HP: 3000
+		HP: 2200
 	Selectable:
 		Bounds: 3072, 2048, 256, 0
 	Building:
@@ -109,7 +109,7 @@ firepowerbooster:
 		Condition: firepower-modifier
 		RequiresCondition: !ownerless
 	ChangesHealth:
-		Step: 24
+		Step: 20
 		StartIfBelow: 100
 		Delay: 25
 	-ColonyProduction:
