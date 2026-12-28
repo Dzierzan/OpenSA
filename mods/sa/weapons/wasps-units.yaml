@@ -39,7 +39,7 @@ wasps_medium:
 		ImpactSounds: sa|bits/sounds/PARALYSIS.ogg
 		ValidTargets: Ground, Air, Paralyzed, Water, Colony, Plant, Wasp
 	Warhead@Paralyze: GrantExternalCondition
-		Range: 2c0
+		Range: 1c171
 		Duration: 200
 		Condition: paralyzed
 
