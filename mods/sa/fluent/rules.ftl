@@ -111,22 +111,44 @@ label-opensa-map-generator-choice-colonies-high =
 label-opensa-map-generator-choice-colonies-very-high =
     .label = Very High
 
+label-opensa-map-generator-option-turrets = Unclaimed Turrets
+label-opensa-map-generator-choice-turrets-none =
+    .label = None
+label-opensa-map-generator-choice-turrets-one =
+    .label = One per Colony
+label-opensa-map-generator-choice-turrets-two =
+    .label = Two per Colony
+label-opensa-map-generator-choice-turrets-three =
+    .label = Three per Colony
+
+label-opensa-map-generator-option-random-turrets = Random Defense Turrets
+
+label-opensa-map-generator-option-boosters = Unclaimed Boosters
+label-opensa-map-generator-choice-boosters-none =
+    .label = None
+label-opensa-map-generator-choice-boosters-low =
+    .label = Low
+label-opensa-map-generator-choice-boosters-medium =
+    .label = Medium
+label-opensa-map-generator-choice-boosters-high =
+    .label = High
+
 label-opensa-map-generator-option-density = Entity Density
 label-opensa-map-generator-choice-density-players =
     .label = Players
-    .description = Scale colonies with the number of players
+    .description = Scale colonies and boosters with the number of players
 label-opensa-map-generator-choice-density-area-and-players =
     .label = Area and Players
-    .description = Scale colonies with the map area and the number of players
+    .description = Scale colonies and boosters with the map area and the number of players
 label-opensa-map-generator-choice-density-area-low =
     .label = Area (Low)
-    .description = Scale colonies with the map area (low density)
+    .description = Scale colonies and boosters with the map area (low density)
 label-opensa-map-generator-choice-density-area-medium =
     .label = Area (Medium)
-    .description = Scale colonies with the map area (medium density)
+    .description = Scale colonies and boosters with the map area (medium density)
 label-opensa-map-generator-choice-density-area-high =
     .label = Area (High)
-    .description = Scale colonies with the map area (high density)
+    .description = Scale colonies and boosters with the map area (high density)
 
 label-opensa-map-generator-option-plants = Plants
 label-opensa-map-generator-choice-plants-normal =

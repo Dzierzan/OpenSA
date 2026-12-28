@@ -38,6 +38,31 @@
 							scorpions_colony: 1
 							spiders_colony: 1
 							wasps_colony: 1
+						Boosters: 0
+						BoosterReservation: 8
+						MaximumBoostersPerType: 10
+						BoosterWeights:
+							productionbooster: 1
+							firepowerbooster: 1
+						TurretsPerColony: 0
+						RandomTurrets: False
+						MaximumTurretGap: 4
+						TurretSpacing: 3
+						ExitClearance: 5
+						ColonyTurrets:
+							ants_colony: ants_colony_turret
+							beetles_colony: beetles_colony_turret
+							scorpions_colony: scorpions_colony_turret_small
+							spiders_colony: spiders_colony_turret
+							wasps_colony: wasps_colony_turret
+						RandomTurretWeights:
+							ants_colony_turret: 1
+							beetles_colony_turret: 1
+							scorpions_colony_turret: 1
+							scorpions_colony_turret_small: 1
+							spiders_colony_turret: 1
+							wasps_colony_turret: 1
+							tesla_coil_turret: 1
 						Plants: 140
 						MinimumPlantSpacing: 2
 						PlantTerrainWeights:
@@ -226,6 +251,48 @@
 					Label: label-opensa-map-generator-choice-colonies-very-high
 					Parameters:
 						Colonies: 8
+			MultiChoiceOption@Turrets:
+				Label: label-opensa-map-generator-option-turrets
+				Default: None
+				Choice@None:
+					Label: label-opensa-map-generator-choice-turrets-none
+					Parameters:
+						TurretsPerColony: 0
+				Choice@One:
+					Label: label-opensa-map-generator-choice-turrets-one
+					Parameters:
+						TurretsPerColony: 1
+				Choice@Two:
+					Label: label-opensa-map-generator-choice-turrets-two
+					Parameters:
+						TurretsPerColony: 2
+				Choice@Three:
+					Label: label-opensa-map-generator-choice-turrets-three
+					Parameters:
+						TurretsPerColony: 3
+			BooleanOption@RandomTurrets:
+				Label: label-opensa-map-generator-option-random-turrets
+				Parameter: RandomTurrets
+				Default: False
+			MultiChoiceOption@Boosters:
+				Label: label-opensa-map-generator-option-boosters
+				Default: None
+				Choice@None:
+					Label: label-opensa-map-generator-choice-boosters-none
+					Parameters:
+						Boosters: 0
+				Choice@Low:
+					Label: label-opensa-map-generator-choice-boosters-low
+					Parameters:
+						Boosters: 1
+				Choice@Medium:
+					Label: label-opensa-map-generator-choice-boosters-medium
+					Parameters:
+						Boosters: 2
+				Choice@High:
+					Label: label-opensa-map-generator-choice-boosters-high
+					Parameters:
+						Boosters: 3
 			MultiChoiceOption@Density:
 				Label: label-opensa-map-generator-option-density
 				Default: Players

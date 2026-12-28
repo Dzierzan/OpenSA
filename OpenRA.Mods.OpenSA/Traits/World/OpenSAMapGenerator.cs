@@ -24,7 +24,8 @@ namespace OpenRA.Mods.OpenSA.Traits.World
 {
 	[TraitLocation(SystemActors.EditorWorld)]
 	[Desc("Random map generator for OpenSA tilesets: clear ground with lakes, rock fields and vegetation patches.",
-		"There are no cliffs and no resources. Unclaimed colonies are placed as expansions.")]
+		"There are no cliffs and no resources. Unclaimed colonies are placed as expansions,",
+		"optionally guarded by turrets, along with unclaimed boosters.")]
 	public sealed class OpenSAMapGeneratorInfo : MapGeneratorBaseInfo
 	{
 		const int FractionMax = Terraformer.FractionMax;
@@ -94,6 +95,39 @@ namespace OpenRA.Mods.OpenSA.Traits.World
 			public readonly string ColonyOwner = default;
 			[FieldLoader.LoadUsing(nameof(ColonyWeightsLoader))]
 			public readonly IReadOnlyDictionary<string, int> ColonyWeights = default;
+
+			[FieldLoader.Require]
+			public readonly int Boosters = default;
+			[FieldLoader.Require]
+			public readonly int BoosterReservation = default;
+
+			// Bonuses stop working when a player owns more boosters of one type than the rules cover.
+			[FieldLoader.Require]
+			public readonly int MaximumBoostersPerType = default;
+			[FieldLoader.LoadUsing(nameof(BoosterWeightsLoader))]
+			public readonly IReadOnlyDictionary<string, int> BoosterWeights = default;
+
+			[FieldLoader.Require]
+			public readonly int TurretsPerColony = default;
+			[FieldLoader.Require]
+			public readonly bool RandomTurrets = default;
+
+			// Largest gap in cells between a colony and its turrets. One cell around the colony always stays free.
+			[FieldLoader.Require]
+			public readonly int MaximumTurretGap = default;
+
+			// Radii in cells kept free of turrets around other turrets and around colony exits.
+			[FieldLoader.Require]
+			public readonly int TurretSpacing = default;
+			[FieldLoader.Require]
+			public readonly int ExitClearance = default;
+
+			// Colony actor -> its own turret actor.
+			[FieldLoader.LoadUsing(nameof(ColonyTurretsLoader))]
+			public readonly IReadOnlyDictionary<string, string> ColonyTurrets = default;
+			[FieldLoader.LoadUsing(nameof(RandomTurretWeightsLoader))]
+			public readonly IReadOnlyDictionary<string, int> RandomTurretWeights = default;
+
 			[FieldLoader.Require]
 			public readonly int Plants = default;
 			[FieldLoader.Require]
@@ -202,14 +236,25 @@ namespace OpenRA.Mods.OpenSA.Traits.World
 					throw new YamlException($"Invalid Mirror value `{my.NodeWithKey("Mirror").Value.Value}`");
 			}
 
-			static object ColonyWeightsLoader(MiniYaml my)
+			static object ColonyWeightsLoader(MiniYaml my) => LoadWeights(my, "ColonyWeights");
+
+			static object BoosterWeightsLoader(MiniYaml my) => LoadWeights(my, "BoosterWeights");
+
+			static object RandomTurretWeightsLoader(MiniYaml my) => LoadWeights(my, "RandomTurretWeights");
+
+			static object ColonyTurretsLoader(MiniYaml my)
 			{
-				return my.NodeWithKey("ColonyWeights").Value.ToDictionary(subMy =>
+				return my.NodeWithKey("ColonyTurrets").Value.ToDictionary(subMy => subMy.Value);
+			}
+
+			static Dictionary<string, int> LoadWeights(MiniYaml my, string key)
+			{
+				return my.NodeWithKey(key).Value.ToDictionary(subMy =>
 				{
 					if (Exts.TryParseInt32Invariant(subMy.Value, out var f))
 						return f;
 					else
-						throw new YamlException($"Invalid colony weight `{subMy.Value}`");
+						throw new YamlException($"Invalid {key} weight `{subMy.Value}`");
 				});
 			}
 
@@ -260,12 +305,21 @@ namespace OpenRA.Mods.OpenSA.Traits.World
 					throw new MapGenerationException("Spawn sizes must be >= 1");
 				if (Colonies < 0 || ColonyReservation < 1)
 					throw new MapGenerationException("Colonies must be >= 0 and ColonyReservation must be >= 1");
-				foreach (var (actor, weight) in ColonyWeights)
+				if (Boosters < 0 || BoosterReservation < 1 || MaximumBoostersPerType < 0)
+					throw new MapGenerationException("Boosters and MaximumBoostersPerType must be >= 0 and BoosterReservation must be >= 1");
+				if (TurretsPerColony < 0 || MaximumTurretGap < 1 || TurretSpacing < 1 || ExitClearance < 0)
+					throw new MapGenerationException("TurretsPerColony and ExitClearance must be >= 0, MaximumTurretGap and TurretSpacing must be >= 1");
+
+				ValidateWeights(map, ColonyWeights, nameof(ColonyWeights));
+				ValidateWeights(map, BoosterWeights, nameof(BoosterWeights));
+				ValidateWeights(map, RandomTurretWeights, nameof(RandomTurretWeights));
+
+				foreach (var colony in ColonyWeights.Keys)
 				{
-					if (weight < 0)
-						throw new MapGenerationException("ColonyWeights.* must be >= 0");
-					if (!map.Rules.Actors.ContainsKey(actor))
-						throw new MapGenerationException($"ColonyWeights references unknown actor `{actor}`");
+					if (!ColonyTurrets.TryGetValue(colony, out var turret))
+						throw new MapGenerationException($"ColonyTurrets has no turret for `{colony}`");
+					if (!map.Rules.Actors.ContainsKey(turret))
+						throw new MapGenerationException($"ColonyTurrets references unknown actor `{turret}`");
 				}
 
 				foreach (var (actor, terrainWeights) in PlantTerrainWeights)
@@ -288,6 +342,17 @@ namespace OpenRA.Mods.OpenSA.Traits.World
 				var symmetryCount = Symmetry.RotateAndMirrorProjectionCount(Rotations, Mirror);
 				if (Players % symmetryCount != 0)
 					throw new MapGenerationException($"Total number of players must be a multiple of {symmetryCount}");
+			}
+
+			static void ValidateWeights(Map map, IReadOnlyDictionary<string, int> weights, string name)
+			{
+				foreach (var (actor, weight) in weights)
+				{
+					if (weight < 0)
+						throw new MapGenerationException($"{name}.* must be >= 0");
+					if (!map.Rules.Actors.ContainsKey(actor))
+						throw new MapGenerationException($"{name} references unknown actor `{actor}`");
+				}
 			}
 		}
 
@@ -312,6 +377,8 @@ namespace OpenRA.Mods.OpenSA.Traits.World
 			var colonyRandom = new MersenneTwister(random.Next());
 			var plantRandom = new MersenneTwister(random.Next());
 			var plantTilingRandom = new MersenneTwister(random.Next());
+			var boosterRandom = new MersenneTwister(random.Next());
+			var turretRandom = new MersenneTwister(random.Next());
 
 			terraformer.InitMap();
 
@@ -437,7 +504,8 @@ namespace OpenRA.Mods.OpenSA.Traits.World
 					terraformer.ProjectPlaceDezoneActor(spawn, zoneable, new WDist(spawnReservation * 1024));
 				}
 
-				// Unclaimed colonies to fight over.
+				// Unclaimed colonies to fight over. Each entry is a colony with its symmetry projections.
+				var colonies = new List<ActorPlan[]>();
 				if (param.ColonyWeights.Count > 0)
 				{
 					var (colonyTypes, colonyWeights) = Terraformer.SplitDictionary(param.ColonyWeights);
@@ -445,10 +513,36 @@ namespace OpenRA.Mods.OpenSA.Traits.World
 					for (var i = 0; i < targetColonyCount; i++)
 					{
 						var type = colonyTypes[colonyRandom.PickWeighted(colonyWeights)];
-						if (!AddOwnedActor(terraformer, map, colonyRandom, zoneable, type, param.ColonyOwner, new WDist(param.ColonyReservation * 1024)))
+						var placed = AddOwnedActor(
+							terraformer, map, colonyRandom, zoneable, type, param.ColonyOwner, new WDist(param.ColonyReservation * 1024));
+						if (placed == null)
 							break;
+
+						colonies.Add(placed);
 					}
 				}
+
+				// Unclaimed boosters, away from the colonies.
+				var targetBoosterCount = (int)(param.Boosters * perSymmetryEntityMultiplier / EntityBonusMax);
+				var (boosterTypes, boosterWeights) = Terraformer.SplitDictionary(param.BoosterWeights);
+				for (var i = 0; i < targetBoosterCount; i++)
+				{
+					for (var j = 0; j < boosterTypes.Length; j++)
+						if (terraformer.ActorsOfType(boosterTypes[j]).Count() + symmetryCount > param.MaximumBoostersPerType)
+							boosterWeights[j] = 0;
+
+					if (!boosterWeights.Any(w => w > 0))
+						break;
+
+					var type = boosterTypes[boosterRandom.PickWeighted(boosterWeights)];
+					var placed = AddOwnedActor(
+						terraformer, map, boosterRandom, zoneable, type, param.ColonyOwner, new WDist(param.BoosterReservation * 1024));
+					if (placed == null)
+						break;
+				}
+
+				if (param.TurretsPerColony > 0 && colonies.Count > 0)
+					PlaceTurrets(terraformer, map, param, turretRandom, playable, colonies, new WDist(spawnReservation * 1024));
 
 				// Plants scattered over all playable ground, each standing on its own like in the original
 				// maps, keeping the player and colony sites clear.
@@ -463,6 +557,14 @@ namespace OpenRA.Mods.OpenSA.Traits.World
 					foreach (var colonyType in param.ColonyWeights.Keys)
 						foreach (var actorPlan in terraformer.ActorsOfType(colonyType))
 							terraformer.DezoneActor(actorPlan, plantable, new WDist(param.ColonyReservation * 1024 / 2));
+
+					foreach (var boosterType in param.BoosterWeights.Keys)
+						foreach (var actorPlan in terraformer.ActorsOfType(boosterType))
+							terraformer.DezoneActor(actorPlan, plantable, new WDist(3 * 1024));
+
+					foreach (var turretType in param.ColonyTurrets.Values.Union(param.RandomTurretWeights.Keys))
+						foreach (var actorPlan in terraformer.ActorsOfType(turretType))
+							terraformer.DezoneActor(actorPlan, plantable, new WDist(2 * 1024));
 
 					var plantCount = (int)((long)playableArea * param.Plants / PlantsMax / symmetryCount);
 					var plantMask = ScatterPlants(terraformer, map, plantRandom, plantable, plantCount, param.MinimumPlantSpacing);
@@ -696,8 +798,144 @@ namespace OpenRA.Mods.OpenSA.Traits.World
 			return mask;
 		}
 
-		/// <summary>Like Terraformer.AddActor, but with a specific owner.</summary>
-		static bool AddOwnedActor(
+		// Turrets stand in a ring around the unclaimed colonies, clear of every colony exit.
+		static void PlaceTurrets(
+			Terraformer terraformer,
+			Map map,
+			Parameters param,
+			MersenneTwister random,
+			CellLayer<bool> playable,
+			List<ActorPlan[]> colonies,
+			WDist spawnReservation)
+		{
+			var zoneable = terraformer.GetZoneable(param.ZoneableTerrain, playable);
+			foreach (var spawn in terraformer.ActorsOfType("mpspawn"))
+				terraformer.DezoneActor(spawn, zoneable, spawnReservation);
+
+			foreach (var boosterType in param.BoosterWeights.Keys)
+				foreach (var booster in terraformer.ActorsOfType(boosterType))
+					terraformer.DezoneActor(booster, zoneable, new WDist(3 * 1024));
+
+			var allColonies = colonies.SelectMany(c => c).ToArray();
+			foreach (var colony in allColonies)
+			{
+				// The colony and a free lane around it.
+				foreach (var cpos in ColonySurroundings(colony, 1))
+					if (zoneable.Contains(cpos))
+						zoneable[cpos] = false;
+
+				foreach (var exit in colony.Info.TraitInfos<ExitInfo>())
+				{
+					CellLayerUtils.OverCircle(
+						cellLayer: zoneable,
+						wCenter: CellLayerUtils.CPosToWPos(colony.Location + exit.ExitCell, map.Grid.Type),
+						wRadius: new WDist(param.ExitClearance * 1024),
+						outside: false,
+						action: (mpos, _, _, _) => zoneable[mpos] = false);
+				}
+			}
+
+			var (randomTypes, randomWeights) = Terraformer.SplitDictionary(param.RandomTurretWeights);
+			var useRandomTypes = param.RandomTurrets && randomWeights.Any(w => w > 0);
+			for (var i = 0; i < param.TurretsPerColony; i++)
+			{
+				foreach (var projections in colonies)
+				{
+					var type = useRandomTypes
+						? randomTypes[random.PickWeighted(randomWeights)]
+						: param.ColonyTurrets[projections[0].Reference.Type];
+
+					// Exits always face the same way, so a symmetric spot can be free at one colony and
+					// blocked at another. Then every colony gets a spot of its own.
+					var spots = TurretSpots(map, param, zoneable, type, projections[0], allColonies)
+						.Select(plan => Symmetry.RotateAndMirrorActorPlan(plan, terraformer.Rotations, terraformer.WMirror).ToArray())
+						.Where(plans => IsSymmetricSpot(param, zoneable, plans, projections, allColonies))
+						.ToList();
+					if (spots.Count > 0)
+					{
+						foreach (var plan in spots[random.Next(spots.Count)])
+							AddTurret(terraformer, param, zoneable, plan);
+
+						continue;
+					}
+
+					foreach (var colony in projections)
+					{
+						var ownSpots = TurretSpots(map, param, zoneable, type, colony, allColonies).ToList();
+						if (ownSpots.Count > 0)
+							AddTurret(terraformer, param, zoneable, ownSpots[random.Next(ownSpots.Count)]);
+					}
+				}
+			}
+		}
+
+		static void AddTurret(Terraformer terraformer, Parameters param, CellLayer<bool> zoneable, ActorPlan plan)
+		{
+			terraformer.ActorPlans.Add(plan);
+			terraformer.DezoneActor(plan, zoneable, new WDist(param.TurretSpacing * 1024));
+		}
+
+		static bool IsSymmetricSpot(
+			Parameters param, CellLayer<bool> zoneable, ActorPlan[] turrets, ActorPlan[] colonies, ActorPlan[] allColonies)
+		{
+			for (var i = 0; i < turrets.Length; i++)
+				if (!IsTurretSpot(param, zoneable, turrets[i], colonies[i], allColonies))
+					return false;
+
+			return turrets.Length == 1 || Symmetry.ProjectionProximity(turrets.Select(t => t.Location).ToArray()) > param.TurretSpacing;
+		}
+
+		// A spot must be free, within reach of its colony and not as close to any other colony.
+		static bool IsTurretSpot(
+			Parameters param, CellLayer<bool> zoneable, ActorPlan turret, ActorPlan colony, ActorPlan[] allColonies)
+		{
+			var footprint = turret.Footprint().Keys.ToArray();
+			if (!footprint.All(cpos => zoneable.Contains(cpos) && zoneable[cpos]))
+				return false;
+
+			var gap = GapToColony(footprint, colony);
+			return gap <= param.MaximumTurretGap && allColonies.All(other => other == colony || GapToColony(footprint, other) > gap);
+		}
+
+		static IEnumerable<ActorPlan> TurretSpots(
+			Map map, Parameters param, CellLayer<bool> zoneable, string type, ActorPlan colony, ActorPlan[] allColonies)
+		{
+			foreach (var cpos in ColonySurroundings(colony, param.MaximumTurretGap + 1))
+			{
+				var plan = OwnedActorPlan(map, type, param.ColonyOwner);
+				plan.Location = cpos;
+				if (IsTurretSpot(param, zoneable, plan, colony, allColonies))
+					yield return plan;
+			}
+		}
+
+		// Number of free cells between the footprint and the colony's area.
+		static int GapToColony(CPos[] footprint, ActorPlan colony)
+		{
+			var area = ColonySurroundings(colony, 0);
+			return footprint.Min(cpos => Math.Max(
+				Math.Max(area.TopLeft.X - cpos.X, cpos.X - area.BottomRight.X),
+				Math.Max(area.TopLeft.Y - cpos.Y, cpos.Y - area.BottomRight.Y))) - 1;
+		}
+
+		// All cells within margin of the colony's area, including the area itself.
+		static CellRegion ColonySurroundings(ActorPlan colony, int margin)
+		{
+			var topLeft = colony.Location;
+			var bottomRight = topLeft + colony.Info.TraitInfo<BuildingInfo>().Dimensions - new CVec(1, 1);
+			return new CellRegion(colony.Map.Grid.Type, topLeft - new CVec(margin, margin), bottomRight + new CVec(margin, margin));
+		}
+
+		static ActorPlan OwnedActorPlan(Map map, string actorType, string owner)
+		{
+			var actorPlan = new ActorPlan(map, actorType);
+			actorPlan.Reference.RemoveAll<OwnerInit>();
+			actorPlan.Reference.Add(new OwnerInit(owner));
+			return actorPlan;
+		}
+
+		// Like Terraformer.AddActor, but with a specific owner. Returns the placed projections or null without enough space.
+		static ActorPlan[] AddOwnedActor(
 			Terraformer terraformer,
 			Map map,
 			MersenneTwister random,
@@ -706,18 +944,16 @@ namespace OpenRA.Mods.OpenSA.Traits.World
 			string owner,
 			WDist dezoneRadius)
 		{
-			var actorPlan = new ActorPlan(map, actorType);
-			actorPlan.Reference.RemoveAll<OwnerInit>();
-			actorPlan.Reference.Add(new OwnerInit(owner));
-
+			var actorPlan = OwnedActorPlan(map, actorType, owner);
 			var requiredSpace = actorPlan.MaxSpan() * 1024 / 1448 + 2;
 			var (chosenCPos, chosenValue) = terraformer.ChooseInZoneable(random, zoneable, requiredSpace);
 			if (chosenValue < requiredSpace)
-				return false;
+				return null;
 
 			actorPlan.WPosCenterLocation = CellLayerUtils.CPosToWPos(chosenCPos, map.Grid.Type);
+			var firstPlaced = terraformer.ActorPlans.Count;
 			terraformer.ProjectPlaceDezoneActor(actorPlan, zoneable, dezoneRadius);
-			return true;
+			return terraformer.ActorPlans.Skip(firstPlaced).ToArray();
 		}
 
 		public override object Create(ActorInitializer init)
